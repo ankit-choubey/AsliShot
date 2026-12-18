@@ -1,0 +1,3 @@
+# Iteration 0014 — reusable native CV and ROI adapter
+
+Baseline 68a72b9 pushed. Added OpenCV Java primitive implementation shared with Android (desktop hosted 4.9.0 wrapper; Android supplies its own OpenCV), exact LK normalization, homography/warp validity and native Mat release, plus Kotlin segmentation tap normalization, mask resize, connected component and confirmed manual rectangle fallback. Added hosted actual OpenCV synthetic translation/warp tests and segmentation fixture. Hosted verification pending because Mac build disallowed. Prepared reproducible private Kaggle CPU smoke script; version 2 runtime job pushed (240s cap) pending actual output.
