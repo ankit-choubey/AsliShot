@@ -47,3 +47,7 @@ All development checkpoints are in `iterations/0000`–`0024`; authorization in 
 ## Pre-handoff review
 
 Reviewed source `f900786aa1844f3bb96b8a7cf0314e24f449499b` pushed and verified remotely. Regression local suite 38 passed; GitHub run 50345658444 SUCCESS (38 hosted Python tests, Kotlin/OpenCV build and parity). Review fixes tracked in 0020–0023, including prompted motion/torch bounds, original JPEG link, typed validation, fingerprint/receipt helpers, frozen config and evidence parity. Physical and device blockers remain the same.
+
+## Public diagnostic validation extension
+
+User approved research/remote diagnostics to minimize manual capture. Private CPU Kaggle v1 verified actual MagicTouch inference on 13 individually selected CC-BY COCO images, controlled quality/light/warp diagnostics and 5 real Middlebury illumination pairs. v2 corrected flow download and verified 8 scenes (2,983/3,053 eligible tracks retained, 2,804/2,983 within 2px). v3 expanded exact-version sample running. No physical acceptance evidence or threshold changes. `reports/PUBLIC_DATA_VALIDATION.md` and `reports/MINIMUM_PHONE_CAPTURE_GUIDE.md` document sources, actual results and exact minimum operator plan.
