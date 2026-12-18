@@ -13,15 +13,21 @@ See [AGENTS.md](AGENTS.md), [execution plan](team-docs/09-ML-OWNERSHIP-AND-EXECU
 
 | Component | Status |
 |---|---|
-| Session schema and Python laboratory | IMPLEMENTED_AND_TESTED (local schema and environment smoke) |
-| Portable Kotlin engine and fixture parity | NOT_STARTED |
-| Quality, tracking, Light Witness, Geometry Witness | NOT_STARTED |
-| Motion and Damage Anchor | NOT_STARTED |
-| MagicTouch segmentation and manual ROI | NOT_STARTED |
-| Evidence policy and one-step recovery | NOT_STARTED |
-| Independent verifier | NOT_STARTED |
-| Physical calibration and heldout evaluation | NOT_STARTED |
-| Android integration, device QA, offline APK | NOT_STARTED |
+| Session contracts, loader, Python lab | IMPLEMENTED_AND_TESTED (fixture) |
+| Portable Kotlin engine, OpenCV adapter, Python parity | IMPLEMENTED_AND_TESTED (hosted synthetic fixture) |
+| Quality, tracking, Light Witness, Geometry Witness | IMPLEMENTED_AND_TESTED (math and session fixtures) |
+| Motion and Damage Anchor | IMPLEMENTED_AND_TESTED (fixtures; phone pending) |
+| MagicTouch segmentation and manual ROI | IMPLEMENTED_AND_TESTED (model bytes and remote CPU smoke, JVM mask fixtures) |
+| Evidence policy and one-step recovery | IMPLEMENTED_AND_TESTED (conservative development outputs) |
+| Independent signed ZIP verifier | IMPLEMENTED_AND_TESTED (synthetic signed/tampered archives) |
+| Physical calibration, heldout evaluation, parity tooling | IMPLEMENTED_AND_TESTED (tool fixtures); real evaluation BLOCKED |
+| Android integration, device QA, offline APK | NOT_RUN; Devraj's app/recorder pending |
 | Passive AI detection, local editing, passive recapture, duplicate retrieval, OCR/barcode, history, ARCore, local LLM, retailer SDK | NOT_STARTED (deferred/optional) |
 
-Deployment is fully offline. Private captures, secrets, model weights and generated runs stay outside public Git. A development configuration permits descriptive measurements and inconclusive outcomes only.
+Deployment is designed to run offline. Private captures, secrets, model weights and generated runs stay outside public Git. A development configuration permits descriptive measurements and inconclusive outcomes only. No actual device or physical accuracy results exist yet.
+
+- [Devraj integration guide](context/handoffs/DEVRAJ-INTEGRATION.md)
+- [Python reference quickstart](lab/README.md)
+- [Portable Kotlin module](engine-core/README.md)
+- [Execution evidence](reports/ML_EXECUTION_REPORT.md)
+- [Physical QA protocol](reports/PHYSICAL_QA_PROTOCOL.md)

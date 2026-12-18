@@ -1,77 +1,45 @@
-# AsliShot — current implementation status
+# AsliShot — implementation status
 
-**Updated**: 18 December 2026 (IST), ML0 preflight.
-**Scope**: Round 2 cut of V4.
-**Owners**: Ankit (all non-Android work including portable executable engine, Python, QA/evidence); Devraj (Android, device bindings, builds, actual-device QA and integration). Decision 0001 supersedes older staffing.
-**Actual repository**: `AsliShot (local checkout)`, public `https://github.com/ankit-choubey/AsliShot.git`, clean main `86e31d1c043447dd43276642f758354f32082b08`, same remote main.
-**Last known-good code commit**: NOT_AVAILABLE — inspected actual repository contains documentation only.
-**Last verified runtime**: NOT_RUN — no source code/software tests or device runs.
-**Active milestone**: ML1 ingestion fixture gate passed; ML0 hosted contract smoke passed. Real device export pending; ML2 independent numerical work next.
+**Updated**: 18 December 2026 (IST), ML8 integration handoff.
+**Owners**: Ankit (all non-Android algorithms, portable Kotlin/Python, models, evaluation, verifier, handoff); Devraj (Android app, capture/runtime bindings, signer, device builds/tests and integration). Decision 0001 supersedes older staffing; decision 0003 records approved branch/commit/push and lean CI policy.
+**Actual repository**: public `https://github.com/ankit-choubey/AsliShot.git`, base `main` at `86e31d1c043447dd43276642f758354f32082b08`; owned `feature/ai-engine`. Main protection deferred by Ankit; no main writes.
+**Last known-good engine source**: `e2a9ff6aaa2a254392432c146cdf86033bf53e17`, push verified; hosted CI run [50341564821](https://github.com/ankit-choubey/AsliShot/actions/runs/50341564821) SUCCESS, Kotlin/JVM actual desktop OpenCV and 31 Python tests including shared-session fixture parity. Subsequent docs commit carries this handoff; source hashes in `reports/AI_ENGINE_RELEASE.json`.
+**Active milestone**: ML8 portable integration handoff READY_FOR_INTEGRATION (fixture level). ML3 and ML7 actual physical work BLOCKED pending Devraj's recorder/signer; Android validation NOT_RUN. No actual phone or field accuracy claim.
 
-## Current evidence
-- Read master blueprint, public-data feasibility audit, team-docs/01–08, START-HERE/README, and ignored ml-handoff/AGENTS.md, team-docs/09–10 and context. Root AGENTS.md/context and canonical 09/10 absent. Promote overlay after approval.
-- Git remote and CLI authentication verified (Keychain, push/admin rights). GitHub Actions enabled, zero workflows; main unprotected, no applied rules. No non-owner push collaborator, one pending invitation; Devraj access requires confirmation. `feature/ai-engine` created and pushed at 0333852; remote ref verified. CI NOT_RUN.
-- Python 3.12.12 installed with pip; selected interpreter has none of the required packages. Default 3.14 has mixed global packages including two OpenCV wheels; isolated lab/.venv Python 3.12 configured with exact resolved lock; pip check and one runtime smoke passed.
-- Kaggle CLI 2.2.4 authenticated and able to list own notebooks; installed CLI supports kernel operations. No runner launched, quota/execution availability unverified. HTTPS metadata probes successful across required providers. Public MagicTouch candidates found; actual bytes/hash/runtime/license compatibility unverified.
-- Public-data audit reported exploratory reference tests, not reproduced here. Round 2 remains zero custom training; device analysis offline; actual physical capture and native parity required.
+## Readiness
 
-## Feature readiness
-| Module | Status | Evidence / gate |
+| Module/gate | State | Evidence / remaining dependency |
 |---|---|---|
-| Git/auth/preflight | VERIFIED (read-only) | Iteration 0002; actual write proof pending approval |
-| Python environment | IMPLEMENTED_AND_TESTED (local smoke) | Python 3.12, locked dependencies, pip check and 1 pytest passed |
-| Hosted CI | IMPLEMENTED_AND_TESTED | Run 50340576980 success; portable JVM actual OpenCV and Python cross-language fixture parity |
-| Shared schemas and ML lab | IMPLEMENTED_AND_TESTED (local fixture) | V4 contracts and fixtures, 4 pytest passed; Kotlin parity pending |
-| Export loader / validation | IMPLEMENTED_AND_TESTED (fixture) | 7 local tests passed; real Devraj export pending |
-| Quality and tracking | IMPLEMENTED_AND_TESTED (quality fixture) | Python and Kotlin golden quality CI success; tracking next |
-| Light Witness | IMPLEMENTED_AND_TESTED (math fixture) | Python and Kotlin golden response, cumulative CI passed; device pending |
-| Geometry Witness | IMPLEMENTED_AND_TESTED (math fixture) | Python 15px/0–3px residual, Kotlin cumulative CI success; device proof pending |
-| Motion and Damage Anchor | IMPLEMENTED_AND_TESTED (math fixture) | Python and Kotlin cumulative CI success; real capture pending |
-| Pretrained segmentation/manual fallback | IMPLEMENTED_AND_TESTED (remote model and JVM fixtures) | MagicTouch version 1 byte verification and version 3 MediaPipe 1.4.0 runtime smoke success; Android pending |
-| Isolated executable Kotlin-compatible engine | IMPLEMENTED_AND_TESTED (hosted fixture) | Kotlin numerical/session and actual desktop OpenCV adapter CI success; device parity pending |
-| Policy/recovery | IMPLEMENTED_AND_TESTED (fixture) | Python/Kotlin integrated session and recovery tests passed, CI 50338327959 |
-| Native Android integration | NOT_STARTED | No app in repository baseline, Devraj owns |
-| Independent verifier | IMPLEMENTED_AND_TESTED (synthetic zip) | P-256 supplied-key, strict manifest, tamper and archive tests passed; actual Devraj package pending |
-| Physical calibration and holdout | BLOCKED (tools implemented/tested fixture) | Group manifest, calibration/freeze/heldout and parity CLI implemented; no Devraj recordings yet |
-| Android phone test / offline / stability | NOT_RUN | Devraj device proof |
-| Model training, passive detector, LLM, ARCore, SDK | NOT_STARTED (deferred/optional) | No custom training Round 2 |
-| Kaggle jobs | IMPLEMENTED_AND_TESTED (remote CPU smoke) | v1 bytes verified, v2 failed documented, v3 inference smoke passed; no local model download |
-| Presentation and release guide | NOT_STARTED | DEVRAJ-INTEGRATION.md remains DRAFT |
+| ML0 GitHub/env/contracts | IMPLEMENTED_AND_TESTED | Authenticated repo and verified pushes, agreed shared schema/module, Python 3.12 lock, scoped hosted compile/test |
+| ML1 loader | IMPLEMENTED_AND_TESTED (fixture) | Strict V4 export, safe paths, masks, timestamps, sensor units, digest; real export pending |
+| ML2 quality, tracking, light, geometry, motion, anchor | IMPLEMENTED_AND_TESTED (math/fixture) | Python and Kotlin code, actual desktop OpenCV primitive adapter and shared synthetic session parity |
+| ML3 feasibility | BLOCKED | No Devraj phone exports (user confirmed); G0/G0b/G1 actual measurements needed |
+| ML4 policy/recovery | IMPLEMENTED_AND_TESTED (fixture) | Always INCONCLUSIVE for development/replay, one retry, explicit missing reasons; actual calibrated presentation policy deferred pending evidence |
+| ML5 pretrained segmentation and package | IMPLEMENTED_AND_TESTED (asset CPU remote/JVM fixtures) | MagicTouch .task exact bytes SHA verified, MediaPipe 1.4.0 synthetic inference success, Android asset load pending |
+| ML6 independent verifier | IMPLEMENTED_AND_TESTED (synthetic ZIP) | Exact manifest signature/payload/binding validation, tamper tests; actual app ZIP pending |
+| ML7 calibration/heldout/parity tooling | IMPLEMENTED_AND_TESTED (tool fixtures); actual data BLOCKED | Group-disjoint manifest, threshold exploration, reviewed freeze, heldout evaluation and parity CLI; no real data/results |
+| ML8 release and integration handoff | READY_FOR_INTEGRATION (fixture) | Devraj guide, source checksum release, test evidence and capture protocol |
+| Android device builds, live parity, offline/stability | NOT_RUN | Devraj actual app, recorder, signer and phone validation |
+| Training, passive detector, LLM, ARCore, SDK and other optional V4 modules | NOT_STARTED | Round 2 optional/deferred, no custom training |
 
-## Open blockers / decisions
-| Item | Owner | Status |
-|---|---|---|
-| Initial ML0, repository/branch, standing pushes, light dependency and hosted CI authorization | Ankit | APPROVED |
-| Canonical documentation promotion and clean guards | Ankit | Completed 0333852, remote verified |
-| Devraj collaborator and exact CI/native runtime versions | Ankit + Devraj | Contract/module agreed via Ankit; versions and collaborator access open |
-| Main protection and required checks | Ankit | Deferred by Ankit |
-| Actual recorder/device/commissioning, signed export and private data transfer | Devraj + Ankit | OPEN, later device gates |
-| Confirm organizer rules and deadline | Ankit | OPEN |
-| Asset selection, rights, byte hash and device runtime | Ankit + Devraj | Metadata only, ML5 |
-| Kaggle job quota/permissions, approved private workload/outputs | Ankit | Authentication verified, run NOT_RUN |
+## Actual evidence index
 
-## Last verified tests and artifacts
-| Verification level | Command/run | Result | Revision / artifact |
-|---|---|---|---|
-| Preflight | See iterations/0002-ml0-preflight.md | Read-only checks recorded | 86e31d1 |
-| Python unit/fixture/replay | NOT_RUN | NOT_RUN | — |
-| Kotlin/JVM build/fixture parity | NOT_RUN | NOT_RUN | — |
-| Android build/parity/device | NOT_RUN | NOT_RUN | — |
-| Physical heldout | NOT_RUN | NOT_RUN | — |
-| Model byte verification | NOT_RUN | NOT_RUN | — |
-| Kaggle remote compute | NOT_RUN | NOT_RUN | — |
+- Local Python 3.12, `pip check` passed, 31 pytest tests passed; hosted final CI 31 Python tests + Kotlin Gradle BUILD SUCCESSFUL, actual native JVM OpenCV adapter and shared synthetic parity.
+- Synthetic fixture generated and probe/replay ran: 13 frames, three regions, light delta 24 Y code values, correlation ~1, relative change .2926829268292683, anchor retention 1, geometry/motion unknown, INCONCLUSIVE. `fixtures/synthetic-light-expected.json`.
+- Kaggle private free CPU version 1 verified 30,525,312 bytes exact asset hash, version 2 runtime API error documented, corrected version 3 MediaPipe 1.4.0 synthetic mask inference and repeated output passed. Reports preserve actual failure/success; no model weights on Mac/Git. This is remote CPU proof, not mobile performance.
+- Independent P-256 signature/ZIP tests use ephemeral synthetic evidence and detect modified and invalid cases; no actual app package, attestation or freshness proof.
+- `reports/AI_ENGINE_RELEASE.json` and 83 file checksums; `reports/ML_EXECUTION_REPORT.md`, `reports/PHYSICAL_QA_PROTOCOL.md`, `reports/DEMO_EVIDENCE.md`; exact source and CI links in `context/handoffs/DEVRAJ-INTEGRATION.md`.
+- 0 real recorder exports, 0 G0–G3 actual sessions, 0 app-signed packages, 0 actual Android builds/device tests, 0 training jobs. Actual phone metrics and physical accuracy NOT_MEASURED.
 
-## Next action
-Proceed with ML0 on feature/ai-engine. Ankit approved ML0–ML8 and recurring verified commits/pushes, minimal hosted CI and private free Kaggle when needed. Devraj agrees to proposed schema/module per Ankit; exact runtime pins remain open. Keep data/model bytes/secrets out of public Git.
+## Remaining blockers / next actions
 
-## Latest context entries
-- iterations/0000-planning-checkpoint.md
-- decisions/0000-role-compute-and-gates.md (historical)
-- iterations/0001-two-person-plan.md
-- decisions/0001-two-person-delivery.md (active)
-- iterations/0002-ml0-preflight.md
-- iterations/0003-ml0-repository-setup.md
-- iterations/0004-python-environment.md
-- decisions/0002-ml0-boundary-and-toolchain.md (proposed)
-- handoffs/ML0-CONTRACT-REVIEW.md (proposed)
-- handoffs/DEVRAJ-INTEGRATION.md (DRAFT)
+| Owner | Gate |
+|---|---|
+| Devraj | Integrate approved source/composite and actual OpenCV/MediaPipe Android runtimes, bind frozen frame/sensor source and camera/export, verify model and no INTERNET permission; actual app build and offline device QA. Confirm collaborator access. |
+| Devraj + Ankit | G0/G0b/G1 actual captures, private consented export and original linkage; five preliminary / >=10 final native parity; app-signed package for independent verifier. |
+| Ankit | Review real exports; diagnose owned engine issues; G2/G3 disjoint groups and frozen config review; evaluate actual results with denominators and limitations. Only enable physical/presentation outcomes after separately validated evidence. |
+| Ankit + Devraj | Review integration PR, actual device stability, signed release and submission artifacts. Devraj merges actual app integration. |
+
+## Iteration history
+
+All immutable development checkpoints are in `iterations/0000`–`0019`; authorization in `decisions/0003-implementation-authorization.md`; review and final integration handoff in `handoffs/`. Final source commit is pushed and CI verified; this handoff documentation is the final local deliverable before the current integration wait. Resume from actual device data when Devraj's app is ready.

@@ -1,0 +1,41 @@
+{
+  "release": "aslishot-ai-engine-0.1.0-r2-fixture",
+  "status": "READY_FOR_INTEGRATION_FIXTURE_LEVEL",
+  "repo": "https://github.com/ankit-choubey/AsliShot.git",
+  "branch": "feature/ai-engine",
+  "engine_source_sha": "e2a9ff6aaa2a254392432c146cdf86033bf53e17",
+  "source_tree_sha": "15f322834ceb6c75eb22e70d87b77a3e9c0b3c46",
+  "wire_version": 4,
+  "kotlin": "2.1.21",
+  "jvm": "17",
+  "gradle": "8.12.1",
+  "reference_python": "3.12.12",
+  "python_lock_sha256": "9bb02c2184a625def3c178c8b526ff97c1de78f577763d3a8c38348bd4ed0587",
+  "config_sha256": "09cd1051c27cbe101cb3ba35d95eb95aab9c30e22a1f0beaa27123a381e76d90",
+  "model_manifest_sha256": "f25e1d00a6eab0d3c9d6fdd36cdf2975b92d8f0c15d0ef99df77d82e32033083",
+  "asset_sha256": "38431bc66b883404e8397f74c3579404315b9b52b04a46c6346fe906a7309b03",
+  "asset_bytes": 30525312,
+  "synthetic_fixture_expected_sha256": "ada586f18952ef2f4ec8573eee297d6f63e18ad10089a73d1f8ac21c93b289ed",
+  "checksums_file": "reports/AI_ENGINE_SHA256SUMS",
+  "checksums_sha256": "1fe02433dfab32718472193fef269887271e0598b0b21a4f23c308ac1e2791e0",
+  "checksummed_files": 83,
+  "hosted_ci": {
+    "run_id": 50341564821,
+    "job_id": 155295203913,
+    "status": "SUCCESS",
+    "url": "https://github.com/ankit-choubey/AsliShot/actions/runs/50341564821",
+    "python_tests_passed": 31,
+    "gradle_test": "BUILD SUCCESSFUL",
+    "shared_synthetic_fixture_parity": "PASS"
+  },
+  "remote_model": {
+    "kaggle_kernel_version": 3,
+    "asset_verification": "PASS",
+    "runtime_smoke": "PASS",
+    "report": "reports/magictouch-runtime-smoke.json"
+  },
+  "real_device_exports": 0,
+  "physical_heldout_sessions": 0,
+  "android_device_validation": "NOT_RUN",
+  "actual_recorder_and_signed_package": "BLOCKED_ON_ANDROID"
+}

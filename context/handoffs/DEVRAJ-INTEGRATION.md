@@ -1,65 +1,137 @@
-# Devraj — single integration handoff for the Android coding agent
+# Devraj — AsliShot V4 Android integration handoff
 
-**Status:** DRAFT / NOT_READY_FOR_INTEGRATION
-**Ankit:** non-Android engine, artifacts, data/eval and evidence. **Devraj:** Android owner/integration/device.
-This is a fill-on-execution document, not a claim of working software. Do not merge from a draft or leave any mandatory section with unknown critical values for READY_FOR_INTEGRATION. Record exact missing device evidence separately.
+**Status:** READY_FOR_INTEGRATION at portable engine / synthetic fixture level, hosted verification passed, actual Android device validation pending. Ankit confirmed on 18 Dec 2026 that no Devraj recorder/signer exports are available yet. Physical feasibility, calibration, heldout metrics, on-phone parity and APK/device stability are therefore blocked. Development outcome is always INCONCLUSIVE. All implemented algorithms and Kotlin sources are supplied; Devraj owns Android runtime bindings, device capture/signer, packaging and testing.
 
-## 1. Entry point
-- Correct repo, approved base, AI branch (proposed feature/ai-engine), exact release commit SHA, version/PR URL:
-- Verified remote branch and applicable CI link/status:
-- Engine module path + build/runtime environment:
-- Compatibility and contract version:
-- Android branch / agreed integration point:
-- Release/checksum manifest and exact authorized artifact location:
+## 1. Start here
 
-## 2. Quick-start reproducible steps
-1. Check out exact approved source commit/PR in an isolated integration branch/worktree; inspect diff, preserve existing app.
-2. [Ankit fills actual clean checkout prerequisites + commands, environment and install/build/fixture tests.]
-3. [Ankit fills actual verified offline asset provisioning steps and exact paths/hash validation.]
-4. [Ankit fills actual Kotlin engine module import/dependency and invocation/adapter mapping, no guessing.]
-5. [Ankit fills actual example session and expected Observation/Outcome, reason codes, units and versions.]
-6. [Devraj builds app, loads assets, performs fresh airplane-mode test and returns actual logs/exports.]
-7. [Ankit runs exact parity/eval CLI on Devraj output, records result and fixes owned issues.]
-Every required command must be executable in stated repo/runtime, with output reproduced. Do not use a general instruction as a replacement for actual steps.
+- Repository: https://github.com/ankit-choubey/AsliShot.git
+- Branch: `feature/ai-engine`. Immutable engine source revision to integrate: `e2a9ff6aaa2a254392432c146cdf86033bf53e17`. The subsequent documentation commit contains this guide and release evidence.
+- Module `engine-core/`, Maven coordinates `com.aslishot:aslishot-engine-core:0.1.0`; complete OpenCV binding `engine-core/opencv-adapter/`, `com.aslishot:opencv-adapter:0.1.0`.
+- Kotlin 2.1.21, kotlinx.serialization JSON 1.8.1, JDK 17, compatible Gradle 8.12.1. Hosted OpenCV adapter test uses OpenPnP 4.9.0-0 (desktop only). Reference Python 3.12 with OpenCV 4.12.0.88, proposed Android artifact `org.opencv:opencv:4.12.0`; MediaPipe Android `com.google.mediapipe:tasks-vision:1.4.0`.
+- Wire version 4. Schemas in `contracts/`, development config in `config/thresholds.v4.dev.json`, model identity in `models/manifest.json`. Source hashes in `reports/AI_ENGINE_RELEASE.json` and `reports/AI_ENGINE_SHA256SUMS`; verify from root with `shasum -a 256 -c reports/AI_ENGINE_SHA256SUMS`. The exact bytes of config and manifest must be preserved.
+- Verification and limitations in `reports/ML_EXECUTION_REPORT.md`; physical protocol `reports/PHYSICAL_QA_PROTOCOL.md`.
 
-## 3. Deliverables
-| Component / exact relative path | Version/hash | Tested command + actual artifact | Owner / readiness |
-|---|---|---|---|
-| Python reference and CLI | PENDING | NOT_RUN | Ankit |
-| Isolated native-ready engine with implemented algorithms | PENDING | NOT_RUN | Ankit |
-| Schemas, API, sample payload | PENDING | NOT_RUN | Ankit + Devraj review |
-| Config/thresholds + method version | PENDING | NOT_RUN | Ankit |
-| Pretrained asset manifest/provision script/model license | PENDING | NOT_RUN | Ankit; Devraj device load |
-| Golden vectors & tests, parity CLI | PENDING | NOT_RUN | Ankit |
-| Independent verifier | PENDING | NOT_RUN | Ankit; Devraj app evidence |
-| CI and reproducibility instructions | PENDING | NOT_RUN | Ankit |
-| Actual execution report/demo evidence/plots and limitations | PENDING | NOT_RUN | Ankit; Devraj supplies app proof |
+## 2. Reproduce the engine before integration
 
-## 4. Engine API and adapter instructions (Ankit fills)
-- Actual module/API: capture input, expected fields and units, masks/orientation/timebase, model/config verification, call sequence/threading/latency budget, typed output and JSON sample, reason codes/null and failure behavior.
-- Production numerical and deterministic policy code paths, source test vectors; specify exact native CV/runtime adapter methods/input/output, how Devraj binds actual OpenCV/MediaPipe/task API. Ankit provides working numerical implementation, no TODO or research tasks. Devraj owns camera/torch/IMU/export, native platform binding, lifecycle, worker, signer/UI/permissions, app build.
-- Model asset: source/revision, exact file+checksum+size, license, retrieval/provision steps and build path, supported runtime, normalization/preprocessing/mask mapping, offline availability, manual fallback.
-- Ordered integration changes (exact app module files only after Devraj's repo inspection; ask Devraj rather than guess paths):
-- Known compatibility and rollback: approved previous config/asset hash, previous release, degraded fallback.
+In a clean checkout of the AI branch (use an integration branch in the Android repo; preserve the app changes):
 
-## 5. Actual verification and achievements
-| Gate | Status | Actual run/test ID/command | Evidence link, version and result |
-|---|---|---|---|
-| Python/fixture/CI math | NOT_RUN | | |
-| Isolated engine CI + fixture parity | NOT_RUN | | |
-| Model asset retrieval, checksum and golden test | NOT_RUN | | |
-| Native device asset load/offline fallback | NOT_RUN | | |
-| Real G0/G0b/G1 feasibility | NOT_RUN | | |
-| Actual device parity 5+ preliminary / >=10 final | NOT_RUN | | |
-| G2 calibration and distinct heldout G3 | NOT_RUN | | |
-| Tampered actual signed zip and invalid cases | NOT_RUN | | |
-| Device offline/cancel/background/stability/performance | NOT_RUN | | |
-- Results with numerator/denominator, abstention, subgroup, limitations and run/config hashes:
-- Presentation: reports/ML_EXECUTION_REPORT.md and reports/DEMO_EVIDENCE.md once generated; actual screenshot/video/run links.
-- Blocked/deferred components (state, reason, owner, next fix, safe fallback):
+```sh
+git fetch origin
+# Review and integrate the exact AI source revision into your owned integration branch.
+python3.12 -m venv lab/.venv
+lab/.venv/bin/python -m pip install -r lab/requirements.lock
+cd lab
+.venv/bin/python -m pip check
+.venv/bin/python -m pytest -q
+.venv/bin/python -m scripts.create_fixture --out ../runs/synthetic-fixture
+.venv/bin/python -m aslishot_lab.cli probe-session ../runs/synthetic-fixture
+.venv/bin/python -m aslishot_lab.cli replay --session ../runs/synthetic-fixture --config ../config/thresholds.v4.dev.json --out ../runs/synthetic-reference
+```
 
-## 6. Two-stage acceptance and merge
-- Ankit signs READY_FOR_INTEGRATION only after applicable source/module/fixture/CI/version/asset tests and clear instructions pass; no claim of hardware readiness before actual phone proof.
-- Devraj reviews source SHA, adds platform adapters and actual Android project integration, runs app/device tests, returns logs, app SHA, actual sessions/native observations. Fix app issues on own branch, don't alter model/config without coordinated decision.
-- Ankit compares real data, parity and separate calibration/test (no retune on holdout), signs evaluation if gates pass, explicitly labels unvalidated if not. Devraj signs app integration/device readiness. Only then use DEVICE_VALIDATED when actual gate evidence supports it.
-- Both review PR; Devraj merges into agreed app/integration branch. No force/main merge by Ankit's Codex. If actual architecture needs changed contract, joint small PR before integration.
+Hosted JDK 17 and Gradle 8.12.1 (or developer's approved development machine):
+
+```sh
+gradle -p engine-core test --no-daemon
+cd lab
+ASLISHOT_NATIVE_FIXTURE=../engine-core/opencv-adapter/build/fixture-analysis.json .venv/bin/python -m pytest -q
+```
+
+The second invocation compares the actual native JVM OpenCV analysis of the shared artificial session against Python. `fixtures/synthetic-light-expected.json` is the reference observation payload. Expected values for the full synthetic session: 13 Y frames, claim `delta_code=24`, `relative_change≈0.2926829268292683`, correlation ≈1, 18,432 valid pixels, coverage 1.0, claim/reference response delta 0.0, anchor track retention 1.0, motion and geometry unavailable, outcome INCONCLUSIVE. This is a synthetic known-math result. A separate constant baseline 80/ON 104 unit fixture expects 0.30.
+
+## 3. Android Gradle integration
+
+Devraj owns all Android files. If Android is at `android/` and AI source at sibling `engine-core/`, add the composite build to Android `settings.gradle.kts`:
+
+```kotlin
+includeBuild("../engine-core")
+```
+
+In the app dependency block:
+
+```kotlin
+implementation("com.aslishot:aslishot-engine-core:0.1.0")
+implementation("com.aslishot:opencv-adapter:0.1.0")
+implementation("org.opencv:opencv:4.12.0")
+implementation("com.google.mediapipe:tasks-vision:1.4.0")
+```
+
+Use your approved Android toolchain with Java/Kotlin runtime compatibility for JDK 17; confirm dependency resolution on your actual Gradle build. The OpenPnP desktop native dependency is compile-only/test-only in the adapter and must never be packaged into the APK. Android supplies OpenCV itself. Initialize its Android native library once; if initialization fails, invoke the engine without a backend for explicit CV_BACKEND_UNAVAILABLE. `OpenCvBackend` contains the complete Java-API primitive binding (Shi-Tomasi, forward-back LK normalization, RANSAC, warp and validity); Devraj need not implement these mathematics. Do not change threshold constants to force parity. Check arm64 ABI and native library alignment on the actual target. No INTERNET permission or model runtime download.
+
+## 4. Capture input and analysis API
+
+Capture side produces a frozen `CaptureSession` DTO or strict V4 JSON. All fields and enums are in `engine-core/src/main/kotlin/com/aslishot/engine/Contracts.kt` and the schemas. Use `Wire.json.decodeFromString<CaptureSession>(sessionJson)` and `Wire.json.decodeFromString<Thresholds>(configJson)`. If parsing or asset verification fails, return a reasoned INCONCLUSIVE app state. No fabricated metadata.
+
+- All timestamps transported as decimal strings and converted by `Wire.timestamp`. Sensor timebase must actually be REALTIME for timing association. Unknown timestamp source disables timing-specific evidence.
+- Capture copy applies row/pixel stride, crop and rotation to contiguous canonical upright Y bytes; exported frame `rotation_deg=0` after applying orientation; retain raw-to-analysis and preview transforms. Mask 0/255 exactly same width/height, claim inside object, reference disjoint inside object, background outside object. Separate object selection, exact disputed region and comparable reference, all user confirmed.
+- `main_photo` stores exact original JPEG/source and actual linkage. This engine supports exact original-to-anchor frame ID and timestamp linkage; other linkage remains unproven until implemented/validated on real device. No fabricated timestamp or fake LINKED state.
+- Actual torch events contain requested state, command/future-completion timestamps, reported state, first stable frame and observed status. Frame actual state, exact metadata match, stable flag, ISO/exposure and known focus must be populated only when available. Pose 1 uses stable repeated transitions and registration; pose 2 is not part of the current numerical path. Capture safe cancel/timeout cleanup is app-owned.
+- Gyro rad/s, acceleration m/s². `FrameSource.readSensors` returns actual ordered samples with accuracy and source; use `GYROSCOPE` and `LINEAR_ACCELERATION` where available. Gravity-containing `ACCELEROMETER` is recorded separately. Missing samples or unknown clocks abstain.
+
+The interface is small. A simple live in-memory adapter supplies the exact already-frozen frame, mask and sensor buffers (or an approved decoder of lossless export); no CV or scoring in Android UI:
+
+```kotlin
+import com.aslishot.engine.*
+import com.aslishot.engine.opencv.OpenCvBackend
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
+
+val session = Wire.json.decodeFromString<CaptureSession>(sessionJson)
+val config = Wire.json.decodeFromString<Thresholds>(configJson)
+val source = object : FrameSource {
+    override fun readGray(relativePath: String): GrayImage =
+        frozenYFrames.getValue(Wire.safePath(relativePath))
+    override fun readMask(relativePath: String): GrayImage =
+        frozenMasks.getValue(Wire.safePath(relativePath))
+    override fun readSensors(relativePath: String): List<SensorSample> =
+        frozenSensorLists[Wire.safePath(relativePath)].orEmpty()
+}
+// On the analysis worker after capture stops and torch is off; not on CameraX callback.
+val result = Engine(OpenCvBackend()).analyze(session, source, config)
+val observationJson = Wire.json.encodeToString(result)
+val recovery = Policy.recovery(result.observations, session.attempt, config,
+    userAllows = true, elapsedSeconds = elapsedSeconds, budgetSeconds = 30.0)
+```
+
+`frozenYFrames` and `frozenMasks` are `Map<String, GrayImage>` where `GrayImage(Size(width,height), bytes)` is unsigned Y or binary mask. Copy/close ImageProxy on capture thread; analysis owns frozen buffers and must not mutate them. `frozenSensorLists` maps CSV-relative paths to `List<SensorSample>`. If a path is unavailable, report unavailable; no dummy frame. `Engine` returns typed observation IDs, scope, state, units, reason codes, source refs, config and method versions, outcome and source. A SUPPORTED observation means its specific measurement was collected; development config always returns INCONCLUSIVE outcome. UI displays neutral result and permits normal submission.
+
+### Model selection and manual fallback
+
+Pin `interactive_segmentation.task` at revision `61de3ef0dcf18e1ad21636bb206439dff5cf516d`, 30,525,312 bytes, SHA-256 `38431bc66b883404e8397f74c3579404315b9b52b04a46c6346fe906a7309b03`. Official asset source in `models/manifest.json`; license declaration Apache-2.0, include `models/LICENSE-MAGICTOUCH.txt` and attribution. Kaggle CPU byte/inference checks verified (`reports/magictouch-*.json`). The older 6 MB MagicTouch TFLite is a different model/API and must not be substituted.
+
+On approved build/provision machine, from `lab/`:
+
+```sh
+.venv/bin/python -m scripts.provision_models --destination ../android/app/src/main/assets
+.venv/bin/python -m scripts.provision_models --destination ../android/app/src/main/assets --offline
+```
+
+Use the provided verification routine before the Android build; include the exact verified model manifest separately as an app asset. Verify byte count and SHA-256 again on device before loading. Never auto-download. If missing, corrupt or incompatible, use `Segmentation.manualRectangle` with visible confirmation. Manual selection and failure are recorded separately. `Segmentation.fromTap` expects canonical upright RGB (`RgbImage(Size(w,h), rgbBytes)`) and pixel tap inside image. It normalizes coordinates, calls `SegmentationRuntime`, validates finite [0,1] confidence, resizes mask if required, extracts only the four-connected foreground component containing the tap and always requests explicit user confirmation. It performs no semantic damage localization. Claim and reference are separately marked by user.
+
+The Android-specific runtime adapter can use Google's documented MediaPipe API. Create an `InteractiveSegmenter` from `BaseOptions.builder().setModelAssetPath("interactive_segmentation.task")` with CPU default and `InteractiveSegmenterOptions.builder().setBaseOptions(...)`. On the worker, convert the provided upright RGB data into an Android RGB bitmap, use `BitmapImageBuilder(bitmap).build()`, `setImage(mpImage)`, build one `Stroke` with `Stroke.BrushMode.POSITIVE`, `NormalizedKeypoint.create(normalizedX, normalizedY)` and `setCompleted(true)`, call `segment(listOf(stroke))`. Use `ByteBufferExtractor.extract(mask).asFloatBuffer()` to copy the row-major confidence array and return `ConfidenceMask(Size(mask.width,mask.height), floats)`. Validate dimensions and sample count; close `MPImage`, mask and segmenter resources according to runtime lifetime. Source API: https://developers.google.com/edge/mediapipe/solutions/vision/interactive_segmenter . Test actual Android library, asset load, valid tap result and manual fallback in airplane mode. On remote CPU the synthetic 128×128 RGB rectangle produced 128×128×1 mask in [0,1], repeat difference zero; no real-image IoU or phone latency is claimed.
+
+## 5. Evidence package and independent verifier
+
+Use `Receipt` and `EvidenceManifest` wire DTOs in `Contracts.kt`. Set configVersion from the actual engine config, configSha256 from exact provisioned config bytes, modelManifestSha256 from exact verified manifest bytes if present, `policy_version="policy-v1"`, source mix and actual observation array. Signer key ID = SHA-256 DER SubjectPublicKeyInfo. Preserve engine outcome/reason and limitations. Do not transform SUPPORTED measurement state into a fraud conclusion.
+
+Package mandatory `receipt.json`, exact `main.jpg`, exact `config_snapshot.json`, `manifest.json`, `manifest.sig`. Retain linked views, masks and signal logs as available; list exact payload file names, byte counts, SHA-256 in `EvidenceManifest.files` sorted by path. If receipt model hash present, include `model_manifest.json`; when a request is provided bind its actual exact SHA and claim. Exclude `manifest.json`/`manifest.sig` from payload hash list. Write exact UTF-8 manifest bytes once, sign these bytes using Android Keystore P-256 ECDSA with `SHA256withECDSA` (DER signature), no double hash. Export public key PEM via a separate trusted transfer for verification; never export private key, never infer trust from a key bundled in ZIP. Use demo signer labeling and separate attestation/freshness. If signing unavailable, clearly unsigned; verifier will reject as missing signature.
+
+From `lab/`:
+
+```sh
+.venv/bin/python -m aslishot_lab.cli verify --zip /private/evidence.zip --trusted-key /private/devraj-public.pem --expected-claim claim-id
+```
+
+Valid archive outputs `VALID_UNDER_SUPPLIED_KEY`, `NOT_ATTESTED`, `NOT_CHECKED` freshness. Mutation, missing/extra/unsafe entries, wrong key, signature or binding returns INVALID and nonzero exit. Ankit's tests use ephemeral P-256 keys and synthetic bytes, no actual Keystore proof. Devraj supplies one real signed ZIP and separately transferred public key after integration.
+
+## 6. Device capture and acceptance
+
+See `reports/PHYSICAL_QA_PROTOCOL.md` for exact recorder data, G0 (10 transitions each of 2 lights), G0b (five commissioning cases), G1 (15 real/screen/print sessions), G2/G3 distinct object groups (target 80 each, minimum target 40 each). Record all attempts including failures, no private bytes in public Git. Export `native-run.json` as wrapper `{ "config_sha256": "<exact hash>", "result": <AnalysisResult JSON> }`; Python `replay` writes equivalent wrapper with provenance and hashes. Run `probe-session`, then `replay`, then `parity` commands from protocol with actual same config; 5 independent sessions preliminary, >=10 final. Compare ID/state/reason exact, correlation ±0.01, residual ±0.2px, relative change ±0.01 and documented metrics tolerance. Sender cannot satisfy physical obligations using replay. Actual G2/G3 calibration and heldout required before claiming validated physical outcomes. Presentation classification remains disabled in this revision even after descriptive config freeze; enable only after proper corroboration and evaluation reviewed by both owners.
+
+Device proof: clean offline install, model hash/load, no INTERNET permission, cancel/background/timeout torch off, sensor timing, original linkage, unavailable state, one retry, valid signed ZIP and tamper rejection, 30-run stability, actual latency/FPS/RAM/thermal. Return app SHA, OS/device and native OpenCV/runtime versions, raw consented exports and actual logs privately. Ankit will compare, diagnose and fix owned engine issues. Both sign off and Devraj merges reviewed AI code into app branch.
+
+## 7. Verification and rollback
+
+- Python/Kotlin known-math and real desktop OpenCV adapter synthetic tests passed; shared synthetic fixture parity passed in hosted CI run 50341564821 (31 Python tests and Gradle BUILD SUCCESSFUL). Actual commands/run links in `reports/ML_EXECUTION_REPORT.md`.
+- Kaggle verified model bytes and runtime inference, then recovered from an initial runtime API naming error. No model weights or raw data committed; no custom training performed.
+- No real-phone export, package, physical calibration/heldout, Android build, device performance or offline proof presently available. Device readiness explicitly pending.
+- On integration failure use same config/model SHA, retain original files, record exact failing input/revision/native logs, revert adapter/app changes to prior known good integration revision or use manual ROI + INCONCLUSIVE; never assume a changed asset/version is equivalent. For engine errors fix source and re-run hosted plus real parity. No force-push/direct main changes.
