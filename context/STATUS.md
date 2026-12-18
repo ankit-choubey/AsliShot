@@ -28,10 +28,10 @@
 | Geometry Witness | IMPLEMENTED_AND_TESTED (math fixture) | Python 15px/0–3px residual, Kotlin cumulative CI success; device proof pending |
 | Motion and Damage Anchor | IMPLEMENTED_AND_TESTED (math fixture) | Python and Kotlin cumulative CI success; real capture pending |
 | Pretrained segmentation/manual fallback | IMPLEMENTED_UNVALIDATED (asset bytes verified) | MagicTouch pinned 30,525,312 bytes, Kaggle version 1 SHA verified; runtime and device pending |
-| Isolated executable Kotlin-compatible engine | IMPLEMENTED_AND_TESTED (scaffold only) | CI compile/fixture success; numerical implementation next |
+| Isolated executable Kotlin-compatible engine | IMPLEMENTED_AND_TESTED (hosted fixture) | Kotlin numerical/session and actual desktop OpenCV adapter CI success; device parity pending |
 | Policy/recovery | IMPLEMENTED_AND_TESTED (fixture) | Python/Kotlin integrated session and recovery tests passed, CI 50338327959 |
 | Native Android integration | NOT_STARTED | No app in repository baseline, Devraj owns |
-| Independent verifier | NOT_STARTED | ML6 fixtures + actual signed package |
+| Independent verifier | IMPLEMENTED_AND_TESTED (synthetic zip) | P-256 supplied-key, strict manifest, tamper and archive tests passed; actual Devraj package pending |
 | Physical calibration and holdout | BLOCKED | Ankit confirmed no Devraj phone exports available yet; G0–G3 actual data required |
 | Android phone test / offline / stability | NOT_RUN | Devraj device proof |
 | Model training, passive detector, LLM, ARCore, SDK | NOT_STARTED (deferred/optional) | No custom training Round 2 |
