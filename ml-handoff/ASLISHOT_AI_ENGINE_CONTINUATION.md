@@ -209,3 +209,78 @@ See [V9 result](../reports/public-diagnostic-v9-affine-stereo.json), [V10 result
 ### Definition of done
 
 For Ankit's currently executable Round 2 engineering work, reusable algorithms, portable Kotlin module, Python reference, assets and checksum verification, end-to-end replay, numerical regressions, public-data diagnostics, independent verifier, calibration/evaluation and parity tools, release artifacts and integration/continuation handoffs are complete and verified at their documented test levels. Devraj consumes them and integrates Android. No further manual recording by Ankit is currently required. Device-level acceptance and evidence-based physical calibration require actual permitted Android inputs; those milestones remain blocked and the overall production decision remains INCONCLUSIVE. Any later agent must use actual permitted data to complete that validation and fix observed issues, maintaining the existing scientific and offline architecture.
+
+## 9. What Ankit must obtain from Devraj after integration
+
+Send Devraj the checklist below. Request actual permitted captures only, including failed attempts. Transfer everything privately. Ankit can start the agent with one reproducible failing export immediately; the full calibration batch can arrive later.
+
+| Required item | Exact contents |
+|---|---|
+| Build identification | Android Git commit, AI engine commit, APK SHA-256, device model/OS, camera ID, OpenCV and MediaPipe versions, exact build/config identity |
+| One complete exported session folder per attempt | Original unmodified `session.json`, exact linked `main.jpg`, every upright lossless Y frame and every binary object/claim/reference/background mask referenced in the session JSON. Keep original relative paths and bytes. |
+| Sensor and camera metadata | CSV files referenced by session JSON, actual gyro rad/s, acceleration m/s² and source, accuracy, timestamps, actual torch commands/reported states, exposure, ISO, focus, frame arrival/gap and motion prompt metadata. Missing channels remain explicitly unavailable. |
+| Android analysis | `native-run.json` containing `config_sha256`, `session_sha256`, and exact `result` from the same frozen inputs. Include the exact config snapshot and model manifest if present. |
+| Bug reproduction | Short description of expected versus observed behavior, exact steps/actions and attempt IDs, failure timestamp, relevant filtered Logcat/exception stack, screenshot or screen recording only if permitted, actual latency/memory/FPS/thermal metrics if relevant. |
+| Signed evidence | At least one actual app-generated evidence ZIP containing receipt.json, main.jpg, config_snapshot.json, manifest.json, manifest.sig, plus listed payloads and model_manifest.json when applicable. Separately transfer signer public key PEM through a trusted channel. Keep private key in Android Keystore. |
+| Physical QA/calibration data | Private manifest copied from fixtures/physical-manifest-template.csv with actual labels, object group, split, relative session path, digest and all attempts; use G0/G0b/G1 and disjoint G2/G3 protocol. Include device commissioning, airplane-mode install and cancellation/torch cleanup, 30-run stability and measured performance logs. |
+
+Store each export in a private local directory such as `datasets/physical/commissioning/<session-id>/`, `datasets/physical/feasibility/<session-id>/`, `datasets/physical/calibration/<session-id>/`, or `datasets/physical/heldout/<session-id>/`. Keep the manifest relative paths consistent with its directory. Store bug logs and signed packages in ignored `runs/device-received/` or another private directory. Give the agent the absolute paths. Do not upload raw captures, private logs, credentials or keys to public Git. The exact schema, signature procedure and sample counts remain in [Devraj integration](../context/handoffs/DEVRAJ-INTEGRATION.md) and [physical QA protocol](../reports/PHYSICAL_QA_PROTOCOL.md). For preliminary parity provide five independent actual sessions; final parity requires at least ten. The protocol specifies G0 and G1 feasibility and separate G2/G3 object-group evaluation. Actual permitted data is required; no recording is requested from Ankit during the current restriction.
+
+### Copy-paste prompt for the next agent when Devraj's files arrive
+
+Replace the bracketed path with the actual private export/log directory. If only some files have arrived, provide those and let the agent identify the specific missing items.
+
+```text
+Take over as AsliShot V4's lead AI/ML engineering agent.
+
+Repository: ~/Documents/AK/Projects/AsliShot
+Branch: feature/ai-engine
+Devraj's private files: [absolute path to received exports, logs and/or dataset]
+
+Read ml-handoff/ASLISHOT_AI_ENGINE_CONTINUATION.md, especially section 9,
+root AGENTS.md, context/STATUS.md, context/handoffs/DEVRAJ-INTEGRATION.md,
+reports/PHYSICAL_QA_PROTOCOL.md and the verified release manifest.
+
+I have received actual Android integration evidence from Devraj.
+Take end-to-end ownership of the non-Android investigation and validation.
+
+1. Inspect repository and received files, verify source/config/model/session
+   identities, schema, completeness, provenance and exact input hashes.
+2. Reproduce the observed behavior using the Python reference and native
+   result on identical inputs. Run probe-session, replay, parity and
+   independent signed ZIP verification where applicable.
+3. Identify the root cause using actual evidence. Fix owned algorithm,
+   numerical, contract or verification bugs in the reusable Python/Kotlin
+   implementation. Preserve working core behavior, offline operation,
+   safety gates, agreed interfaces and existing callers.
+4. If an issue is in Android capture, timestamps, bindings, runtime, signer
+   or packaging, give Devraj exact diagnostic evidence, file-level
+   integration guidance and required retest inputs. Continue independent
+   AI work while waiting. Do not modify his Android branch without
+   authorization.
+5. Where sufficient physical data exists, verify commissioning/feasibility,
+   validate group-disjoint manifests, run calibration on G2, review/freeze
+   the config and evaluate G3 once. Report actual denominators, error,
+   coverage, abstention and failure cases. Preserve an independent heldout
+   set, and enable any new physical outcome only after required validation
+   and joint review. Do not fabricate results or use replay as live proof.
+6. Run focused regression tests and hosted Python/Kotlin CI, verify parity,
+   preserve source/config/model hashes, and repeat fixes until verifiable
+   issues are resolved. Use approved free private Kaggle for heavy
+   processing. Avoid heavy Mac computation and unnecessary redesign.
+7. Commit and push each meaningful verified increment to feature/ai-engine;
+   update context/STATUS.md, iterations, release checksums and both handoffs.
+   Keep private evidence and credentials out of Git.
+8. Deliver a concise report of each issue, cause, fix, actual test results,
+   benchmark changes, exact revision for Devraj, and specific remaining
+   device/data blockers. Ask me only when essential information or
+   authorization is unavailable. Continue independently wherever possible.
+
+My role is to supply the received inputs and approve significant changes
+when needed. Handle routine debugging, implementation, evaluation and
+verification yourself. If Devraj must perform an additional on-device
+step, provide a ready-to-forward precise checklist and continue all
+independent work.
+```
+
+Ankit's immediate action is simply to receive the files, put them in private storage and give the prompt with their path. Once actual device evidence is received, the agent handles the non-Android analysis, fixes and evaluation. Devraj runs device-dependent retests and supplies fresh evidence when needed. Completion of physical accuracy gates depends on sufficient permitted actual data and joint review.

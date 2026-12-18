@@ -69,3 +69,7 @@ User requested improving remaining unavailable public cases and complete agent c
 ## Final geometry recovery checkpoint
 
 V3 verified source 58de5cce56ce6928e4896cdc86ddc017c110a9fc (CI 50355194569 SUCCESS), v9 public coverage 5/8. V4 verified source 920035cd9afcb61e75dd396ca61677277286d589 (CI 50356145453 SUCCESS, 49 Python tests and actual desktop OpenCV Kotlin). V10/v11 at same source: six of eight scenes measurable with fixed claim including alternate reference retry, errors .069/.191/.172/.615/1.250/.069 px, mean .394; previous four unchanged, two additional reliable numerical measurements. Two scenes remain explicitly unavailable due insufficient/unstable correspondence despite bounded research alternatives. No physical accuracy or threshold changes. Minimum 20-point split now supports 12 fit/eight heldout; typed projection model and bounded recovery guidance are supplied to Android. Canonical updated source hashes and Devraj handoff, plus comprehensive [agent continuation](../ml-handoff/ASLISHOT_AI_ENGINE_CONTINUATION.md), ready. Actual permitted device capture/signer/QA and calibrated physical outcome remain open.
+
+## Future device-evidence handoff
+
+The continuation guide section 9 now gives Devraj's exact private session/build/sensor/native-result/signature/QA export checklist, storage paths and a ready-to-paste agent prompt for end-to-end diagnosis, fixes, parity, calibration and release. No new physical evidence or source change in this documentation iteration.
