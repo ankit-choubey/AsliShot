@@ -113,4 +113,20 @@ class SessionParityTest {
         }
     }
 
+
+    @Test fun minimumReferencePointCountRetainsEightHeldoutPoints() {
+        OpenCV.loadLocally()
+        val all = (20..99 step 15).flatMap { x -> (20..79 step 15).map { y -> Point(x.toDouble(),y.toDouble()) } }
+        for (count in 20..23) {
+            val reference = all.take(count)
+            val (fit, validation) = Geometry.splitReference(Correspondences(reference,reference.map { Point(it.x+20,it.y) }))
+            assertEquals(8,validation.source.size)
+            assertTrue(fit.source.size >= 12 && fit.source.toSet().intersect(validation.source.toSet()).isEmpty())
+            val claim = reference.take(16).map { Point(it.x+75,it.y) }
+            val result = Geometry.compareLocal(OpenCvBackend(),fit,validation,
+                Correspondences(claim,claim.map { Point(it.x+20,it.y+4) }))
+            assertEquals(4.0,result.deltaPx!!,.001)
+        }
+    }
+
 }

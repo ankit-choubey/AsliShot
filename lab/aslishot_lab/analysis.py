@@ -30,7 +30,7 @@ def _observation(session, config, key, kind, scope, proposition, metrics=None, r
     return {"id":key,"kind":kind,"proposition":proposition,"scope_region_id":scope.upper(),"source_session_id":session.metadata["session_id"],
             "capture_ids":list(dict.fromkeys(captures)),"state":"SUPPORTED" if supported else "INCONCLUSIVE","metrics":metrics,"units":units,
             "reason_codes":list(reasons or ["MEASUREMENT_COLLECTED"]),"depends_on":list(dependencies),"config_version":config["config_version"],
-            "method_version":f"{kind.lower()}-v{3 if kind == 'GEOMETRY_COMPARISON' else 1}","limitations":["Descriptive evidence; no assertion of damage cause or presentation identity."]}
+            "method_version":f"{kind.lower()}-v{4 if kind == 'GEOMETRY_COMPARISON' else 1}","limitations":["Descriptive evidence; no assertion of damage cause or presentation identity."]}
 
 
 def _stable_slots(session, config, frames, images, anchor, points):

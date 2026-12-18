@@ -28,8 +28,8 @@ def recovery(observations: list[dict], attempt: int, config: dict, *, user_allow
         ({"BLUR", "LOW_VALID_COVERAGE"}, "HOLD_STEADY", 3),
         ({"ROI_TOO_SMALL"}, "MOVE_CLOSER", 4),
         ({"GLARE"}, "CHANGE_ANGLE", 4),
-        ({"NO_VALID_COMPARABLE_REFERENCE"}, "SELECT_REFERENCE", 4),
-        ({"ROTATION_EXCESSIVE", "INSUFFICIENT_LATERAL_MOTION"}, "MOVE_SIDEWAYS", 4),
+        ({"NO_VALID_COMPARABLE_REFERENCE", "REFERENCE_PROJECTION_UNSTABLE", "UNRELIABLE_REFERENCE_PLANE", "HELDOUT_REFERENCE_ERROR", "INSUFFICIENT_SPREAD", "TOO_FEW_HELDOUT_POINTS"}, "SELECT_REFERENCE", 4),
+        ({"ROTATION_EXCESSIVE", "INSUFFICIENT_LATERAL_MOTION", "INADEQUATE_GEOMETRY", "MOTION_MISMATCH"}, "MOVE_SIDEWAYS", 4),
     ):
         if (allowed_actions is None or action in allowed_actions) and reasons & codes and elapsed_s + seconds <= budget_s:
             return action

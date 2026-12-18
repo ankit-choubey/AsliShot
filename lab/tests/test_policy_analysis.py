@@ -80,3 +80,11 @@ def test_recovery_respects_available_actions():
     observations=[{"state":"INCONCLUSIVE","reason_codes":["TRACK_LOST"]}]
     assert recovery(observations,0,config,user_allows=True,elapsed_s=1,budget_s=30,allowed_actions=set()) is None
     assert recovery(observations,-1,config,user_allows=True,elapsed_s=1,budget_s=30) is None
+
+
+def test_geometry_recovery_returns_bounded_reference_retry():
+    config=read_json(ROOT/"config/thresholds.v4.dev.json")
+    observations=[{"state":"INCONCLUSIVE","reason_codes":["REFERENCE_PROJECTION_UNSTABLE"]}]
+    assert recovery(observations,0,config,user_allows=True,elapsed_s=1,budget_s=30)=="SELECT_REFERENCE"
+    assert recovery(observations,1,config,user_allows=True,elapsed_s=1,budget_s=30) is None
+    assert recovery(observations,0,config,user_allows=True,elapsed_s=28,budget_s=30) is None

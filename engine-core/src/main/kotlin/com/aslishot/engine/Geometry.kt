@@ -77,10 +77,15 @@ object Geometry {
         return GeometryMetrics(count, medError, p90, within, medFlow, medError/max(medFlow,1e-6))
     }
 
+    private fun validationPositions(count: Int, fold: Int): Set<Int> =
+        if (count in 20..23) (0 until 8).map { (it*count/8+fold)%count }.toSet()
+        else (fold until count step 3).toSet()
+
     fun splitReference(matches: Correspondences): Pair<Correspondences, Correspondences> {
         val order = matches.source.indices.sortedWith(compareBy({matches.source[it].y},{matches.source[it].x}))
-        val validation = order.filterIndexed { i, _ -> i % 3 == 1 }
-        val fit = order.filterIndexed { i, _ -> i % 3 != 1 }
+        val positions = validationPositions(order.size,1)
+        val validation = order.filterIndexed { i, _ -> i in positions }
+        val fit = order.filterIndexed { i, _ -> i !in positions }
         fun select(indices: List<Int>) = Correspondences(indices.map { matches.source[it] },indices.map { matches.target[it] })
         return select(fit) to select(validation)
     }
@@ -154,8 +159,9 @@ object Geometry {
         fun select(indices: List<Int>) = Correspondences(indices.map { all.source[it] },indices.map { all.target[it] })
         val primary = claim.source.map { project(it,h.matrix) ?: return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref) }
         for (fold in listOf(0,2)) {
-            val alternateFit = select(order.filterIndexed { i,_ -> i % 3 != fold })
-            val alternateValidation = select(order.filterIndexed { i,_ -> i % 3 == fold })
+            val positions = validationPositions(order.size,fold)
+            val alternateFit = select(order.filterIndexed { i,_ -> i !in positions })
+            val alternateValidation = select(order.filterIndexed { i,_ -> i in positions })
             if (alternateFit.source.size < 12) return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref)
             val alternate = estimator(alternateFit) ?: return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref)
             if (alternate.matrix.size != 9 || alternate.inliers.size != alternateFit.source.size ||

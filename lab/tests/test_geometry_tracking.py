@@ -60,3 +60,15 @@ def test_nearby_affine_fallback_preserves_known_plane_and_relief():
         result = compare_local_geometry(*split_reference(reference,moved),claim,claim+[20,relief])
         assert result["reference_projection_model"] == "LOCAL_AFFINE"
         assert result["median_residual_delta_px"] == pytest.approx(relief,abs=1)
+
+
+@pytest.mark.parametrize("count", [20,21,22,23])
+def test_minimum_reference_points_have_independent_validation(count):
+    reference = np.float32([(x,y) for x in range(20,100,15) for y in range(20,80,15)])[:count]
+    fit0, fit1, val0, val1 = split_reference(reference,reference+[20,0])
+    assert len(val0) == 8
+    assert len(fit0) >= 12
+    assert not set(map(tuple,fit0)) & set(map(tuple,val0))
+    claim = reference[:16] + [75,0]
+    result = compare_local_geometry(fit0,fit1,val0,val1,claim,claim+[20,4])
+    assert result["median_residual_delta_px"] == pytest.approx(4,abs=.001)

@@ -22,8 +22,8 @@ object Policy {
             Triple(setOf("BLUR","LOW_VALID_COVERAGE"),"HOLD_STEADY",3),
             Triple(setOf("ROI_TOO_SMALL"),"MOVE_CLOSER",4),
             Triple(setOf("GLARE"),"CHANGE_ANGLE",4),
-            Triple(setOf("NO_VALID_COMPARABLE_REFERENCE"),"SELECT_REFERENCE",4),
-            Triple(setOf("ROTATION_EXCESSIVE","INSUFFICIENT_LATERAL_MOTION"),"MOVE_SIDEWAYS",4),
+            Triple(setOf("NO_VALID_COMPARABLE_REFERENCE","REFERENCE_PROJECTION_UNSTABLE","UNRELIABLE_REFERENCE_PLANE","HELDOUT_REFERENCE_ERROR","INSUFFICIENT_SPREAD","TOO_FEW_HELDOUT_POINTS"),"SELECT_REFERENCE",4),
+            Triple(setOf("ROTATION_EXCESSIVE","INSUFFICIENT_LATERAL_MOTION","INADEQUATE_GEOMETRY","MOTION_MISMATCH"),"MOVE_SIDEWAYS",4),
         )
         return actions.firstOrNull { (codes,action,cost) -> (allowedActions==null || action in allowedActions) && reasons.any { it in codes } && elapsedSeconds+cost<=budgetSeconds }?.second
     }

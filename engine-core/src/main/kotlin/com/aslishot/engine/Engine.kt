@@ -54,7 +54,7 @@ class Engine(private val cv: CvPrimitives? = null) {
                 else -> "unitless"
             } }
             observations.add(Observation(id,kind,proposition,scope,session.sessionId,captures.distinct(),if(supported)State.SUPPORTED else State.INCONCLUSIVE,metrics,units,
-                reasons.ifEmpty { listOf(if(supported) "MEASUREMENT_COLLECTED" else "DEPENDENCY_UNSUPPORTED") }.distinct(),deps,config.configVersion,"${kind.lowercase()}-v${if (kind == "GEOMETRY_COMPARISON") 3 else 1}",listOf("Descriptive evidence; no assertion of damage cause or presentation identity.")))
+                reasons.ifEmpty { listOf(if(supported) "MEASUREMENT_COLLECTED" else "DEPENDENCY_UNSUPPORTED") }.distinct(),deps,config.configVersion,"${kind.lowercase()}-v${if (kind == "GEOMETRY_COMPARISON") 4 else 1}",listOf("Descriptive evidence; no assertion of damage cause or presentation identity.")))
             return supported
         }
         fun finish(): AnalysisResult {

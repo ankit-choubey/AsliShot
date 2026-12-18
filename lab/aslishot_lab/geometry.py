@@ -28,6 +28,13 @@ def geometry_summary(src, dst, matrix, threshold_px=2.0):
             "normalized_residual": median / max(med, 1e-6)}
 
 
+def validation_positions(count, fold):
+    """At the 20-point minimum retain 12 fit and eight held-out points."""
+    if 20 <= count < 24:
+        return (np.arange(8) * count // 8 + fold) % count
+    return np.arange(fold, count, 3)
+
+
 def affine_reference(src, dst, minimum=12, threshold_px=2.0):
     """Fit a bounded local affine reference with the same inlier requirement."""
     src, dst = np.asarray(src, float), np.asarray(dst, float)
@@ -76,8 +83,9 @@ def _compare_model(ref_fit0, ref_fit1, ref_val0, ref_val1, claim0, claim1,
     order = np.lexsort((src[:,0], src[:,1]))
     primary = project(claim0, matrix)
     for fold in (0, 2):
-        heldout = order[fold::3]
-        refit = np.delete(order, np.arange(fold, len(order), 3))
+        positions = validation_positions(len(order), fold)
+        heldout = order[positions]
+        refit = np.delete(order, positions)
         alternate, inliers = estimator(src[refit], dst[refit], minimum=12, threshold_px=threshold_px)
         if alternate is None or inliers.mean() < .8 or not spread(src[refit][inliers]):
             return {"state": "INCONCLUSIVE", "reason": "REFERENCE_PROJECTION_UNSTABLE", "reference": reference}
@@ -118,6 +126,7 @@ def split_reference(src, dst):
     """Deterministic spatial interleave; never fit using held-out reference points."""
     src, dst = np.asarray(src), np.asarray(dst)
     order = np.lexsort((src[:,0], src[:,1]))
-    validation = order[1::3]
-    fit = np.delete(order, np.arange(1,len(order),3))
+    positions = validation_positions(len(order), 1)
+    validation = order[positions]
+    fit = np.delete(order, positions)
     return src[fit], dst[fit], src[validation], dst[validation]
