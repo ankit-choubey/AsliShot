@@ -17,11 +17,13 @@ Written 17 December 2026. These docs **do not replace** `AsliShot_V4_Master_Impl
 Updated 18 Dec 2026: schedule moved one step later (build starts 18 Dec); audit rules added (no POSSIBLE_RECAPTURE before calibration, within-session baselines, AI-image detector off for decisions).
 
 ## Team
+
+Current decision 0001: exactly Ankit (all non-Android work) and Devraj (Android, bindings and integration). 09 and 10 supersede historical assignments and workflow.
 | Role | Person | Focus |
 |---|---|---|
-| A — Android | [name] | UI, camera, torch, sensors, evidence, signing |
-| B — Vision/ML | [name] | Analysis, decision, segmentation, Python lab, calibration |
-| Lead | [name] | Reviews and merges, test data capture, results, videos, deck, submission |
+| A — Android | Devraj | UI, camera, torch, sensors, evidence, signing |
+| B — Vision/ML | Ankit | Analysis, decision, segmentation, Python lab, calibration |
+| Lead | Ankit | Evaluation design, results, videos, deck, submission; Devraj reviews and integrates app |
 
 ## Prompt for an AI agent
 "Read AGENTS.md, AsliShot_V4_Master_Implementation_Blueprint.md and team-docs/README.md. We are building the Round 2 cut described in team-docs. I am Developer [A/B]. Current milestone: [I0–I7]. Work only in my folders from team-docs/06-GIT-WORKFLOW.md §2. First give me an implementation plan for this milestone; do not write code until I approve it."

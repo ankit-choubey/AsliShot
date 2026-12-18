@@ -1,0 +1,75 @@
+# AsliShot — current implementation status
+
+**Updated**: 18 December 2026 (IST), ML0 preflight.
+**Scope**: Round 2 cut of V4.
+**Owners**: Ankit (all non-Android work including portable executable engine, Python, QA/evidence); Devraj (Android, device bindings, builds, actual-device QA and integration). Decision 0001 supersedes older staffing.
+**Actual repository**: `AsliShot (local checkout)`, public `https://github.com/ankit-choubey/AsliShot.git`, clean main `86e31d1c043447dd43276642f758354f32082b08`, same remote main.
+**Last known-good code commit**: NOT_AVAILABLE — inspected actual repository contains documentation only.
+**Last verified runtime**: NOT_RUN — no source code/software tests or device runs.
+**Active milestone**: ML0 / I0 preflight completed; implementation authorized; joint contract review pending.
+
+## Current evidence
+- Read master blueprint, public-data feasibility audit, team-docs/01–08, START-HERE/README, and ignored ml-handoff/AGENTS.md, team-docs/09–10 and context. Root AGENTS.md/context and canonical 09/10 absent. Promote overlay after approval.
+- Git remote and CLI authentication verified (Keychain, push/admin rights). GitHub Actions enabled, zero workflows; main unprotected, no applied rules. No non-owner push collaborator, one pending invitation; Devraj access requires confirmation. `feature/ai-engine` created locally from verified main; first push pending. CI NOT_RUN.
+- Python 3.12.12 installed with pip; selected interpreter has none of the required packages. Default 3.14 has mixed global packages including two OpenCV wheels; planned isolated 3.12 environment.
+- Kaggle CLI 2.2.4 authenticated and able to list own notebooks; installed CLI supports kernel operations. No runner launched, quota/execution availability unverified. HTTPS metadata probes successful across required providers. Public MagicTouch candidates found; actual bytes/hash/runtime/license compatibility unverified.
+- Public-data audit reported exploratory reference tests, not reproduced here. Round 2 remains zero custom training; device analysis offline; actual physical capture and native parity required.
+
+## Feature readiness
+| Module | Status | Evidence / gate |
+|---|---|---|
+| Git/auth/preflight | VERIFIED (read-only) | Iteration 0002; actual write proof pending approval |
+| Python environment | NOT_STARTED (setup authorized) | 3.12 installed, isolated dependencies absent |
+| Hosted CI | NOT_STARTED | Enabled, no workflow/run yet |
+| Shared schemas and ML lab | NOT_STARTED | ML0 joint review and scaffold |
+| Export loader / validation | NOT_STARTED | ML1; real Devraj export later |
+| Quality and tracking | NOT_STARTED | ML2 |
+| Light Witness | NOT_STARTED | ML2, G0/G1 actual sessions |
+| Geometry Witness | NOT_STARTED | ML2, G0/G1 actual sessions |
+| Motion and Damage Anchor | NOT_STARTED | ML2, actual export and parity |
+| Pretrained segmentation/manual fallback | NOT_STARTED | ML5; compatible asset not yet verified |
+| Isolated executable Kotlin-compatible engine | NOT_STARTED | ML0 module/API, ML2–5 implementation |
+| Policy/recovery | NOT_STARTED | ML4; dev-only conservative |
+| Native Android integration | NOT_STARTED | No app in repository baseline, Devraj owns |
+| Independent verifier | NOT_STARTED | ML6 fixtures + actual signed package |
+| Physical calibration and holdout | NOT_STARTED | ML3/ML7, G0–G3 actual data |
+| Android phone test / offline / stability | NOT_RUN | Devraj device proof |
+| Model training, passive detector, LLM, ARCore, SDK | NOT_STARTED (deferred/optional) | No custom training Round 2 |
+| Kaggle jobs | NOT_RUN | Authenticated, approved private smoke before heavy work |
+| Presentation and release guide | NOT_STARTED | DEVRAJ-INTEGRATION.md remains DRAFT |
+
+## Open blockers / decisions
+| Item | Owner | Status |
+|---|---|---|
+| Initial ML0, repository/branch, standing pushes, light dependency and hosted CI authorization | Ankit | APPROVED |
+| Canonical documentation promotion and clean guards | Ankit | ML0 in progress |
+| Devraj collaborator, shared schema/typed boundary, CI toolchain, OpenCV/MediaPipe versions | Ankit + Devraj | OPEN |
+| Main protection and required checks | Ankit | Deferred by Ankit |
+| Actual recorder/device/commissioning, signed export and private data transfer | Devraj + Ankit | OPEN, later device gates |
+| Confirm organizer rules and deadline | Ankit | OPEN |
+| Asset selection, rights, byte hash and device runtime | Ankit + Devraj | Metadata only, ML5 |
+| Kaggle job quota/permissions, approved private workload/outputs | Ankit | Authentication verified, run NOT_RUN |
+
+## Last verified tests and artifacts
+| Verification level | Command/run | Result | Revision / artifact |
+|---|---|---|---|
+| Preflight | See iterations/0002-ml0-preflight.md | Read-only checks recorded | 86e31d1 |
+| Python unit/fixture/replay | NOT_RUN | NOT_RUN | — |
+| Kotlin/JVM build/fixture parity | NOT_RUN | NOT_RUN | — |
+| Android build/parity/device | NOT_RUN | NOT_RUN | — |
+| Physical heldout | NOT_RUN | NOT_RUN | — |
+| Model byte verification | NOT_RUN | NOT_RUN | — |
+| Kaggle remote compute | NOT_RUN | NOT_RUN | — |
+
+## Next action
+Proceed with ML0 on feature/ai-engine. Ankit approved ML0–ML8 and recurring verified commits/pushes, minimal hosted CI and private free Kaggle when needed. Contract review remains pending. Keep data/model bytes/secrets out of public Git.
+
+## Latest context entries
+- iterations/0000-planning-checkpoint.md
+- decisions/0000-role-compute-and-gates.md (historical)
+- iterations/0001-two-person-plan.md
+- decisions/0001-two-person-delivery.md (active)
+- iterations/0002-ml0-preflight.md
+- decisions/0002-ml0-boundary-and-toolchain.md (proposed)
+- handoffs/ML0-CONTRACT-REVIEW.md (proposed)
+- handoffs/DEVRAJ-INTEGRATION.md (DRAFT)
