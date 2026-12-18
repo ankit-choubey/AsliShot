@@ -1,0 +1,31 @@
+{
+  "status": "VERIFIED",
+  "runtime": "3.13.18",
+  "asset_id": "magictouch-v2-int8",
+  "revision": "61de3ef0dcf18e1ad21636bb206439dff5cf516d",
+  "verification": {
+    "asset_id": "magictouch-v2-int8",
+    "bytes": 30525312,
+    "sha256": "38431bc66b883404e8397f74c3579404315b9b52b04a46c6346fe906a7309b03",
+    "status": "VERIFIED"
+  },
+  "bundle": {
+    "interactive_segmentation_decoder.int8.tflite": {
+      "bytes": 2268000,
+      "sha256": "140d36971403c38ba2f26082b8d1920ea24dd347d6ffaedf4d58177db8d8362b"
+    },
+    "interactive_segmentation_encoder.int8.tflite": {
+      "bytes": 28256696,
+      "sha256": "0edbceec02cb15707ea161806a5bc6dbc961cb4153b7504cccdfaae15ea70d7c"
+    },
+    "manifest.pb": {
+      "bytes": 50,
+      "sha256": "c18392128d95dc4d262cf63a55041ee8c9ea5bbdcb8d7af8cf67ace2eaa03666"
+    },
+    "metadata.pb": {
+      "bytes": 12,
+      "sha256": "d4945e22f0e49ea2e8d9b5be2986a6419444f4f7044419be7dec792787809e25"
+    }
+  },
+  "elapsed_s": 1.3552846460000012
+}
