@@ -1,9 +1,9 @@
 # AsliShot — implementation status
 
-**Updated**: 18 December 2026 (IST), ML8 integration handoff.
+**Updated**: 18 December 2026 (IST), pre-handoff review.
 **Owners**: Ankit (all non-Android algorithms, portable Kotlin/Python, models, evaluation, verifier, handoff); Devraj (Android app, capture/runtime bindings, signer, device builds/tests and integration). Decision 0001 supersedes older staffing; decision 0003 records approved branch/commit/push and lean CI policy.
 **Actual repository**: public `https://github.com/ankit-choubey/AsliShot.git`, base `main` at `86e31d1c043447dd43276642f758354f32082b08`; owned `feature/ai-engine`. Main protection deferred by Ankit; no main writes.
-**Last known-good engine source**: `e2a9ff6aaa2a254392432c146cdf86033bf53e17`, push verified; hosted CI run [50341564821](https://github.com/ankit-choubey/AsliShot/actions/runs/50341564821) SUCCESS, Kotlin/JVM actual desktop OpenCV and 31 Python tests including shared-session fixture parity. Subsequent docs commit carries this handoff; source hashes in `reports/AI_ENGINE_RELEASE.json`.
+**Last known-good engine source**: `f900786aa1844f3bb96b8a7cf0314e24f449499b`, push verified; hosted CI run [50345658444](https://github.com/ankit-choubey/AsliShot/actions/runs/50345658444) SUCCESS, Kotlin/JVM actual desktop OpenCV and 38 Python tests including shared-session fixture parity. Subsequent docs commit carries this handoff; source hashes in `reports/AI_ENGINE_RELEASE.json`.
 **Active milestone**: ML8 portable integration handoff READY_FOR_INTEGRATION (fixture level). ML3 and ML7 actual physical work BLOCKED pending Devraj's recorder/signer; Android validation NOT_RUN. No actual phone or field accuracy claim.
 
 ## Readiness
@@ -24,11 +24,11 @@
 
 ## Actual evidence index
 
-- Local Python 3.12, `pip check` passed, 31 pytest tests passed; hosted final CI 31 Python tests + Kotlin Gradle BUILD SUCCESSFUL, actual native JVM OpenCV adapter and shared synthetic parity.
+- Local Python 3.12, `pip check` passed, 38 pytest tests passed; hosted final CI 38 Python tests + Kotlin Gradle BUILD SUCCESSFUL, actual native JVM OpenCV adapter and shared synthetic parity.
 - Synthetic fixture generated and probe/replay ran: 13 frames, three regions, light delta 24 Y code values, correlation ~1, relative change .2926829268292683, anchor retention 1, geometry/motion unknown, INCONCLUSIVE. `fixtures/synthetic-light-expected.json`.
 - Kaggle private free CPU version 1 verified 30,525,312 bytes exact asset hash, version 2 runtime API error documented, corrected version 3 MediaPipe 1.4.0 synthetic mask inference and repeated output passed. Reports preserve actual failure/success; no model weights on Mac/Git. This is remote CPU proof, not mobile performance.
 - Independent P-256 signature/ZIP tests use ephemeral synthetic evidence and detect modified and invalid cases; no actual app package, attestation or freshness proof.
-- `reports/AI_ENGINE_RELEASE.json` and 83 file checksums; `reports/ML_EXECUTION_REPORT.md`, `reports/PHYSICAL_QA_PROTOCOL.md`, `reports/DEMO_EVIDENCE.md`; exact source and CI links in `context/handoffs/DEVRAJ-INTEGRATION.md`.
+- `reports/AI_ENGINE_RELEASE.json` and 84 file checksums; `reports/ML_EXECUTION_REPORT.md`, `reports/PHYSICAL_QA_PROTOCOL.md`, `reports/DEMO_EVIDENCE.md`; exact source and CI links in `context/handoffs/DEVRAJ-INTEGRATION.md`.
 - 0 real recorder exports, 0 G0–G3 actual sessions, 0 app-signed packages, 0 actual Android builds/device tests, 0 training jobs. Actual phone metrics and physical accuracy NOT_MEASURED.
 
 ## Remaining blockers / next actions
@@ -42,4 +42,8 @@
 
 ## Iteration history
 
-All immutable development checkpoints are in `iterations/0000`–`0019`; authorization in `decisions/0003-implementation-authorization.md`; review and final integration handoff in `handoffs/`. Final source commit is pushed and CI verified; this handoff documentation is the final local deliverable before the current integration wait. Resume from actual device data when Devraj's app is ready.
+All development checkpoints are in `iterations/0000`–`0024`; authorization in `decisions/0003-implementation-authorization.md`; review and final integration handoff in `handoffs/`. Final source commit is pushed and CI verified; this handoff documentation is the final local deliverable before the current integration wait. Resume from actual device data when Devraj's app is ready.
+
+## Pre-handoff review
+
+Reviewed source `f900786aa1844f3bb96b8a7cf0314e24f449499b` pushed and verified remotely. Regression local suite 38 passed; GitHub run 50345658444 SUCCESS (38 hosted Python tests, Kotlin/OpenCV build and parity). Review fixes tracked in 0020–0023, including prompted motion/torch bounds, original JPEG link, typed validation, fingerprint/receipt helpers, frozen config and evidence parity. Physical and device blockers remain the same.

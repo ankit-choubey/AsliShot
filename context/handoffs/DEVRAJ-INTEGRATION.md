@@ -5,7 +5,7 @@
 ## 1. Start here
 
 - Repository: https://github.com/ankit-choubey/AsliShot.git
-- Branch: `feature/ai-engine`. Immutable engine source revision to integrate: `e2a9ff6aaa2a254392432c146cdf86033bf53e17`. The subsequent documentation commit contains this guide and release evidence.
+- Branch: `feature/ai-engine`. Immutable engine source revision to integrate: `f900786aa1844f3bb96b8a7cf0314e24f449499b`. The reviewed source supersedes the first integration release. The subsequent documentation commit contains this guide and release evidence.
 - Module `engine-core/`, Maven coordinates `com.aslishot:aslishot-engine-core:0.1.0`; complete OpenCV binding `engine-core/opencv-adapter/`, `com.aslishot:opencv-adapter:0.1.0`.
 - Kotlin 2.1.21, kotlinx.serialization JSON 1.8.1, JDK 17, compatible Gradle 8.12.1. Hosted OpenCV adapter test uses OpenPnP 4.9.0-0 (desktop only). Reference Python 3.12 with OpenCV 4.12.0.88, proposed Android artifact `org.opencv:opencv:4.12.0`; MediaPipe Android `com.google.mediapipe:tasks-vision:1.4.0`.
 - Wire version 4. Schemas in `contracts/`, development config in `config/thresholds.v4.dev.json`, model identity in `models/manifest.json`. Source hashes in `reports/AI_ENGINE_RELEASE.json` and `reports/AI_ENGINE_SHA256SUMS`; verify from root with `shasum -a 256 -c reports/AI_ENGINE_SHA256SUMS`. The exact bytes of config and manifest must be preserved.
@@ -63,7 +63,7 @@ Capture side produces a frozen `CaptureSession` DTO or strict V4 JSON. All field
 
 - All timestamps transported as decimal strings and converted by `Wire.timestamp`. Sensor timebase must actually be REALTIME for timing association. Unknown timestamp source disables timing-specific evidence.
 - Capture copy applies row/pixel stride, crop and rotation to contiguous canonical upright Y bytes; exported frame `rotation_deg=0` after applying orientation; retain raw-to-analysis and preview transforms. Mask 0/255 exactly same width/height, claim inside object, reference disjoint inside object, background outside object. Separate object selection, exact disputed region and comparable reference, all user confirmed.
-- `main_photo` stores exact original JPEG/source and actual linkage. This engine supports exact original-to-anchor frame ID and timestamp linkage; other linkage remains unproven until implemented/validated on real device. No fabricated timestamp or fake LINKED state.
+- `main_photo` stores exact original JPEG/source and actual linkage. Exact original-to-anchor frame ID/time is supported. For separate exposures within 150 ms in REALTIME, supply actual `transforms["main_to_analysis"]` (row-major 3×3 homography from original upright pixel coordinates) and `FrameSource.readMainGray` returning `MainImage(GrayImage(sampledSize, uprightGrayBytes), originalUprightWidth, originalUprightHeight)` decoded from the exact original JPEG. Engine maps and verifies sufficient local/object matches. No transform, unknown clock, different image or unsupported registration stays ORIGINAL_LINK_UNPROVEN; do not fabricate linkage.
 - Actual torch events contain requested state, command/future-completion timestamps, reported state, first stable frame and observed status. Frame actual state, exact metadata match, stable flag, ISO/exposure and known focus must be populated only when available. Pose 1 uses stable repeated transitions and registration; pose 2 is not part of the current numerical path. Capture safe cancel/timeout cleanup is app-owned.
 - Gyro rad/s, acceleration m/s². `FrameSource.readSensors` returns actual ordered samples with accuracy and source; use `GYROSCOPE` and `LINEAR_ACCELERATION` where available. Gravity-containing `ACCELEROMETER` is recorded separately. Missing samples or unknown clocks abstain.
 
@@ -76,6 +76,7 @@ import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 
 val session = Wire.json.decodeFromString<CaptureSession>(sessionJson)
+Wire.validateSession(session)
 val config = Wire.json.decodeFromString<Thresholds>(configJson)
 val source = object : FrameSource {
     override fun readGray(relativePath: String): GrayImage =
@@ -84,15 +85,17 @@ val source = object : FrameSource {
         frozenMasks.getValue(Wire.safePath(relativePath))
     override fun readSensors(relativePath: String): List<SensorSample> =
         frozenSensorLists[Wire.safePath(relativePath)].orEmpty()
+    override fun readMainGray(relativePath: String): MainImage? =
+        decodedOriginalGray[Wire.safePath(relativePath)]
 }
 // On the analysis worker after capture stops and torch is off; not on CameraX callback.
 val result = Engine(OpenCvBackend()).analyze(session, source, config)
 val observationJson = Wire.json.encodeToString(result)
 val recovery = Policy.recovery(result.observations, session.attempt, config,
-    userAllows = true, elapsedSeconds = elapsedSeconds, budgetSeconds = 30.0)
+    userAllows = true, elapsedSeconds = elapsedSeconds, budgetSeconds = 30.0, allowedActions = safeAvailableActions)
 ```
 
-`frozenYFrames` and `frozenMasks` are `Map<String, GrayImage>` where `GrayImage(Size(width,height), bytes)` is unsigned Y or binary mask. Copy/close ImageProxy on capture thread; analysis owns frozen buffers and must not mutate them. `frozenSensorLists` maps CSV-relative paths to `List<SensorSample>`. If a path is unavailable, report unavailable; no dummy frame. `Engine` returns typed observation IDs, scope, state, units, reason codes, source refs, config and method versions, outcome and source. A SUPPORTED observation means its specific measurement was collected; development config always returns INCONCLUSIVE outcome. UI displays neutral result and permits normal submission.
+`frozenYFrames` and `frozenMasks` are `Map<String, GrayImage>` where `GrayImage(Size(width,height), bytes)` is unsigned Y or binary mask. Copy/close ImageProxy on capture thread; analysis owns frozen buffers and must not mutate them. `frozenSensorLists` maps CSV-relative paths to `List<SensorSample>`. If a path is unavailable, report unavailable; no dummy frame. `Engine` returns typed observation IDs, scope, state, units, reason codes, source refs, config and method versions, outcome and source. A SUPPORTED observation means its specific measurement was collected; development `response_band`, `plane_band`, `timing_band` are descriptive, uncalibrated hints only. Policy v1 always returns INCONCLUSIVE outcome. UI displays neutral result and permits normal submission.
 
 ### Model selection and manual fallback
 
@@ -111,7 +114,7 @@ The Android-specific runtime adapter can use Google's documented MediaPipe API. 
 
 ## 5. Evidence package and independent verifier
 
-Use `Receipt` and `EvidenceManifest` wire DTOs in `Contracts.kt`. Set configVersion from the actual engine config, configSha256 from exact provisioned config bytes, modelManifestSha256 from exact verified manifest bytes if present, `policy_version="policy-v1"`, source mix and actual observation array. Signer key ID = SHA-256 DER SubjectPublicKeyInfo. Preserve engine outcome/reason and limitations. Do not transform SUPPORTED measurement state into a fraud conclusion.
+Use `ReceiptBuilder.build(receiptId, sessions, results, configSha256, signerKeyId)` for one or two actual attempts. It validates membership and namespaces observation/dependency IDs by session so retries cannot collide. Use `EvidenceDigests.sha256` for exact config and SPKI bytes, `EvidenceDigests.manifestFiles(paths, openStream)` for sorted payload records, and `EvidenceDigests.verifyAsset(assetStream, 30525312L, expectedHash)` for native model verification. Use `Receipt` and `EvidenceManifest` wire DTOs in `Contracts.kt`. Set configVersion from the actual engine config, configSha256 from exact provisioned config bytes, modelManifestSha256 from exact verified manifest bytes if present, `policy_version="policy-v1"`, source mix and actual observation array. Signer key ID = SHA-256 DER SubjectPublicKeyInfo. Preserve engine outcome/reason and limitations. Do not transform SUPPORTED measurement state into a fraud conclusion.
 
 Package mandatory `receipt.json`, exact `main.jpg`, exact `config_snapshot.json`, `manifest.json`, `manifest.sig`. Retain linked views, masks and signal logs as available; list exact payload file names, byte counts, SHA-256 in `EvidenceManifest.files` sorted by path. If receipt model hash present, include `model_manifest.json`; when a request is provided bind its actual exact SHA and claim. Exclude `manifest.json`/`manifest.sig` from payload hash list. Write exact UTF-8 manifest bytes once, sign these bytes using Android Keystore P-256 ECDSA with `SHA256withECDSA` (DER signature), no double hash. Export public key PEM via a separate trusted transfer for verification; never export private key, never infer trust from a key bundled in ZIP. Use demo signer labeling and separate attestation/freshness. If signing unavailable, clearly unsigned; verifier will reject as missing signature.
 
@@ -125,13 +128,13 @@ Valid archive outputs `VALID_UNDER_SUPPLIED_KEY`, `NOT_ATTESTED`, `NOT_CHECKED` 
 
 ## 6. Device capture and acceptance
 
-See `reports/PHYSICAL_QA_PROTOCOL.md` for exact recorder data, G0 (10 transitions each of 2 lights), G0b (five commissioning cases), G1 (15 real/screen/print sessions), G2/G3 distinct object groups (target 80 each, minimum target 40 each). Record all attempts including failures, no private bytes in public Git. Export `native-run.json` as wrapper `{ "config_sha256": "<exact hash>", "result": <AnalysisResult JSON> }`; Python `replay` writes equivalent wrapper with provenance and hashes. Run `probe-session`, then `replay`, then `parity` commands from protocol with actual same config; 5 independent sessions preliminary, >=10 final. Compare ID/state/reason exact, correlation ±0.01, residual ±0.2px, relative change ±0.01 and documented metrics tolerance. Sender cannot satisfy physical obligations using replay. Actual G2/G3 calibration and heldout required before claiming validated physical outcomes. Presentation classification remains disabled in this revision even after descriptive config freeze; enable only after proper corroboration and evaluation reviewed by both owners.
+See `reports/PHYSICAL_QA_PROTOCOL.md` for exact recorder data, G0 (10 transitions each of 2 lights), G0b (five commissioning cases), G1 (15 real/screen/print sessions), G2/G3 distinct object groups (target 80 each, minimum target 40 each). Record all attempts including failures, no private bytes in public Git. Export `native-run.json` as wrapper `{ "config_sha256": "<exact config hash>", "session_sha256": "<exact exported input digest>", "result": <AnalysisResult JSON> }`. Compute the latter using `EvidenceDigests.sessionSha256(session) { relativePath -> openExactExportedFile(relativePath) }` after exporting exact bytes (including session.json). Use the same frozen session for engine analysis. Python `replay` writes equivalent wrapper with provenance and hashes. Run `probe-session`, then `replay`, then `parity` commands from protocol with actual same config; 5 independent sessions preliminary, >=10 final. Compare ID/state/reason exact, correlation ±0.01, residual ±0.2px, relative change ±0.01 and documented metrics tolerance. Sender cannot satisfy physical obligations using replay. Actual G2/G3 calibration and heldout required before claiming validated physical outcomes. Presentation classification remains disabled in this revision even after descriptive config freeze; enable only after proper corroboration and evaluation reviewed by both owners.
 
 Device proof: clean offline install, model hash/load, no INTERNET permission, cancel/background/timeout torch off, sensor timing, original linkage, unavailable state, one retry, valid signed ZIP and tamper rejection, 30-run stability, actual latency/FPS/RAM/thermal. Return app SHA, OS/device and native OpenCV/runtime versions, raw consented exports and actual logs privately. Ankit will compare, diagnose and fix owned engine issues. Both sign off and Devraj merges reviewed AI code into app branch.
 
 ## 7. Verification and rollback
 
-- Python/Kotlin known-math and real desktop OpenCV adapter synthetic tests passed; shared synthetic fixture parity passed in hosted CI run 50341564821 (31 Python tests and Gradle BUILD SUCCESSFUL). Actual commands/run links in `reports/ML_EXECUTION_REPORT.md`.
+- Python/Kotlin known-math and real desktop OpenCV adapter synthetic tests passed; shared synthetic fixture parity passed in hosted CI run 50345658444 (38 Python tests and Gradle BUILD SUCCESSFUL). Actual commands/run links in `reports/ML_EXECUTION_REPORT.md`.
 - Kaggle verified model bytes and runtime inference, then recovered from an initial runtime API naming error. No model weights or raw data committed; no custom training performed.
 - No real-phone export, package, physical calibration/heldout, Android build, device performance or offline proof presently available. Device readiness explicitly pending.
 - On integration failure use same config/model SHA, retain original files, record exact failing input/revision/native logs, revert adapter/app changes to prior known good integration revision or use manual ROI + INCONCLUSIVE; never assume a changed asset/version is equivalent. For engine errors fix source and re-run hosted plus real parity. No force-push/direct main changes.
