@@ -32,7 +32,7 @@
 | Policy/recovery | IMPLEMENTED_AND_TESTED (fixture) | Python/Kotlin integrated session and recovery tests passed, CI 50338327959 |
 | Native Android integration | NOT_STARTED | No app in repository baseline, Devraj owns |
 | Independent verifier | IMPLEMENTED_AND_TESTED (synthetic zip) | P-256 supplied-key, strict manifest, tamper and archive tests passed; actual Devraj package pending |
-| Physical calibration and holdout | BLOCKED | Ankit confirmed no Devraj phone exports available yet; G0–G3 actual data required |
+| Physical calibration and holdout | BLOCKED (tools implemented/tested fixture) | Group manifest, calibration/freeze/heldout and parity CLI implemented; no Devraj recordings yet |
 | Android phone test / offline / stability | NOT_RUN | Devraj device proof |
 | Model training, passive detector, LLM, ARCore, SDK | NOT_STARTED (deferred/optional) | No custom training Round 2 |
 | Kaggle jobs | IMPLEMENTED_AND_TESTED (remote CPU smoke) | Private kernel version 1 complete, verified asset bytes, no local model download |

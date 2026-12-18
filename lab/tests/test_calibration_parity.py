@@ -1,0 +1,36 @@
+import csv
+import copy
+import pytest
+from aslishot_lab.calibration import read_manifest, calibrate, high_threshold, freeze_reviewed_config
+from aslishot_lab.parity import compare
+from aslishot_lab.schema import ROOT, read_json
+
+
+def test_group_leakage_and_insufficient_calibration(tmp_path):
+    path=tmp_path/"manifest.csv"
+    row={"session_id":"one","object_group":"obj","split":"calibration","presentation":"REAL","lighting":"room","material":"paper","operator":"A","path":"capture","session_sha256":"0"*64}
+    with path.open("w",newline="") as file:
+        writer=csv.DictWriter(file,fieldnames=row.keys());writer.writeheader();writer.writerow(row);writer.writerow({**row,"session_id":"two","split":"heldout","session_sha256":"1"*64})
+    with pytest.raises(ValueError,match="crosses splits"):read_manifest(path)
+    with path.open("w",newline="") as file:
+        writer=csv.DictWriter(file,fieldnames=row.keys()); writer.writeheader()
+    report=calibrate(path,ROOT/"config/thresholds.v4.dev.json",tmp_path/"report")
+    assert report["status"]=="INSUFFICIENT_CALIBRATION_DATA"
+    assert report["summary"]["all"]["total"]==0
+
+
+def test_parity_exact_states_and_numeric_tolerance():
+    o=read_json(ROOT/"fixtures/observation.json"); o["metrics"]={"relative_change":.3,"median_residual_px":3.0}
+    result={"source":"REPLAY_LAB","outcome":"INCONCLUSIVE","observations":[o]}
+    other=copy.deepcopy(result); other["observations"][0]["metrics"]["median_residual_px"]=3.1
+    config=read_json(ROOT/"config/thresholds.v4.dev.json")
+    assert compare(result,other,config)["status"]=="PASS"
+    other["observations"][0]["state"]="SUPPORTED"
+    assert compare(result,other,config)["status"]=="FAIL"
+
+
+def test_threshold_candidate_requires_adequate_counts():
+    assert high_threshold([0,1],[0,1]) is None
+    candidate=high_threshold([0]*20+[1]*20,[0]*20+[1]*20)
+    assert candidate["threshold"]==1 and candidate["calibration_tpr"]==1 and candidate["calibration_fpr"]==0
+    assert high_threshold([0]*40,[0]*20+[1]*20) is None

@@ -30,3 +30,5 @@ jobs:
       - run: python -m pip install -r lab/requirements.lock
       - run: python -m pytest -q
         working-directory: lab
+        env:
+          ASLISHOT_NATIVE_FIXTURE: ../engine-core/opencv-adapter/build/fixture-analysis.json

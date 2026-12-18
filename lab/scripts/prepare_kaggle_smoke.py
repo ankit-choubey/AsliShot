@@ -34,8 +34,9 @@ if __name__ == "__main__":
                 options=vision.InteractiveSegmenterOptions(base_options=mp.tasks.BaseOptions(model_asset_path=str(path)))
                 with vision.InteractiveSegmenter.create_from_options(options) as segmenter:
                     segmenter.set_image(image)
-                    stroke=vision.Stroke(brush_mode=vision.InteractiveSegmenterBrushMode.POSITIVE,points=[vision.StrokePoint(x=.5,y=.5)],is_completed=True)
+                    stroke=vision.InteractiveSegmenterStroke(brush_mode=vision.InteractiveSegmenterBrushMode.POSITIVE,points=[vision.InteractiveSegmenterStrokePoint(x=.5,y=.5)],is_completed=True)
                     first=np.array(segmenter.segment([stroke]).numpy_view(),dtype=np.float32,copy=True)
+                    segmenter.set_image(image)
                     second=np.array(segmenter.segment([stroke]).numpy_view(),dtype=np.float32,copy=True)
                 if first.size==0 or first.shape!=second.shape or not np.isfinite(first).all() or not np.isfinite(second).all(): raise ValueError("invalid mask")
                 minimum=float(first.min()); maximum=float(first.max()); difference=float(np.max(np.abs(first-second)))
@@ -44,6 +45,8 @@ if __name__ == "__main__":
                 result["status"]="INFERENCE_SMOKE_PASSED"
     except Exception as error:
         result["error_type"] = type(error).__name__
+        # Error class and message from this synthetic public-asset run only.
+        result["error_message"] = str(error)[:300]
         result["status"] = "FAILED"
     finally:
         result["elapsed_s"] = time.monotonic()-started

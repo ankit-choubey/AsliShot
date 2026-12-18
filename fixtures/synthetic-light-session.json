@@ -1,0 +1,401 @@
+{
+  "schema_version": 4,
+  "session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+  "claim_id": "fixture-demo",
+  "attempt": 0,
+  "source": "REPLAY_LAB",
+  "device": {
+    "model": "synthetic-fixture",
+    "os": "fixture",
+    "camera_id": "fixture",
+    "hardware_level": null,
+    "timestamp_source": "REALTIME"
+  },
+  "frame_size": {
+    "width": 192,
+    "height": 192
+  },
+  "main_photo": {
+    "path": "main.jpg",
+    "source": "REPLAY_LAB",
+    "frame_timestamp_ns": "1000000000",
+    "analysis_frame_id": "f0",
+    "continuity_status": "LINKED"
+  },
+  "region_set": {
+    "anchor_frame_id": "f0",
+    "object_mask": "obj.png",
+    "claim_mask": "claim.png",
+    "reference_mask": "ref.png",
+    "background_mask": null,
+    "user_confirmed": true,
+    "reference_comparability": "REVIEWED",
+    "coordinate_space": "ANALYSIS_UPRIGHT"
+  },
+  "pose_count": 1,
+  "frames": [
+    {
+      "frame_id": "f0",
+      "path": "f0.png",
+      "timestamp_ns": "1000000000",
+      "arrival_elapsed_ns": "1000000000",
+      "phase": "MAIN",
+      "pose": 0,
+      "slot": null,
+      "actual_torch": false,
+      "settled": true,
+      "exposure_ns": "10000000",
+      "iso": 100,
+      "ae_locked": true,
+      "awb_locked": true,
+      "focus_diopters": 1.0,
+      "flash_state": "READY",
+      "metadata_match": "EXACT",
+      "rotation_deg": 0,
+      "reasons": [
+        "SYNTHETIC_FIXTURE"
+      ]
+    },
+    {
+      "frame_id": "f1",
+      "path": "f1.png",
+      "timestamp_ns": "1050000000",
+      "arrival_elapsed_ns": "1050000000",
+      "phase": "POSE1_OFF",
+      "pose": 1,
+      "slot": 0,
+      "actual_torch": false,
+      "settled": true,
+      "exposure_ns": "10000000",
+      "iso": 100,
+      "ae_locked": true,
+      "awb_locked": true,
+      "focus_diopters": 1.0,
+      "flash_state": "READY",
+      "metadata_match": "EXACT",
+      "rotation_deg": 0,
+      "reasons": [
+        "SYNTHETIC_FIXTURE"
+      ]
+    },
+    {
+      "frame_id": "f2",
+      "path": "f2.png",
+      "timestamp_ns": "1100000000",
+      "arrival_elapsed_ns": "1100000000",
+      "phase": "POSE1_OFF",
+      "pose": 1,
+      "slot": 0,
+      "actual_torch": false,
+      "settled": true,
+      "exposure_ns": "10000000",
+      "iso": 100,
+      "ae_locked": true,
+      "awb_locked": true,
+      "focus_diopters": 1.0,
+      "flash_state": "READY",
+      "metadata_match": "EXACT",
+      "rotation_deg": 0,
+      "reasons": [
+        "SYNTHETIC_FIXTURE"
+      ]
+    },
+    {
+      "frame_id": "f3",
+      "path": "f3.png",
+      "timestamp_ns": "1150000000",
+      "arrival_elapsed_ns": "1150000000",
+      "phase": "POSE1_ON",
+      "pose": 1,
+      "slot": 1,
+      "actual_torch": true,
+      "settled": true,
+      "exposure_ns": "10000000",
+      "iso": 100,
+      "ae_locked": true,
+      "awb_locked": true,
+      "focus_diopters": 1.0,
+      "flash_state": "READY",
+      "metadata_match": "EXACT",
+      "rotation_deg": 0,
+      "reasons": [
+        "SYNTHETIC_FIXTURE"
+      ]
+    },
+    {
+      "frame_id": "f4",
+      "path": "f4.png",
+      "timestamp_ns": "1200000000",
+      "arrival_elapsed_ns": "1200000000",
+      "phase": "POSE1_ON",
+      "pose": 1,
+      "slot": 1,
+      "actual_torch": true,
+      "settled": true,
+      "exposure_ns": "10000000",
+      "iso": 100,
+      "ae_locked": true,
+      "awb_locked": true,
+      "focus_diopters": 1.0,
+      "flash_state": "READY",
+      "metadata_match": "EXACT",
+      "rotation_deg": 0,
+      "reasons": [
+        "SYNTHETIC_FIXTURE"
+      ]
+    },
+    {
+      "frame_id": "f5",
+      "path": "f5.png",
+      "timestamp_ns": "1250000000",
+      "arrival_elapsed_ns": "1250000000",
+      "phase": "POSE1_OFF",
+      "pose": 1,
+      "slot": 2,
+      "actual_torch": false,
+      "settled": true,
+      "exposure_ns": "10000000",
+      "iso": 100,
+      "ae_locked": true,
+      "awb_locked": true,
+      "focus_diopters": 1.0,
+      "flash_state": "READY",
+      "metadata_match": "EXACT",
+      "rotation_deg": 0,
+      "reasons": [
+        "SYNTHETIC_FIXTURE"
+      ]
+    },
+    {
+      "frame_id": "f6",
+      "path": "f6.png",
+      "timestamp_ns": "1300000000",
+      "arrival_elapsed_ns": "1300000000",
+      "phase": "POSE1_OFF",
+      "pose": 1,
+      "slot": 2,
+      "actual_torch": false,
+      "settled": true,
+      "exposure_ns": "10000000",
+      "iso": 100,
+      "ae_locked": true,
+      "awb_locked": true,
+      "focus_diopters": 1.0,
+      "flash_state": "READY",
+      "metadata_match": "EXACT",
+      "rotation_deg": 0,
+      "reasons": [
+        "SYNTHETIC_FIXTURE"
+      ]
+    },
+    {
+      "frame_id": "f7",
+      "path": "f7.png",
+      "timestamp_ns": "1350000000",
+      "arrival_elapsed_ns": "1350000000",
+      "phase": "POSE1_ON",
+      "pose": 1,
+      "slot": 3,
+      "actual_torch": true,
+      "settled": true,
+      "exposure_ns": "10000000",
+      "iso": 100,
+      "ae_locked": true,
+      "awb_locked": true,
+      "focus_diopters": 1.0,
+      "flash_state": "READY",
+      "metadata_match": "EXACT",
+      "rotation_deg": 0,
+      "reasons": [
+        "SYNTHETIC_FIXTURE"
+      ]
+    },
+    {
+      "frame_id": "f8",
+      "path": "f8.png",
+      "timestamp_ns": "1400000000",
+      "arrival_elapsed_ns": "1400000000",
+      "phase": "POSE1_ON",
+      "pose": 1,
+      "slot": 3,
+      "actual_torch": true,
+      "settled": true,
+      "exposure_ns": "10000000",
+      "iso": 100,
+      "ae_locked": true,
+      "awb_locked": true,
+      "focus_diopters": 1.0,
+      "flash_state": "READY",
+      "metadata_match": "EXACT",
+      "rotation_deg": 0,
+      "reasons": [
+        "SYNTHETIC_FIXTURE"
+      ]
+    },
+    {
+      "frame_id": "f9",
+      "path": "f9.png",
+      "timestamp_ns": "1450000000",
+      "arrival_elapsed_ns": "1450000000",
+      "phase": "POSE1_OFF",
+      "pose": 1,
+      "slot": 4,
+      "actual_torch": false,
+      "settled": true,
+      "exposure_ns": "10000000",
+      "iso": 100,
+      "ae_locked": true,
+      "awb_locked": true,
+      "focus_diopters": 1.0,
+      "flash_state": "READY",
+      "metadata_match": "EXACT",
+      "rotation_deg": 0,
+      "reasons": [
+        "SYNTHETIC_FIXTURE"
+      ]
+    },
+    {
+      "frame_id": "f10",
+      "path": "f10.png",
+      "timestamp_ns": "1500000000",
+      "arrival_elapsed_ns": "1500000000",
+      "phase": "POSE1_OFF",
+      "pose": 1,
+      "slot": 4,
+      "actual_torch": false,
+      "settled": true,
+      "exposure_ns": "10000000",
+      "iso": 100,
+      "ae_locked": true,
+      "awb_locked": true,
+      "focus_diopters": 1.0,
+      "flash_state": "READY",
+      "metadata_match": "EXACT",
+      "rotation_deg": 0,
+      "reasons": [
+        "SYNTHETIC_FIXTURE"
+      ]
+    },
+    {
+      "frame_id": "f11",
+      "path": "f11.png",
+      "timestamp_ns": "1550000000",
+      "arrival_elapsed_ns": "1550000000",
+      "phase": "POSE1_ON",
+      "pose": 1,
+      "slot": 5,
+      "actual_torch": true,
+      "settled": true,
+      "exposure_ns": "10000000",
+      "iso": 100,
+      "ae_locked": true,
+      "awb_locked": true,
+      "focus_diopters": 1.0,
+      "flash_state": "READY",
+      "metadata_match": "EXACT",
+      "rotation_deg": 0,
+      "reasons": [
+        "SYNTHETIC_FIXTURE"
+      ]
+    },
+    {
+      "frame_id": "f12",
+      "path": "f12.png",
+      "timestamp_ns": "1600000000",
+      "arrival_elapsed_ns": "1600000000",
+      "phase": "POSE1_ON",
+      "pose": 1,
+      "slot": 5,
+      "actual_torch": true,
+      "settled": true,
+      "exposure_ns": "10000000",
+      "iso": 100,
+      "ae_locked": true,
+      "awb_locked": true,
+      "focus_diopters": 1.0,
+      "flash_state": "READY",
+      "metadata_match": "EXACT",
+      "rotation_deg": 0,
+      "reasons": [
+        "SYNTHETIC_FIXTURE"
+      ]
+    }
+  ],
+  "torch_events": [
+    {
+      "pose": 1,
+      "slot": 0,
+      "requested": false,
+      "command_elapsed_ns": "1040000000",
+      "future_completed_elapsed_ns": "1049000000",
+      "reported_state": false,
+      "first_stable_frame_id": "f1",
+      "clock_basis": "REALTIME",
+      "status": "OBSERVED"
+    },
+    {
+      "pose": 1,
+      "slot": 1,
+      "requested": true,
+      "command_elapsed_ns": "1140000000",
+      "future_completed_elapsed_ns": "1149000000",
+      "reported_state": true,
+      "first_stable_frame_id": "f3",
+      "clock_basis": "REALTIME",
+      "status": "OBSERVED"
+    },
+    {
+      "pose": 1,
+      "slot": 2,
+      "requested": false,
+      "command_elapsed_ns": "1240000000",
+      "future_completed_elapsed_ns": "1249000000",
+      "reported_state": false,
+      "first_stable_frame_id": "f5",
+      "clock_basis": "REALTIME",
+      "status": "OBSERVED"
+    },
+    {
+      "pose": 1,
+      "slot": 3,
+      "requested": true,
+      "command_elapsed_ns": "1340000000",
+      "future_completed_elapsed_ns": "1349000000",
+      "reported_state": true,
+      "first_stable_frame_id": "f7",
+      "clock_basis": "REALTIME",
+      "status": "OBSERVED"
+    },
+    {
+      "pose": 1,
+      "slot": 4,
+      "requested": false,
+      "command_elapsed_ns": "1440000000",
+      "future_completed_elapsed_ns": "1449000000",
+      "reported_state": false,
+      "first_stable_frame_id": "f9",
+      "clock_basis": "REALTIME",
+      "status": "OBSERVED"
+    },
+    {
+      "pose": 1,
+      "slot": 5,
+      "requested": true,
+      "command_elapsed_ns": "1540000000",
+      "future_completed_elapsed_ns": "1549000000",
+      "reported_state": true,
+      "first_stable_frame_id": "f11",
+      "clock_basis": "REALTIME",
+      "status": "OBSERVED"
+    }
+  ],
+  "motion_request": null,
+  "gyro_path": null,
+  "accel_path": null,
+  "config_version": "4.0.0-dev",
+  "model_manifest_sha256": null,
+  "capability_profile_id": null,
+  "session_errors": [
+    "SYNTHETIC_FIXTURE"
+  ]
+}

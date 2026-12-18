@@ -11,6 +11,9 @@ from jsonschema import ValidationError
 from .io import load_session
 from .analysis import analyze_session
 from .schema import read_json
+from .verify import verify_archive
+from .parity import compare
+from .calibration import calibrate, evaluate, freeze_reviewed_config
 
 
 def main(argv=None) -> int:
@@ -22,8 +25,38 @@ def main(argv=None) -> int:
     replay.add_argument("--session", type=Path, required=True)
     replay.add_argument("--config", type=Path, required=True)
     replay.add_argument("--out", type=Path, required=True)
+    verify = commands.add_parser("verify", help="independently verify signed evidence ZIP")
+    verify.add_argument("--zip", type=Path, required=True)
+    verify.add_argument("--trusted-key", type=Path, required=True)
+    verify.add_argument("--expected-claim")
+    verify.add_argument("--expected-request-sha256")
+    parity = commands.add_parser("parity", help="compare native and Python session observations")
+    parity.add_argument("--android",type=Path,required=True); parity.add_argument("--python",type=Path,required=True); parity.add_argument("--config",type=Path,required=True)
+    for name in ("calibrate","eval-physical"):
+        command=commands.add_parser(name)
+        command.add_argument("--manifest",type=Path,required=True); command.add_argument("--config",type=Path,required=True); command.add_argument("--out",type=Path,required=True)
+        if name=="eval-physical": command.add_argument("--calibration-report",type=Path,required=True)
+    freeze=commands.add_parser("freeze-config",help="freeze a reviewed descriptive config using the exact calibration report")
+    freeze.add_argument("--config",type=Path,required=True); freeze.add_argument("--calibration-report",type=Path,required=True); freeze.add_argument("--out",type=Path,required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == "freeze-config":
+            print(json.dumps(freeze_reviewed_config(args.config,args.calibration_report,args.out),allow_nan=False))
+            return 0
+        if args.command == "parity":
+            result=compare(read_json(args.android),read_json(args.python),read_json(args.config))
+            print(json.dumps(result,allow_nan=False))
+            return 0 if result["status"]=="PASS" else 1
+        if args.command in ("calibrate","eval-physical"):
+            result=calibrate(args.manifest,args.config,args.out) if args.command=="calibrate" else evaluate(args.manifest,args.config,args.calibration_report,args.out)
+            print(json.dumps({"status":result["status"],"summary":result["summary"]},allow_nan=False))
+            return 0 if result["status"] in ("CANDIDATE_REVIEW_REQUIRED","MEASURED_DESCRIPTIVE") else 1
+        if args.command == "verify":
+            with args.trusted_key.open("rb") as key_file:
+                key = key_file.read(8193)
+            result = verify_archive(args.zip, key, expected_claim=args.expected_claim, expected_request_sha256=args.expected_request_sha256)
+            print(json.dumps(result, allow_nan=False))
+            return 0 if result["integrity"] == "VALID_UNDER_SUPPLIED_KEY" else 1
         started = time.monotonic()
         session = load_session(args.session)
         if args.command == "replay":
