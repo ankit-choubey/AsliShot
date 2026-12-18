@@ -81,4 +81,19 @@ class SessionParityTest {
         }
     }
 
+
+    @Test fun unstableReferenceExtrapolationAbstains() {
+        OpenCV.loadLocally()
+        val reference = (20..64 step 8).flatMap { x -> (20..64 step 8).map { y -> Point(x.toDouble(), y.toDouble()) } }
+        val moved = reference.mapIndexed { i,p ->
+            Point(p.x + 20 + .3*kotlin.math.sin(i*.7), p.y + .3*kotlin.math.cos(i*1.3))
+        }
+        val claim = reference.map { Point(it.x+150, it.y+150) }
+        val (fit, validation) = Geometry.splitReference(Correspondences(reference,moved))
+        val result = Geometry.compareLocal(OpenCvBackend(), fit, validation,
+            Correspondences(claim, claim.map { Point(it.x+20,it.y) }))
+        assertEquals("REFERENCE_PROJECTION_UNSTABLE",result.reason)
+        assertEquals(null,result.deltaPx)
+    }
+
 }

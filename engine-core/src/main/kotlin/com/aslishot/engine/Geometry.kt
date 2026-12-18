@@ -50,17 +50,23 @@ object Tracking {
 }
 
 object Geometry {
+    private fun project(point: Point, matrix: DoubleArray): Point? {
+        val denominator = matrix[6]*point.x + matrix[7]*point.y + matrix[8]
+        if (!denominator.isFinite() || kotlin.math.abs(denominator) < 1e-9) return null
+        val x = (matrix[0]*point.x + matrix[1]*point.y + matrix[2])/denominator
+        val y = (matrix[3]*point.x + matrix[4]*point.y + matrix[5])/denominator
+        if (!x.isFinite() || !y.isFinite()) return null
+        return Point(x,y)
+    }
+
     fun summary(matches: Correspondences, matrix: DoubleArray, threshold: Double): GeometryMetrics? {
         if (matrix.size != 9 || matches.source.isEmpty() || matrix.any { !it.isFinite() }) return null
         val count = matches.source.size
         val errors = DoubleArray(count); val flow = DoubleArray(count)
         for (i in 0 until count) {
             val p = matches.source[i]; val q = matches.target[i]
-            val denominator = matrix[6]*p.x + matrix[7]*p.y + matrix[8]
-            if (!denominator.isFinite() || kotlin.math.abs(denominator) < 1e-9) return null
-            val x = (matrix[0]*p.x + matrix[1]*p.y + matrix[2])/denominator
-            val y = (matrix[3]*p.x + matrix[4]*p.y + matrix[5])/denominator
-            errors[i] = hypot(x-q.x, y-q.y); flow[i] = hypot(q.x-p.x,q.y-p.y)
+            val projected = project(p,matrix) ?: return null
+            errors[i] = hypot(projected.x-q.x, projected.y-q.y); flow[i] = hypot(q.x-p.x,q.y-p.y)
             if (!errors[i].isFinite() || !flow[i].isFinite()) return null
         }
         val within = errors.count { it <= threshold }.toDouble() / count
@@ -91,6 +97,30 @@ object Geometry {
         val cl = summary(claim,h.matrix,threshold) ?: return unavailable("INADEQUATE_GEOMETRY")
         if (minOf(ref.medianFlowPx,cl.medianFlowPx) < minimumFlow) return unavailable("INADEQUATE_GEOMETRY")
         if (ref.medianResidualPx > threshold) return unavailable("HELDOUT_REFERENCE_ERROR",ref)
+        // A reference fit must remain stable when extrapolated to claim points.
+        val all = Correspondences(fit.source + validation.source, fit.target + validation.target)
+        val order = all.source.indices.sortedWith(compareBy({all.source[it].y},{all.source[it].x}))
+        fun select(indices: List<Int>) = Correspondences(indices.map { all.source[it] },indices.map { all.target[it] })
+        val primary = claim.source.map { project(it,h.matrix) ?: return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref) }
+        for (fold in listOf(0,2)) {
+            val alternateFit = select(order.filterIndexed { i,_ -> i % 3 != fold })
+            val alternateValidation = select(order.filterIndexed { i,_ -> i % 3 == fold })
+            if (alternateFit.source.size < 12) return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref)
+            val alternate = cv.homography(alternateFit.source,alternateFit.target,threshold)
+                ?: return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref)
+            if (alternate.matrix.size != 9 || alternate.inliers.size != alternateFit.source.size ||
+                alternate.inliers.count { it }.toDouble()/alternateFit.source.size < .8 ||
+                !Tracking.spread(alternateFit.source.filterIndexed { i,_ -> alternate.inliers[i] }))
+                return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref)
+            val validationMetrics = summary(alternateValidation,alternate.matrix,threshold)
+                ?: return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref)
+            val differences = claim.source.mapIndexed { i,p ->
+                val projected = project(p,alternate.matrix) ?: return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref)
+                hypot(projected.x-primary[i].x,projected.y-primary[i].y)
+            }.toDoubleArray()
+            if (validationMetrics.medianResidualPx > threshold || median(differences) > threshold)
+                return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref)
+        }
         return LocalGeometry(ref,cl,cl.medianResidualPx-ref.medianResidualPx,cl.normalizedResidual-ref.normalizedResidual,null)
     }
 }

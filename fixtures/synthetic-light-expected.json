@@ -508,7 +508,7 @@
         "quality-reference"
       ],
       "config_version": "4.0.0-dev",
-      "method_version": "geometry_comparison-v1",
+      "method_version": "geometry_comparison-v2",
       "limitations": [
         "Descriptive evidence; no assertion of damage cause or presentation identity."
       ]

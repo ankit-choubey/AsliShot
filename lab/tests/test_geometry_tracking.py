@@ -39,3 +39,13 @@ def test_pre_motion_displacement_is_not_counted():
     assert len(src)>12 and min(retention)>.4
     assert np.median(dst-src,axis=0)==pytest.approx([0,0],abs=.1)
     assert direction_check(src,dst,"LEFT",0)["reason"]=="INSUFFICIENT_LATERAL_MOTION"
+
+
+def test_unstable_reference_projection_abstains():
+    reference = np.float32([(x, y) for x in range(20, 65, 8) for y in range(20, 65, 8)])
+    indices = np.arange(len(reference))
+    moved = reference + [20, 0] + np.column_stack((.3*np.sin(indices*.7), .3*np.cos(indices*1.3)))
+    claim = reference + 150
+    result = compare_local_geometry(*split_reference(reference, moved), claim, claim + [20, 0])
+    assert result["reason"] == "REFERENCE_PROJECTION_UNSTABLE"
+    assert "median_residual_delta_px" not in result

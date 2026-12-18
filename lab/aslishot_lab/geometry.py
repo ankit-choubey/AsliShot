@@ -3,14 +3,21 @@ import numpy as np
 from .tracking import homography, spread
 
 
+def project(src, matrix):
+    homogeneous = np.column_stack((src, np.ones(len(src)))) @ np.asarray(matrix).T
+    if not np.isfinite(homogeneous).all() or np.any(np.abs(homogeneous[:,2]) < 1e-9):
+        return None
+    return homogeneous[:,:2] / homogeneous[:,2,None]
+
+
 def geometry_summary(src, dst, matrix, threshold_px=2.0):
     src, dst = np.asarray(src, float), np.asarray(dst, float)
     if src.shape != dst.shape or src.ndim != 2 or src.shape[1] != 2 or not len(src):
         return None
-    homogeneous = np.column_stack((src, np.ones(len(src)))) @ np.asarray(matrix).T
-    if not np.isfinite(homogeneous).all() or np.any(np.abs(homogeneous[:,2]) < 1e-9):
+    projected = project(src, matrix)
+    if projected is None:
         return None
-    residual = np.linalg.norm(homogeneous[:,:2] / homogeneous[:,2,None] - dst, axis=1)
+    residual = np.linalg.norm(projected - dst, axis=1)
     flow = np.linalg.norm(dst-src, axis=1)
     if not np.isfinite(residual).all() or not np.isfinite(flow).all():
         return None
@@ -35,6 +42,23 @@ def compare_local_geometry(ref_fit0, ref_fit1, ref_val0, ref_val1, claim0, claim
         return {"state": "INCONCLUSIVE", "reason": "INADEQUATE_GEOMETRY"}
     if reference["median_residual_px"] > threshold_px:
         return {"state": "INCONCLUSIVE", "reason": "HELDOUT_REFERENCE_ERROR", "reference": reference}
+    # Different reference subsets must predict a compatible position at the
+    # claim itself. Low in-sample error alone does not guarantee extrapolation.
+    src = np.concatenate((ref_fit0, ref_val0))
+    dst = np.concatenate((ref_fit1, ref_val1))
+    order = np.lexsort((src[:,0], src[:,1]))
+    primary = project(claim0, matrix)
+    for fold in (0, 2):
+        heldout = order[fold::3]
+        refit = np.delete(order, np.arange(fold, len(order), 3))
+        alternate, inliers = homography(src[refit], dst[refit], minimum=12, threshold_px=threshold_px)
+        if alternate is None or inliers.mean() < .8 or not spread(src[refit][inliers]):
+            return {"state": "INCONCLUSIVE", "reason": "REFERENCE_PROJECTION_UNSTABLE", "reference": reference}
+        alternate_validation = geometry_summary(src[heldout], dst[heldout], alternate, threshold_px)
+        alternate_claim = project(claim0, alternate)
+        if (alternate_validation is None or alternate_validation["median_residual_px"] > threshold_px
+                or alternate_claim is None or np.median(np.linalg.norm(alternate_claim-primary, axis=1)) > threshold_px):
+            return {"state": "INCONCLUSIVE", "reason": "REFERENCE_PROJECTION_UNSTABLE", "reference": reference}
     return {"state": "MEASURED_DESCRIPTION", "reference": reference, "claim": claim,
             "median_residual_delta_px": claim["median_residual_px"] - reference["median_residual_px"],
             "normalized_delta": claim["normalized_residual"] - reference["normalized_residual"]}
