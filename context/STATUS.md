@@ -23,7 +23,7 @@
 | Hosted CI | IMPLEMENTED_AND_TESTED | Run 50335380344 success; Kotlin and Python steps passed |
 | Shared schemas and ML lab | IMPLEMENTED_AND_TESTED (local fixture) | V4 contracts and fixtures, 4 pytest passed; Kotlin parity pending |
 | Export loader / validation | IMPLEMENTED_AND_TESTED (fixture) | 7 local tests passed; real Devraj export pending |
-| Quality and tracking | NOT_STARTED | ML2 |
+| Quality and tracking | IMPLEMENTED_UNVALIDATED (quality Kotlin pending, Python tested; tracking pending) | 9 local tests passed |
 | Light Witness | NOT_STARTED | ML2, G0/G1 actual sessions |
 | Geometry Witness | NOT_STARTED | ML2, G0/G1 actual sessions |
 | Motion and Damage Anchor | NOT_STARTED | ML2, actual export and parity |
