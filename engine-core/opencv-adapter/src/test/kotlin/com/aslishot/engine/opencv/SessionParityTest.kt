@@ -74,7 +74,7 @@ class SessionParityTest {
             for (id in listOf("anchor", "light-claim", "motion", "geometry-local")) {
                 assertEquals(State.SUPPORTED, observations.getValue(id).state, "$scenario $id")
             }
-            val delta = observations.getValue("geometry-local").metrics.getValue("median_residual_delta_px").content.toDouble()
+            val delta = observations.getValue("geometry-local").metrics.getValue("median_residual_delta_px")!!.content.toDouble()
             assertTrue(abs(delta - expectedDelta) <= 1.0, "$scenario residual delta $delta")
             assertEquals(State.INCONCLUSIVE, observations.getValue("motion-timing").state)
             assertEquals(Outcome.INCONCLUSIVE, result.outcome)
