@@ -31,3 +31,5 @@ Deployment is designed to run offline. Private captures, secrets, model weights 
 - [Portable Kotlin module](engine-core/README.md)
 - [Execution evidence](reports/ML_EXECUTION_REPORT.md)
 - [Physical QA protocol](reports/PHYSICAL_QA_PROTOCOL.md)
+
+- [AI engine maintenance and continuation handoff](ml-handoff/ASLISHOT_AI_ENGINE_CONTINUATION.md)

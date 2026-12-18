@@ -3,7 +3,7 @@
 **Updated**: 18 December 2026 (IST), pre-handoff review.
 **Owners**: Ankit (all non-Android algorithms, portable Kotlin/Python, models, evaluation, verifier, handoff); Devraj (Android app, capture/runtime bindings, signer, device builds/tests and integration). Decision 0001 supersedes older staffing; decision 0003 records approved branch/commit/push and lean CI policy.
 **Actual repository**: public `https://github.com/ankit-choubey/AsliShot.git`, base `main` at `86e31d1c043447dd43276642f758354f32082b08`; owned `feature/ai-engine`. Main protection deferred by Ankit; no main writes.
-**Last known-good engine source**: `6c7b06a075165a26200ba3eb728540614107fe98`, push verified; hosted CI run [50353265064](https://github.com/ankit-choubey/AsliShot/actions/runs/50353265064) SUCCESS, Kotlin/JVM actual desktop OpenCV, 43 Python tests, shared light and known geometry replay checks and stability regression. Source hashes in `reports/AI_ENGINE_RELEASE.json`.
+**Last known-good engine source**: `920035cd9afcb61e75dd396ca61677277286d589`, push verified; hosted CI run [50356145453](https://github.com/ankit-choubey/AsliShot/actions/runs/50356145453) SUCCESS, Kotlin/JVM actual desktop OpenCV, 49 Python tests, shared light, motion replay, stability/affine/minimum partition/recovery regressions. Source hashes in `reports/AI_ENGINE_RELEASE.json`.
 **Active milestone**: ML8 portable integration handoff READY_FOR_INTEGRATION (fixture level). ML3 and ML7 actual physical work BLOCKED pending Devraj's recorder/signer; Android validation NOT_RUN. No actual phone or field accuracy claim.
 
 ## Readiness
@@ -65,3 +65,7 @@ Final guarded revision `6c7b06a075165a26200ba3eb728540614107fe98`, hosted run 50
 ## Local affine recovery extension
 
 User requested improving remaining unavailable public cases and complete agent continuation handoff. Added geometry-comparison-v3 bounded local affine reference fallback after unstable homography; independent validation, minimum inliers, locality and stability gates preserved. Explicit projection model metric. Local 44 tests passed; hosted and public repeat pending; source and final handoff will be updated after actual results. See iteration 0029.
+
+## Final geometry recovery checkpoint
+
+V3 verified source 58de5cce56ce6928e4896cdc86ddc017c110a9fc (CI 50355194569 SUCCESS), v9 public coverage 5/8. V4 verified source 920035cd9afcb61e75dd396ca61677277286d589 (CI 50356145453 SUCCESS, 49 Python tests and actual desktop OpenCV Kotlin). V10/v11 at same source: six of eight scenes measurable with fixed claim including alternate reference retry, errors .069/.191/.172/.615/1.250/.069 px, mean .394; previous four unchanged, two additional reliable numerical measurements. Two scenes remain explicitly unavailable due insufficient/unstable correspondence despite bounded research alternatives. No physical accuracy or threshold changes. Minimum 20-point split now supports 12 fit/eight heldout; typed projection model and bounded recovery guidance are supplied to Android. Canonical updated source hashes and Devraj handoff, plus comprehensive [agent continuation](../ml-handoff/ASLISHOT_AI_ENGINE_CONTINUATION.md), ready. Actual permitted device capture/signer/QA and calibrated physical outcome remain open.
