@@ -73,3 +73,10 @@ def test_original_link_uses_real_image_for_distinct_exposure(tmp_path):
     Image.fromarray(np.full((192,192),80,dtype=np.uint8)).save(tmp_path/"main.jpg")
     assert anchor()["state"]=="INCONCLUSIVE"
     assert "ORIGINAL_LINK_UNPROVEN" in anchor()["reason_codes"]
+
+
+def test_recovery_respects_available_actions():
+    config=read_json(ROOT/"config/thresholds.v4.dev.json")
+    observations=[{"state":"INCONCLUSIVE","reason_codes":["TRACK_LOST"]}]
+    assert recovery(observations,0,config,user_allows=True,elapsed_s=1,budget_s=30,allowed_actions=set()) is None
+    assert recovery(observations,-1,config,user_allows=True,elapsed_s=1,budget_s=30) is None

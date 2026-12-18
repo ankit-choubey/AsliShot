@@ -176,7 +176,8 @@
         "snr_proxy": 24.0,
         "valid_pixels": 36864,
         "transition_count": 5,
-        "transition_positive_fraction": 1.0
+        "transition_positive_fraction": 1.0,
+        "response_band": "RESPONDS_DEV"
       },
       "units": {
         "coverage": "fraction",
@@ -188,7 +189,8 @@
         "snr_proxy": "unitless",
         "valid_pixels": "count",
         "transition_count": "count",
-        "transition_positive_fraction": "fraction"
+        "transition_positive_fraction": "fraction",
+        "response_band": "category"
       },
       "reason_codes": [
         "MEASUREMENT_COLLECTED"
@@ -233,7 +235,8 @@
         "snr_proxy": 24.0,
         "valid_pixels": 18432,
         "transition_count": 5,
-        "transition_positive_fraction": 1.0
+        "transition_positive_fraction": 1.0,
+        "response_band": "RESPONDS_DEV"
       },
       "units": {
         "coverage": "fraction",
@@ -245,7 +248,8 @@
         "snr_proxy": "unitless",
         "valid_pixels": "count",
         "transition_count": "count",
-        "transition_positive_fraction": "fraction"
+        "transition_positive_fraction": "fraction",
+        "response_band": "category"
       },
       "reason_codes": [
         "MEASUREMENT_COLLECTED"
@@ -291,7 +295,8 @@
         "snr_proxy": 24.0,
         "valid_pixels": 18432,
         "transition_count": 5,
-        "transition_positive_fraction": 1.0
+        "transition_positive_fraction": 1.0,
+        "response_band": "RESPONDS_DEV"
       },
       "units": {
         "coverage": "fraction",
@@ -303,7 +308,8 @@
         "snr_proxy": "unitless",
         "valid_pixels": "count",
         "transition_count": "count",
-        "transition_positive_fraction": "fraction"
+        "transition_positive_fraction": "fraction",
+        "response_band": "category"
       },
       "reason_codes": [
         "MEASUREMENT_COLLECTED"

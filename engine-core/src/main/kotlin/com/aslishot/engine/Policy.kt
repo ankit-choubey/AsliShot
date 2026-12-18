@@ -14,17 +14,17 @@ object Policy {
         }
         return Outcome.INCONCLUSIVE to listOf(reasons)
     }
-    fun recovery(observations: List<Observation>, attempt: Int, config: Thresholds, userAllows: Boolean, elapsedSeconds: Double, budgetSeconds: Double): String? {
-        if (!userAllows || attempt>=minOf(config.maxExtraCaptures,1) || elapsedSeconds>=budgetSeconds) return null
+    fun recovery(observations: List<Observation>, attempt: Int, config: Thresholds, userAllows: Boolean, elapsedSeconds: Double, budgetSeconds: Double, allowedActions: Set<String>? = null): String? {
+        if (!userAllows || attempt<0 || !elapsedSeconds.isFinite() || !budgetSeconds.isFinite() || elapsedSeconds<0 || budgetSeconds<=0 || attempt>=minOf(config.maxExtraCaptures,1) || elapsedSeconds>=budgetSeconds) return null
         val reasons=observations.filter { it.state==State.INCONCLUSIVE }.flatMap { it.reasonCodes }.toSet()
         val actions=listOf(
-            Triple(setOf("REGIONS_UNCONFIRMED","ORIGINAL_LINK_UNPROVEN","TRACK_LOST","FRAME_GAP"),"RETAKE_CLAIM_REGION",5),
+            Triple(setOf("REGIONS_UNCONFIRMED","ORIGINAL_LINK_UNPROVEN","TRACK_LOST","FRAME_GAP","ANCHOR_INSUFFICIENT_POINTS"),"RETAKE_CLAIM_REGION",5),
             Triple(setOf("BLUR","LOW_VALID_COVERAGE"),"HOLD_STEADY",3),
             Triple(setOf("ROI_TOO_SMALL"),"MOVE_CLOSER",4),
             Triple(setOf("GLARE"),"CHANGE_ANGLE",4),
             Triple(setOf("NO_VALID_COMPARABLE_REFERENCE"),"SELECT_REFERENCE",4),
             Triple(setOf("ROTATION_EXCESSIVE","INSUFFICIENT_LATERAL_MOTION"),"MOVE_SIDEWAYS",4),
         )
-        return actions.firstOrNull { (codes,_,cost) -> reasons.any { it in codes } && elapsedSeconds+cost<=budgetSeconds }?.second
+        return actions.firstOrNull { (codes,action,cost) -> (allowedActions==null || action in allowedActions) && reasons.any { it in codes } && elapsedSeconds+cost<=budgetSeconds }?.second
     }
 }

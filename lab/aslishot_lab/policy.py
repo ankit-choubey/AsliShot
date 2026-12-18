@@ -1,4 +1,5 @@
 """Conservative Round 2 outcome and one-step recovery."""
+import math
 
 
 def decide(source: str, observations: list[dict], config: dict, *, calibration_validated=False,
@@ -18,18 +19,18 @@ def decide(source: str, observations: list[dict], config: dict, *, calibration_v
     return {"outcome": "INCONCLUSIVE", "reason_codes": ["PRESENTATION_POLICY_NOT_VALIDATED"]}
 
 
-def recovery(observations: list[dict], attempt: int, config: dict, *, user_allows: bool, elapsed_s: float, budget_s: float) -> str | None:
-    if not user_allows or attempt >= min(config["max_extra_captures"], 1) or elapsed_s >= budget_s:
+def recovery(observations: list[dict], attempt: int, config: dict, *, user_allows: bool, elapsed_s: float, budget_s: float, allowed_actions: set[str] | None = None) -> str | None:
+    if not user_allows or attempt<0 or not math.isfinite(elapsed_s) or not math.isfinite(budget_s) or elapsed_s<0 or budget_s<=0 or attempt >= min(config["max_extra_captures"], 1) or elapsed_s >= budget_s:
         return None
     reasons = {reason for obs in observations for reason in obs["reason_codes"] if obs["state"] == "INCONCLUSIVE"}
     for codes, action, seconds in (
-        ({"REGIONS_UNCONFIRMED", "ORIGINAL_LINK_UNPROVEN", "TRACK_LOST", "FRAME_GAP"}, "RETAKE_CLAIM_REGION", 5),
+        ({"REGIONS_UNCONFIRMED", "ORIGINAL_LINK_UNPROVEN", "TRACK_LOST", "FRAME_GAP", "ANCHOR_INSUFFICIENT_POINTS"}, "RETAKE_CLAIM_REGION", 5),
         ({"BLUR", "LOW_VALID_COVERAGE"}, "HOLD_STEADY", 3),
         ({"ROI_TOO_SMALL"}, "MOVE_CLOSER", 4),
         ({"GLARE"}, "CHANGE_ANGLE", 4),
         ({"NO_VALID_COMPARABLE_REFERENCE"}, "SELECT_REFERENCE", 4),
         ({"ROTATION_EXCESSIVE", "INSUFFICIENT_LATERAL_MOTION"}, "MOVE_SIDEWAYS", 4),
     ):
-        if reasons & codes and elapsed_s + seconds <= budget_s:
+        if (allowed_actions is None or action in allowed_actions) and reasons & codes and elapsed_s + seconds <= budget_s:
             return action
     return None

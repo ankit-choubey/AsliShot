@@ -19,7 +19,7 @@ def metric_unit(key):
     if key.endswith("_code"):return "Y_code"
     if key=="laplacian_variance":return "Y_code_squared"
     if key in {"pixels","valid_pixels","n","reference_n","claim_n","transition_count"}:return "count"
-    if key=="original_link_method":return "category"
+    if key in {"original_link_method","response_band","plane_band","timing_band"}:return "category"
     if any(text in key for text in ("fraction","coverage","relative","normalized","retention")):return "fraction"
     return "unitless"
 
@@ -159,10 +159,13 @@ def _analyze_session(session, config):
             if reason: reasons.append(reason)
         metrics=light_result["metrics"] if light_result else {}
         if light_result:
+            corr=metrics["correlation"]
+            metrics["response_band"]="RESPONDS_DEV" if corr is not None and corr>=config["torch_corr_min"] and metrics["relative_change"]>=config["torch_rel_change_min"] and metrics["snr_proxy"]>=config["torch_min_snr_start"] else "WEAK_OR_AMBIGUOUS_DEV"
             if metrics["coverage"]<config["min_valid_fraction"]: reasons.append("LOW_VALID_COVERAGE")
             if metrics["valid_pixels"]<config["min_roi_pixels"]: reasons.append("ROI_TOO_SMALL")
         if not quality.get(scope): reasons.append("QUALITY_INVALID")
         if scope=="claim" and not anchored: reasons.append("ANCHOR_UNPROVEN")
+        if light_result and reasons:metrics["response_band"]="UNAVAILABLE"
         deps=[f"quality-{scope}"]+(["anchor"] if scope=="claim" else [])
         ok=add(f"light-{scope}","LIGHT_RESPONSE",scope,"registered controlled illumination measurement",metrics,reasons,deps,used,not reasons)
         light_results[scope]=light_result if ok else None
@@ -190,12 +193,16 @@ def _analyze_session(session, config):
             velocity=[value/((b-a)/1e9) for value,a,b in zip(flows,times,times[1:])]
             timing=timing_summary(times,velocity,session.sensors["accel"],meta["device"]["timestamp_source"])
     timing_state=timing.pop("state"); timing_reason=timing.pop("reason",None)
+    if timing_reason is None:timing["timing_band"]="MATCHES_DEV" if timing["energy_correlation"]>=config["motion_energy_corr_min"] and timing["onset_difference_ms"]<=config["motion_onset_tolerance_ms"] else "WEAK_OR_MISMATCH_DEV"
     if not valid_motion and timing_reason is None:timing_reason="MOTION_UNPROVEN"
     add("motion-timing","MOTION_TIMING","session","sensor and vision motion energy timing measurement",timing,[timing_reason] if timing_reason else None,["motion"],seq_ids,valid_motion and timing_state=="MEASURED_DESCRIPTION")
     if valid_motion and len(obj0)>=config["min_object_corners"] and spread(obj0):
         matrix,inliers=homography(obj0,obj1,threshold_px=config["ransac_threshold_px"])
         geometry=geometry_summary(obj0,obj1,matrix,config["ransac_threshold_px"]) if matrix is not None else None
-        if geometry: geometry["ransac_inlier_fraction"]=float(inliers.mean())
+        if geometry:
+            geometry["ransac_inlier_fraction"]=float(inliers.mean())
+            residual=geometry["median_residual_px"]; fraction=geometry["ransac_inlier_fraction"]
+            geometry["plane_band"]="PLANAR_COMPATIBLE_DEV" if residual<=config["geometry_planar_residual_px"] and fraction>=config["geometry_planar_inlier_min"] else "NONPLANAR_COMPATIBLE_DEV" if residual>=config["geometry_nonplanar_residual_px"] and fraction<=config["geometry_nonplanar_inlier_max"] else "AMBIGUOUS_DEV"
     else: geometry=None
     add("geometry-object","GEOMETRY","object","object-wide plane compatibility measurement",geometry,["INADEQUATE_GEOMETRY"] if geometry is None else None,["motion"],seq_ids,geometry is not None)
     local=None

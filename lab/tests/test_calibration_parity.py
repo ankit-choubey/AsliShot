@@ -49,3 +49,15 @@ def test_parity_requires_same_input_digest_and_metric_units():
     native["session_sha256"]="b"*64
     native["result"]["observations"][0]["units"]["track_retention"]="pixel"
     assert compare(native,reference,config,expected_config_sha256="a"*64)["status"]=="FAIL"
+
+
+def test_failed_exports_retained_and_not_counted_as_measurable():
+    from aslishot_lab.calibration import sufficient, summarize
+    rows=[]
+    for i in range(40):
+        rows.append({"object_group":str(i//8),"presentation":["REAL","PHONE_SCREEN","LAPTOP_SCREEN","PRINT"][i%4],"status":"MEASURED","outcome":"INCONCLUSIVE","observations":[{"state":"SUPPORTED","kind":"LIGHT_RESPONSE","scope_region_id":"CLAIM"}]})
+    rows.append({**rows[0],"status":"INVALID_EXPORT","observations":[]})
+    assert sufficient(rows)
+    assert summarize(rows)["all"]["total"]==41
+    assert summarize(rows)["all"]["invalid"]==1
+    assert not sufficient(rows[1:])

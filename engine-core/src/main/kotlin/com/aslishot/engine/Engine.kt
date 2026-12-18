@@ -49,7 +49,7 @@ class Engine(private val cv: CvPrimitives? = null) {
                 key.endsWith("_code") -> "Y_code"
                 key=="laplacian_variance" -> "Y_code_squared"
                 key in setOf("pixels","valid_pixels","n","reference_n","claim_n","transition_count") -> "count"
-                key=="original_link_method" -> "category"
+                key in setOf("original_link_method","response_band","plane_band","timing_band") -> "category"
                 listOf("fraction","coverage","relative","normalized","retention").any { it in key } -> "fraction"
                 else -> "unitless"
             } }
@@ -128,7 +128,9 @@ class Engine(private val cv: CvPrimitives? = null) {
                 if(quality[scope]!=true) reasons.add("QUALITY_INVALID")
                 if(scope==Scope.CLAIM && !anchored) reasons.add("ANCHOR_UNPROVEN")
                 val deps=listOf("quality-${scope.name.lowercase()}")+if(scope==Scope.CLAIM)listOf("anchor")else emptyList()
-                val ok=add("light-${scope.name.lowercase()}","LIGHT_RESPONSE",scope,"registered controlled illumination measurement",m?.toMetrics()?:emptyMap(),reasons,deps,stable.captures)
+                val lightMetrics=m?.toMetrics()?.toMutableMap()?:mutableMapOf()
+                if(m!=null)lightMetrics["response_band"]=JsonPrimitive(if(reasons.isNotEmpty())"UNAVAILABLE"else if(m.correlation!=null && m.correlation>=config.torchCorrMin && m.relativeChange>=config.torchRelChangeMin && m.snrProxy>=config.torchMinSnr)"RESPONDS_DEV"else "WEAK_OR_AMBIGUOUS_DEV")
+                val ok=add("light-${scope.name.lowercase()}","LIGHT_RESPONSE",scope,"registered controlled illumination measurement",lightMetrics,reasons,deps,stable.captures)
                 lights[scope]=if(ok)m else null
             }
             val cl=lights[Scope.CLAIM]; val ref=lights[Scope.REFERENCE]
@@ -155,12 +157,24 @@ class Engine(private val cv: CvPrimitives? = null) {
                 }
             }
             val timingReason=timing.reason ?: if(!validMotion)"MOTION_UNPROVEN"else null
-            val timingMetrics=buildMap { timing.correlation?.let{put("energy_correlation",JsonPrimitive(it))};timing.onsetDifferenceMs?.let{put("onset_difference_ms",JsonPrimitive(it))} }
+            val timingMetrics=buildMap {
+                timing.correlation?.let{put("energy_correlation",JsonPrimitive(it))};timing.onsetDifferenceMs?.let{put("onset_difference_ms",JsonPrimitive(it))}
+                val corr=timing.correlation; val onset=timing.onsetDifferenceMs
+                if(corr!=null && onset!=null)put("timing_band",JsonPrimitive(if(corr>=config.motionEnergyCorrMin && onset<=config.motionOnsetToleranceMs)"MATCHES_DEV"else "WEAK_OR_MISMATCH_DEV"))
+            }
             add("motion-timing","MOTION_TIMING",Scope.SESSION,"sensor and vision motion energy timing measurement",timingMetrics,listOfNotNull(timingReason),listOf("motion"),ids)
             val h=if(validMotion && obj.source.size>=config.minObjectCorners && Tracking.spread(obj.source))cv.homography(obj.source,obj.target,config.ransacThresholdPx)else null
             val g=if(h!=null)Geometry.summary(obj,h.matrix,config.ransacThresholdPx)else null
             val geomMetrics: MutableMap<String,JsonPrimitive?> = g?.toMetrics()?.toMutableMap()?:mutableMapOf()
-            if(g!=null && h!=null && h.inliers.isNotEmpty()) geomMetrics["ransac_inlier_fraction"]=JsonPrimitive(h.inliers.count { it }.toDouble()/h.inliers.size)
+            if(g!=null && h!=null && h.inliers.isNotEmpty()) {
+                val fraction=h.inliers.count { it }.toDouble()/h.inliers.size
+                geomMetrics["ransac_inlier_fraction"]=JsonPrimitive(fraction)
+                geomMetrics["plane_band"]=JsonPrimitive(when {
+                    g.medianResidualPx<=config.geometryPlanarResidualPx && fraction>=config.geometryPlanarInlierMin -> "PLANAR_COMPATIBLE_DEV"
+                    g.medianResidualPx>=config.geometryNonplanarResidualPx && fraction<=config.geometryNonplanarInlierMax -> "NONPLANAR_COMPATIBLE_DEV"
+                    else -> "AMBIGUOUS_DEV"
+                })
+            }
             add("geometry-object","GEOMETRY",Scope.OBJECT,"object-wide plane compatibility measurement",geomMetrics,if(g!=null)emptyList()else listOf("INADEQUATE_GEOMETRY"),listOf("motion"),ids)
             val referenceTracks=tracks[Scope.REFERENCE]?.matches; val claimTracks=tracks.getValue(Scope.CLAIM).matches
             val local=if(validMotion && regions.referenceComparability=="REVIEWED" && quality[Scope.REFERENCE]==true && referenceTracks!=null && referenceTracks.source.size>=config.minRefCorners && claimTracks.source.size>=config.minClaimCorners) {
