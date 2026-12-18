@@ -34,3 +34,49 @@ Kernel `theankitchoubey/aslishot-public-diagnostic`, free CPU, private, no input
 Version 2, 8 public Middlebury GT flow pairs: 2,983/3,053 eligible points retained (97.71%), 2,804/2,983 retained points within 2 px (94.00%); weighted mean endpoint error 0.5519 px. Remaining 70 lost points, 179 retained >2px, explicitly counted. Results on public images not guaranteed phone motion.
 
 Exact result files: `public-diagnostic-v1.json` SHA-256 `874091d059a4495fef2f6d832fb115c0a2c4b0faef7a933af51adef938e98d16`, `public-diagnostic-v2-flow.json` SHA-256 `99bc463fbce105069618f51e6b431bf5fc6238284edc8ea569cb016942253ba4`. Version 3 completed with exact NumPy 2.2.6 and OpenCV 4.12.0 reference versions (Kaggle Python 3.13.18). 31 eligible/36 target images across 13 categories, all 31 ran successfully. 31/31 controlled blur responses decreased; 31/31 +24 code light perturbations measured exactly; 4,454/4,600 known warp points retained, 31/31 homographies estimated, mean scene endpoint error 0.1035 px. MagicTouch mean IoU 0.7459, median 0.8610, 24/31 ≥0.5 and 20/31 ≥0.75. This confirms meaningful segmentation variability; confirm or manually correct every mask. Eight Middlebury public flow cases reproduced 2,983/3,053 retained and 2,804/2,983 within 2 px at the reference OpenCV version. Real multi-light pair diagnostic repeated. No errors; elapsed 126.38s total, not device inference latency. Exact result `public-diagnostic-v3-pinned.json` SHA-256 `8dbdab80dd32767e9cca50643a8a1a223a5a6caef64adc36adf8afbcd5a560d0`. V1 and v3 overlap in source images; do not pool counts as independent. No calibration threshold changed; physical verification gates remain open.
+
+## No-recording phase (18 December 2026)
+
+Ankit confirmed recording is currently prohibited by the event. Continue with existing public-data diagnostics and explicit replay fixtures; postpone physical gates until Devraj is permitted to operate the integrated app. No dataset found that provides the combined V4 capture procedure (selected claim/reference ROI, original exposure linkage, randomized phone torch commands and stable observed states, prompted translation, same-device synchronized inertial data, and physical ground truth).
+
+Additional primary-source candidates, inspected for applicability:
+
+| Source | Real signals | Limitation for V4 |
+|---|---|---|
+| [ADVIO](https://github.com/AaltoVision/ADVIO) | Smartphone video, accelerometer/gyroscope and reference trajectory | No controlled V4 torch or labelled damage; sensor semantics and timebase must be mapped from actual documentation. |
+| [TUM VI](https://arxiv.org/abs/1804.06120) | Hardware-synchronized camera/IMU, calibrated camera response, reference pose | Research sensor rig; lacks phone-specific torch and damage label. |
+| [Scoop](https://www.usenix.org/conference/usenixsecurity25/presentation/liu-yuxin) | 78 recapture scenarios captured on phones with depth sensors | Uses actual ToF depth; RGB/depth data cannot establish V4 active illumination/motion checks. |
+| [MVTec 3D-AD](https://www.mvtec.com/research-teaching/datasets/mvtec-3d-ad) | More than 4,000 industrial 3D scans, annotated anomalies and defect-free objects | Industrial depth scanner, no V4 active capture; CC BY-NC-SA 4.0 and download form. Research candidate only, no redistribution or download in this iteration. |
+| [MSDD](https://www.nature.com/articles/s41597-025-04454-6) | Metal defects, including dents, acquired under multi-angle strobe illumination | Different optics and illumination geometry; meaningful labelled defect benchmark for its own modality, cannot calibrate smartphone torch or infer dent causation from V4 residuals. |
+
+These additional sources were researched, not executed. The executed Kaggle results above remain the real-image evidence. Combining unrelated sensor recordings with real photos would destroy physical synchronization; such a combination could only be a labelled simulation. The existing app-independent engine will compute measurements from the actual Android input once available.
+
+### Full-session controlled regression without recording
+
+Generate both known-geometry scenarios from the lab directory:
+
+```sh
+.venv/bin/python -m scripts.create_motion_fixture --scenario planar --out ../runs/motion-planar
+.venv/bin/python -m scripts.create_motion_fixture --scenario recessed --out ../runs/motion-recessed
+.venv/bin/python -m aslishot_lab.cli replay --session ../runs/motion-planar --config ../config/thresholds.v4.dev.json --out ../runs/motion-planar-result
+.venv/bin/python -m aslishot_lab.cli replay --session ../runs/motion-recessed --config ../config/thresholds.v4.dev.json --out ../runs/motion-recessed-result
+```
+
+Each replay has actual generated image pixels, 13 original/torch frames, nine motion frames, synthetic zero-rotation gyro samples, explicit claim/reference/object masks, and exact session schema. The same seeded texture and light change are used for both. The known reference displacement is 24 px; the claim displacement is 24 px or 18 px respectively. A two-depth warp is a simplified numerical example, not a realistic photometric model of a dent. No accelerometer recording is provided; timing abstains. The per-session provenance sidecar is marked SYNTHETIC_FIXTURE.
+
+Actual local pinned Python evaluation:
+
+| Measurement | Planar control | Recessed control |
+|---|---:|---:|
+| Claim track retention | 1.0 | 1.0 |
+| Claim light delta (Y code) | 24.0 | 24.0 |
+| Reference median flow (px) | 23.9997 | 24.0001 |
+| Claim median flow (px) | 23.9998 | 17.9989 |
+| Held-out reference median residual (px) | 0.0016 | 0.0019 |
+| Claim minus reference residual (px) | 0.0034 | 5.9988 |
+| Motion timing | INCONCLUSIVE | INCONCLUSIVE |
+| Policy outcome | INCONCLUSIVE | INCONCLUSIVE |
+
+Both assertions pass within 1 px of analytically known residual difference. This exercises the whole reference-session path from pixels and gyro through tracking, light, prompted movement and held-out reference geometry. It does not demonstrate real defect sensitivity/specificity, target-device calibration, randomized live response, or real sensor accuracy. The hosted desktop Kotlin test consumes the same generated files and checks the expected residual independently; its result must be confirmed from CI.
+
+Devraj can use the replay as a non-camera integration smoke test where event rules allow replay. Keep source REPLAY_LAB and visible demo provenance. For actual judge captures, use the live producer and the same engine, with the observed sensor data, original linkage, quality checks and independent evidence signing; missing signals produce inconclusive measurements. No precomputed physical output or thresholds are supplied. Manual recordings by Ankit are deferred.

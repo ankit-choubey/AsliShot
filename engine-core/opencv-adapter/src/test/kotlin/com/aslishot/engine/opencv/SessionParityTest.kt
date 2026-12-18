@@ -2,6 +2,8 @@ package com.aslishot.engine.opencv
 
 import com.aslishot.engine.*
 import java.io.File
+import javax.imageio.ImageIO
+import kotlin.math.abs
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import nu.pattern.OpenCV
@@ -41,4 +43,42 @@ class SessionParityTest {
         assertEquals(State.INCONCLUSIVE,unlinked.state)
         assertTrue("ORIGINAL_LINK_UNPROVEN" in unlinked.reasonCodes)
     }
+
+    @Test fun motionReplayWithKnownDisparity() {
+        val root = System.getenv("ASLISHOT_MOTION_FIXTURES")?.let(::File) ?: return
+        OpenCV.loadLocally()
+        val config = Wire.json.decodeFromString<Thresholds>(File("../../config/thresholds.v4.dev.json").readText())
+        for ((scenario, expectedDelta) in listOf("planar" to 0.0, "recessed" to 6.0)) {
+            val directory = File(root, scenario)
+            val session = Wire.json.decodeFromString<CaptureSession>(File(directory, "session.json").readText())
+            fun readImage(path: String): GrayImage {
+                val raster = ImageIO.read(File(directory, path)).raster
+                val size = session.frameSize
+                require(raster.width == size.width && raster.height == size.height)
+                return GrayImage(size, ByteArray(size.pixels) {
+                    raster.getSample(it % size.width, it / size.width, 0).toByte()
+                })
+            }
+            val source = object : FrameSource {
+                override fun readGray(relativePath: String) = readImage(relativePath)
+                override fun readMask(relativePath: String) = readImage(relativePath)
+                override fun readSensors(relativePath: String): List<SensorSample> =
+                    File(directory, relativePath).readLines().drop(1).map { line ->
+                        val (timestamp, x, y, z, accuracy) = line.split(",")
+                        SensorSample(timestamp.toLong(), x.toDouble(), y.toDouble(), z.toDouble(),
+                            accuracy.toInt(), line.substringAfterLast(","))
+                    }
+            }
+            val result = Engine(OpenCvBackend()).analyze(session, source, config)
+            val observations = result.observations.associateBy { it.id }
+            for (id in listOf("anchor", "light-claim", "motion", "geometry-local")) {
+                assertEquals(State.SUPPORTED, observations.getValue(id).state, "$scenario $id")
+            }
+            val delta = observations.getValue("geometry-local").metrics.getValue("median_residual_delta_px").content.toDouble()
+            assertTrue(abs(delta - expectedDelta) <= 1.0, "$scenario residual delta $delta")
+            assertEquals(State.INCONCLUSIVE, observations.getValue("motion-timing").state)
+            assertEquals(Outcome.INCONCLUSIVE, result.outcome)
+        }
+    }
+
 }
