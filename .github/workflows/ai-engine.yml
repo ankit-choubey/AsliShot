@@ -1,0 +1,32 @@
+name: AI engine
+on:
+  push:
+    branches: [feature/ai-engine]
+    paths: ['engine-core/**', 'contracts/**', 'config/**', 'fixtures/**', 'lab/**', '.github/workflows/ai-engine.yml']
+  pull_request:
+    paths: ['engine-core/**', 'contracts/**', 'config/**', 'fixtures/**', 'lab/**', '.github/workflows/ai-engine.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ai-engine-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12.1'
+      - run: gradle -p engine-core test --no-daemon
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r lab/requirements.lock
+      - run: python -m pytest -q
+        working-directory: lab

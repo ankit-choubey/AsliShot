@@ -20,7 +20,7 @@
 |---|---|---|
 | Git/auth/preflight | VERIFIED (read-only) | Iteration 0002; actual write proof pending approval |
 | Python environment | IMPLEMENTED_AND_TESTED (local smoke) | Python 3.12, locked dependencies, pip check and 1 pytest passed |
-| Hosted CI | NOT_STARTED | Enabled, no workflow/run yet |
+| Hosted CI | IMPLEMENTED_UNVALIDATED | Minimal hosted workflow configured; first actual run pending |
 | Shared schemas and ML lab | IMPLEMENTED_AND_TESTED (local fixture) | V4 contracts and fixtures, 4 pytest passed; Kotlin parity pending |
 | Export loader / validation | NOT_STARTED | ML1; real Devraj export later |
 | Quality and tracking | NOT_STARTED | ML2 |
@@ -28,7 +28,7 @@
 | Geometry Witness | NOT_STARTED | ML2, G0/G1 actual sessions |
 | Motion and Damage Anchor | NOT_STARTED | ML2, actual export and parity |
 | Pretrained segmentation/manual fallback | NOT_STARTED | ML5; compatible asset not yet verified |
-| Isolated executable Kotlin-compatible engine | NOT_STARTED | ML0 module/API, ML2–5 implementation |
+| Isolated executable Kotlin-compatible engine | IMPLEMENTED_UNVALIDATED (scaffold) | Kotlin API/wire types and fixture, hosted build pending; numerical implementation next |
 | Policy/recovery | NOT_STARTED | ML4; dev-only conservative |
 | Native Android integration | NOT_STARTED | No app in repository baseline, Devraj owns |
 | Independent verifier | NOT_STARTED | ML6 fixtures + actual signed package |
