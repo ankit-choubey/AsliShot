@@ -13,6 +13,8 @@ def track_pair(first, second, points, fb_max=1.5):
     p = np.asarray(points, np.float32).reshape(-1, 2)
     if len(p) == 0:
         return p, np.zeros(0, bool)
+    # Normalize brightness only for correspondence estimation; physical Y remains untouched.
+    first, second = cv2.equalizeHist(first), cv2.equalizeHist(second)
     options = {"winSize": (21, 21), "maxLevel": 3,
                "criteria": (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 30, .01)}
     q, status, _ = cv2.calcOpticalFlowPyrLK(first, second, p[:, None, :], None, **options)

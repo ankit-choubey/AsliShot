@@ -24,15 +24,15 @@
 | Shared schemas and ML lab | IMPLEMENTED_AND_TESTED (local fixture) | V4 contracts and fixtures, 4 pytest passed; Kotlin parity pending |
 | Export loader / validation | IMPLEMENTED_AND_TESTED (fixture) | 7 local tests passed; real Devraj export pending |
 | Quality and tracking | IMPLEMENTED_AND_TESTED (quality fixture) | Python and Kotlin golden quality CI success; tracking next |
-| Light Witness | IMPLEMENTED_UNVALIDATED (numerical twins) | Python synthetic 0.30 relative response, Kotlin pending hosted check; session integration/device pending |
-| Geometry Witness | IMPLEMENTED_UNVALIDATED (math and tracking) | Python known translation/residual fixtures passed; Kotlin pending hosted check and actual capture |
-| Motion and Damage Anchor | IMPLEMENTED_UNVALIDATED (numerical twins) | Python gyro/direction/missing-anchor fixtures; Kotlin and capture integration pending |
+| Light Witness | IMPLEMENTED_AND_TESTED (math fixture) | Python and Kotlin golden response, cumulative CI passed; device pending |
+| Geometry Witness | IMPLEMENTED_AND_TESTED (math fixture) | Python 15px/0–3px residual, Kotlin cumulative CI success; device proof pending |
+| Motion and Damage Anchor | IMPLEMENTED_AND_TESTED (math fixture) | Python and Kotlin cumulative CI success; real capture pending |
 | Pretrained segmentation/manual fallback | NOT_STARTED | ML5; compatible asset not yet verified |
 | Isolated executable Kotlin-compatible engine | IMPLEMENTED_AND_TESTED (scaffold only) | CI compile/fixture success; numerical implementation next |
-| Policy/recovery | NOT_STARTED | ML4; dev-only conservative |
+| Policy/recovery | IMPLEMENTED_UNVALIDATED (Kotlin session CI pending) | Python replay and recovery fixture passed; conservative outcome only |
 | Native Android integration | NOT_STARTED | No app in repository baseline, Devraj owns |
 | Independent verifier | NOT_STARTED | ML6 fixtures + actual signed package |
-| Physical calibration and holdout | NOT_STARTED | ML3/ML7, G0–G3 actual data |
+| Physical calibration and holdout | BLOCKED | Ankit confirmed no Devraj phone exports available yet; G0–G3 actual data required |
 | Android phone test / offline / stability | NOT_RUN | Devraj device proof |
 | Model training, passive detector, LLM, ARCore, SDK | NOT_STARTED (deferred/optional) | No custom training Round 2 |
 | Kaggle jobs | NOT_RUN | Authenticated, approved private smoke before heavy work |
