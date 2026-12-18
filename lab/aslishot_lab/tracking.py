@@ -38,7 +38,7 @@ def homography(src, dst, minimum=12, threshold_px=2.0):
         return None, None
     if not np.isfinite(src).all() or not np.isfinite(dst).all():
         return None, None
-    if min(np.linalg.matrix_rank(src-src.mean(axis=0)), np.linalg.matrix_rank(dst-dst.mean(axis=0))) < 2:
+    if not spread(src) or not spread(dst):
         return None, None
     cv2.setRNGSeed(42)
     matrix, inliers = cv2.findHomography(src, dst, cv2.RANSAC, threshold_px)
@@ -65,17 +65,24 @@ def warp_to_anchor(image, anchor_to_image):
     return aligned, valid
 
 
-def continuous_tracks(images, initial_points, fb_max=1.5):
-    source = np.asarray(initial_points, np.float32).reshape(-1,2)
-    current = source.copy()
+def continuous_tracks(images, initial_points, fb_max=1.5, measurement_start=0):
+    """Preserve anchor continuity while measuring displacement from the requested phase."""
+    if not images or not 0 <= measurement_start < len(images):
+        raise ValueError("invalid tracking measurement start")
+    initial = np.asarray(initial_points, np.float32).reshape(-1, 2)
+    baseline = initial.copy()
+    current = initial.copy()
     retention = []
     flow_energy = []
-    surviving = np.arange(len(source))
-    for first, second in zip(images, images[1:]):
+    for index, (first, second) in enumerate(zip(images, images[1:])):
         previous = current
+        if index == measurement_start:
+            baseline = previous.copy()
         current, valid = track_pair(first, second, previous, fb_max)
         flow_energy.append(float(np.median(np.linalg.norm(current[valid]-previous[valid],axis=1))) if valid.any() else None)
-        surviving = surviving[valid]
+        baseline = baseline[valid]
         current = current[valid]
-        retention.append(len(current)/max(len(source),1))
-    return source[surviving], current, retention, flow_energy
+        retention.append(len(current)/max(len(initial),1))
+    if measurement_start == len(images)-1:
+        baseline = current.copy()
+    return baseline, current, retention, flow_energy

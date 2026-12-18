@@ -68,7 +68,7 @@ class Engine(private val cv: CvPrimitives? = null) {
             val anchorIndex=session.frames.indexOfFirst { it.id==regions.anchorFrameId }
             require(anchorIndex>=0)
             val records=session.frames.drop(anchorIndex)
-            if (records.size.toLong()*session.frameSize.pixels>128L*1024*1024) {
+            if (session.frameSize.pixels.toLong()>config.analysisWidth.toLong()*config.analysisHeight || records.size.toLong()*session.frameSize.pixels>128L*1024*1024) {
                 add("session","SESSION",Scope.SESSION,"bounded frame memory",reasons=listOf("FRAME_BUDGET_EXCEEDED")); return finish()
             }
             val images=records.associate { f -> f.id to frames.readGray(Wire.safePath(f.path)).also { require(it.size==session.frameSize) } }
@@ -83,14 +83,23 @@ class Engine(private val cv: CvPrimitives? = null) {
                 quality[scope]=add("quality-${scope.name.lowercase()}","QUALITY",scope,"region quality prerequisites",mapOf("pixels" to JsonPrimitive(m.pixels),"glare_fraction" to JsonPrimitive(m.glareFraction),"dark_fraction" to JsonPrimitive(m.darkFraction),"valid_fraction" to JsonPrimitive(m.validFraction),"laplacian_variance" to m.laplacianVariance?.let(::JsonPrimitive)),m.reasons(config),captures=listOf(regions.anchorFrameId))
             }
             val points=masks.filterKeys { it!=Scope.BACKGROUND }.mapValues { (_,mask)-> cv.corners(anchor,mask,400) }
-            val motionIndices=records.indices.filter { records[it].phase=="MOTION" }
-            val last=motionIndices.lastOrNull() ?: records.lastIndex
+            val promptTime=if(session.device.timestampSource=="REALTIME") session.motionRequest?.let { Wire.timestamp(it.promptElapsedNs) } else null
+            val motionIndices=records.indices.filter { records[it].phase=="MOTION" && promptTime!=null && Wire.timestamp(records[it].timestampNs)>=promptTime }
+            val motionWindow=motionIndices.size>=2 && motionIndices==(motionIndices.first()..motionIndices.last()).toList()
+            val motionStart=if(motionWindow)motionIndices.first() else 0
+            val last=if(motionWindow)motionIndices.last() else records.lastIndex
             val sequence=records.take(last+1)
             val sequenceImages=sequence.map { images.getValue(it.id) }
-            val tracks=points.mapValues { (_,p)-> Tracking.chain(cv,sequenceImages,p,config.lkFbMaxPx) }
+            val tracks=points.mapValues { (_,p)-> Tracking.chain(cv,sequenceImages,p,config.lkFbMaxPx,motionStart) }
             val ids=sequence.map { it.id }
             val retention=tracks.getValue(Scope.CLAIM).retention
-            val anchorReason=Anchor.reason(session,ids,retention,config.trackRetentionMin) ?: if(quality[Scope.CLAIM]!=true) "QUALITY_INVALID" else null
+            val claimPoints=points.getValue(Scope.CLAIM)
+            val finalClaimPoints=tracks.getValue(Scope.CLAIM).matches.target
+            val anchorReason=Anchor.reason(session,ids,retention,config.trackRetentionMin) ?: when {
+                claimPoints.size<config.minClaimCorners || finalClaimPoints.size<config.minClaimCorners || !Tracking.spread(claimPoints) || !Tracking.spread(finalClaimPoints) -> "ANCHOR_INSUFFICIENT_POINTS"
+                quality[Scope.CLAIM]!=true -> "QUALITY_INVALID"
+                else -> null
+            }
             val anchored=add("anchor","DAMAGE_ANCHOR",Scope.CLAIM,"continuous disputed region linked to original",mapOf("track_retention" to JsonPrimitive(retention.minOrNull()?:0.0)),listOfNotNull(anchorReason),listOf("quality-claim"),ids)
             val stable=stableSlots(cv,session,config,records,images,anchor,points.getValue(Scope.OBJECT))
             val lights=mutableMapOf<Scope,LightMetrics?>()
@@ -113,18 +122,17 @@ class Engine(private val cv: CvPrimitives? = null) {
             val referenceValid=regions.referenceComparability=="REVIEWED" && cl!=null && ref!=null
             val comparison=if(referenceValid && cl!=null && ref!=null) mapOf("relative_response_delta" to JsonPrimitive(cl.pixelRelativeMedian-ref.pixelRelativeMedian),"claim_coverage" to JsonPrimitive(cl.coverage),"reference_coverage" to JsonPrimitive(ref.coverage)) else emptyMap()
             add("light-local","LIGHT_COMPARISON",Scope.CLAIM,"claim response relative to comparable reference",comparison,if(referenceValid)emptyList()else listOf("NO_VALID_COMPARABLE_REFERENCE"),if(Scope.REFERENCE in masks)listOf("light-claim","light-reference")else emptyList(),stable.captures)
-            val rotation=if(motionIndices.isNotEmpty() && session.device.timestampSource=="REALTIME" && session.gyroPath!=null) {
-                val first=(motionIndices.first()-1).coerceAtLeast(0)
-                Motion.rotationDegrees(frames.readSensors(Wire.safePath(session.gyroPath)),Wire.timestamp(records[first].timestampNs),Wire.timestamp(records[last].timestampNs))
+            val rotation=if(motionWindow && session.device.timestampSource=="REALTIME" && session.gyroPath!=null) {
+                Motion.rotationDegrees(frames.readSensors(Wire.safePath(session.gyroPath)),Wire.timestamp(records[motionStart].timestampNs),Wire.timestamp(records[last].timestampNs))
             } else null
             val obj=tracks.getValue(Scope.OBJECT).matches
             val dir=Motion.direction(obj,session.motionRequest?.direction,rotation,config.minFlowPx,config.maxRotationDeg)
-            val validMotion=motionIndices.isNotEmpty() && dir.state=="MATCHES" && anchored && quality[Scope.OBJECT]==true
+            val validMotion=motionWindow && dir.state=="MATCHES" && anchored && quality[Scope.OBJECT]==true
             val dirMetrics=buildMap { dir.medianDx?.let { put("median_dx_px",JsonPrimitive(it)) }; dir.medianDy?.let { put("median_dy_px",JsonPrimitive(it)) }; dir.rotationDeg?.let { put("rotation_deg",JsonPrimitive(it)) } }
             add("motion","MOTION",Scope.SESSION,"requested lateral image movement with limited measured rotation",dirMetrics,if(validMotion)emptyList()else listOf(dir.reason?:if(dir.state=="MISMATCH")"MOTION_MISMATCH"else "MOTION_UNPROVEN"),listOf("anchor","quality-object"),ids)
             var timing=TimingResult(null,null,"INSUFFICIENT_TIMING_SAMPLES")
-            if(motionIndices.isNotEmpty()) {
-                val start=(motionIndices.first()-1).coerceAtLeast(0)
+            if(motionWindow) {
+                val start=motionStart
                 val times=sequence.drop(start).map { Wire.timestamp(it.timestampNs) }
                 val flows=tracks.getValue(Scope.OBJECT).flowEnergy.drop(start)
                 if(times.size==flows.size+1 && flows.all { it!=null }) {
@@ -181,11 +189,18 @@ class Engine(private val cv: CvPrimitives? = null) {
         fun unavailable(reason:String)=StableSlots(emptyList(),emptyList(),reason)
         if(session.device.timestampSource!="REALTIME") return unavailable("UNKNOWN_TIMEBASE")
         val byId=records.associateBy { it.id }
-        val accepted=session.torchEvents.filter { it.pose==1 }.sortedBy { it.slot }.mapNotNull { event ->
+        val events=session.torchEvents.filter { it.pose==1 }.sortedBy { it.slot }
+        val commands=events.map { Wire.timestamp(it.commandElapsedNs) }
+        if(commands.zipWithNext().any { (a,b)->b<=a })return unavailable("TORCH_EVENT_ORDER_INVALID")
+        val promptTime=session.motionRequest?.let { Wire.timestamp(it.promptElapsedNs) }
+        val accepted=events.mapIndexedNotNull { index,event ->
             val stable=byId[event.firstStableFrameId]
-            if(event.status!="OBSERVED" || event.clockBasis!="REALTIME" || event.reportedState==null || event.reportedState!=event.requested || stable==null || event.futureCompletedElapsedNs==null) return@mapNotNull null
+            if(event.status!="OBSERVED" || event.clockBasis!="REALTIME" || event.reportedState==null || event.reportedState!=event.requested || stable==null || event.futureCompletedElapsedNs==null) return@mapIndexedNotNull null
             val earliest=maxOf(Wire.timestamp(stable.timestampNs),Wire.timestamp(event.futureCompletedElapsedNs))
-            val group=records.filter { f -> f.pose==event.pose && f.slot==event.slot && f.settled && f.actualTorch==event.reportedState && f.metadataMatch=="EXACT" && Wire.timestamp(f.timestampNs)>=earliest && f.iso!=null && f.iso>0 && f.exposureNs!=null && Wire.timestamp(f.exposureNs)>0 && f.focusDiopters!=null }
+            if(stable.pose!=event.pose || stable.slot!=event.slot)return@mapIndexedNotNull null
+            val cutoff=listOfNotNull(commands.getOrNull(index+1),promptTime).minOrNull()
+            val phase=if(event.reportedState==true)"POSE1_ON" else "POSE1_OFF"
+            val group=records.filter { f -> f.pose==event.pose && f.slot==event.slot && f.phase==phase && (cutoff==null || Wire.timestamp(f.timestampNs)<cutoff) && f.settled && f.actualTorch==event.reportedState && f.metadataMatch=="EXACT" && Wire.timestamp(f.timestampNs)>=earliest && f.iso!=null && f.iso>0 && f.exposureNs!=null && Wire.timestamp(f.exposureNs)>0 && f.focusDiopters!=null }
             if(group.size>=config.minStableFramesPerSlot)event to group else null
         }
         if(accepted.isEmpty())return unavailable("NO_OBSERVED_STABLE_SLOTS")

@@ -38,3 +38,18 @@ def test_complete_synthetic_light_export(tmp_path):
     if native_path:=os.environ.get("ASLISHOT_NATIVE_FIXTURE"):
         parity=compare(read_json(Path(native_path)),result,config)
         assert parity["status"]=="PASS", parity
+
+
+def test_torch_frame_after_next_command_is_excluded(tmp_path):
+    from scripts.create_fixture import create_fixture
+    create_fixture(tmp_path)
+    path=tmp_path/"session.json"
+    meta=json.loads(path.read_text())
+    meta["torch_events"][1]["command_elapsed_ns"]=meta["frames"][2]["timestamp_ns"]
+    meta["torch_events"][1]["future_completed_elapsed_ns"]=str(int(meta["frames"][2]["timestamp_ns"])+1)
+    path.write_text(json.dumps(meta))
+    config=read_json(ROOT/"config/thresholds.v4.dev.json")
+    result=analyze_session(load_session(tmp_path),config)
+    obs=next(o for o in result["observations"] if o["id"]=="light-object")
+    assert "f1" not in obs["capture_ids"] and "f2" not in obs["capture_ids"]
+    assert obs["state"]=="SUPPORTED"

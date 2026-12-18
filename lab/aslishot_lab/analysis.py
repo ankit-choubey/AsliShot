@@ -27,13 +27,24 @@ def _stable_slots(session, config, frames, images, anchor, points):
         return [], [], [], [], "UNKNOWN_TIMEBASE"
     by_id={f["frame_id"]:f for f in frames}
     events=sorted((e for e in meta["torch_events"] if e["pose"]==1),key=lambda e:e["slot"])
+    commands=[timestamp_ns(e["command_elapsed_ns"]) for e in events]
+    if any(b<=a for a,b in zip(commands,commands[1:])):
+        return [], [], [], [], "TORCH_EVENT_ORDER_INVALID"
+    prompt=meta.get("motion_request")
+    prompt_time=timestamp_ns(prompt["prompt_elapsed_ns"]) if prompt else None
     accepted=[]
-    for event in events:
+    for index,event in enumerate(events):
         stable=by_id.get(event["first_stable_frame_id"])
         if event["status"]!="OBSERVED" or event["clock_basis"]!="REALTIME" or event["reported_state"] is None or event["reported_state"]!=event["requested"] or not stable or event["future_completed_elapsed_ns"] is None:
             continue
         earliest=max(timestamp_ns(stable["timestamp_ns"]),timestamp_ns(event["future_completed_elapsed_ns"]))
-        group=[f for f in frames if f["pose"]==event["pose"] and f["slot"]==event["slot"] and f["settled"] and f["actual_torch"]==event["reported_state"] and f["metadata_match"]=="EXACT" and timestamp_ns(f["timestamp_ns"])>=earliest and f["iso"] is not None and f["exposure_ns"] is not None and timestamp_ns(f["exposure_ns"])>0 and f["focus_diopters"] is not None]
+        if stable["pose"]!=event["pose"] or stable["slot"]!=event["slot"]:
+            continue
+        bounds=[commands[index+1]] if index+1<len(commands) else []
+        if prompt_time is not None: bounds.append(prompt_time)
+        cutoff=min(bounds) if bounds else None
+        phase="POSE1_ON" if event["reported_state"] else "POSE1_OFF"
+        group=[f for f in frames if f["pose"]==event["pose"] and f["slot"]==event["slot"] and f["phase"]==phase and f["settled"] and f["actual_torch"]==event["reported_state"] and f["metadata_match"]=="EXACT" and timestamp_ns(f["timestamp_ns"])>=earliest and (cutoff is None or timestamp_ns(f["timestamp_ns"])<cutoff) and f["iso"] is not None and f["iso"]>0 and f["exposure_ns"] is not None and timestamp_ns(f["exposure_ns"])>0 and f["focus_diopters"] is not None]
         if len(group)>=config["min_stable_frames_per_slot"]:
             accepted.append((event,group))
     if not accepted:
@@ -84,7 +95,7 @@ def analyze_session(session, config):
         add("anchor","DAMAGE_ANCHOR","claim","disputed-region continuity",reasons=["REGIONS_UNCONFIRMED"]); return finish()
     frames=meta["frames"]; anchor_index=next(i for i,f in enumerate(frames) if f["frame_id"]==regions["anchor_frame_id"])
     frames=frames[anchor_index:]
-    if len(frames)*session.shape[0]*session.shape[1]>128*1024*1024:
+    if session.shape[0]*session.shape[1]>config["analysis_width"]*config["analysis_height"] or len(frames)*session.shape[0]*session.shape[1]>128*1024*1024:
         add("session","SESSION","session","bounded frame memory",reasons=["FRAME_BUDGET_EXCEEDED"]); return finish()
     images={f["frame_id"]:session.frame(f) for f in frames}
     anchor=images[regions["anchor_frame_id"]]
@@ -95,11 +106,20 @@ def analyze_session(session, config):
         quality[scope]=add(f"quality-{scope}","QUALITY",scope,"region quality prerequisites",numeric,reasons,captures=[regions["anchor_frame_id"]],supported=not reasons)
     points={scope:corners(anchor,mask) for scope,mask in session.masks.items() if scope!="background"}
     motion_indices=[i for i,f in enumerate(frames) if f["phase"]=="MOTION"]
-    last=motion_indices[-1] if motion_indices else len(frames)-1
+    prompt=meta.get("motion_request")
+    prompt_time=timestamp_ns(prompt["prompt_elapsed_ns"]) if prompt and meta["device"]["timestamp_source"]=="REALTIME" else None
+    motion_indices=[i for i in motion_indices if prompt_time is not None and timestamp_ns(frames[i]["timestamp_ns"])>=prompt_time]
+    motion_window=len(motion_indices)>=2 and motion_indices==list(range(motion_indices[0],motion_indices[-1]+1))
+    last=motion_indices[-1] if motion_window else len(frames)-1
+    motion_start=motion_indices[0] if motion_window else 0
     sequence=frames[:last+1]; sequence_images=[images[f["frame_id"]] for f in sequence]
-    tracks={scope:continuous_tracks(sequence_images,p,config["lk_fb_max_px"]) for scope,p in points.items()}
+    tracks={scope:continuous_tracks(sequence_images,p,config["lk_fb_max_px"],motion_start) for scope,p in points.items()}
     seq_ids=[f["frame_id"] for f in sequence]
     anchor_reason=anchor_status(meta,seq_ids,tracks["claim"][2],config["track_retention_min"])
+    claim_points=points["claim"]
+    _,final_claim_points,_,_=tracks["claim"]
+    if len(claim_points)<config["min_claim_corners"] or len(final_claim_points)<config["min_claim_corners"] or not spread(claim_points) or not spread(final_claim_points):
+        anchor_reason=anchor_reason or "ANCHOR_INSUFFICIENT_POINTS"
     if not quality.get("claim"):
         anchor_reason=anchor_reason or "QUALITY_INVALID"
     anchored=add("anchor","DAMAGE_ANCHOR","claim","continuous disputed region linked to original",{"track_retention":min(tracks["claim"][2],default=0)},[anchor_reason] if anchor_reason else None,["quality-claim"],seq_ids,not anchor_reason)
@@ -131,17 +151,16 @@ def analyze_session(session, config):
     else:
         add("light-local","LIGHT_COMPARISON","claim","claim response relative to comparable reference",reasons=["NO_VALID_COMPARABLE_REFERENCE"])
     rotation=None
-    if motion_indices and meta["device"]["timestamp_source"]=="REALTIME":
-        motion_start=max(0,motion_indices[0]-1)
+    if motion_window and meta["device"]["timestamp_source"]=="REALTIME":
         rotation=rotation_degrees(session.sensors["gyro"],timestamp_ns(frames[motion_start]["timestamp_ns"]),timestamp_ns(frames[last]["timestamp_ns"]))
     obj0,obj1,_,flow_energy=tracks["object"]
     direction=direction_check(obj0,obj1,meta["motion_request"]["direction"] if meta["motion_request"] else None,rotation,config["min_flow_px"],config["max_rotation_deg_start"])
     state=direction.pop("state"); reason=direction.pop("reason",None)
-    valid_motion=bool(motion_indices and state=="MATCHES" and anchored and quality.get("object"))
+    valid_motion=bool(motion_window and state=="MATCHES" and anchored and quality.get("object"))
     add("motion","MOTION","session","requested lateral image movement with limited measured rotation",direction,[reason or ("MOTION_MISMATCH" if state=="MISMATCH" else "MOTION_UNPROVEN")] if not valid_motion else None,["anchor","quality-object"],seq_ids,valid_motion)
     timing={"state":"NOT_MEASURABLE","reason":"INSUFFICIENT_TIMING_SAMPLES"}
-    if motion_indices:
-        start=max(0,motion_indices[0]-1)
+    if motion_window:
+        start=motion_start
         times=[timestamp_ns(f["timestamp_ns"]) for f in sequence[start:]]
         flows=flow_energy[start:]
         if len(times)==len(flows)+1 and all(value is not None for value in flows):

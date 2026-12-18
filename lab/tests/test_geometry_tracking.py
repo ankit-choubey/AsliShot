@@ -26,3 +26,16 @@ def test_local_reference_residual():
         assert result["median_residual_delta_px"] == pytest.approx(change, abs=1e-4)
     line = np.float32([(x,0) for x in range(12)])
     assert homography(line,line)[0] is None
+
+
+def test_pre_motion_displacement_is_not_counted():
+    from aslishot_lab.tracking import continuous_tracks
+    from aslishot_lab.motion import direction_check
+    rng=np.random.default_rng(9)
+    image=rng.integers(0,256,(128,128),dtype=np.uint8)
+    images=[cv2.warpAffine(image,np.float32([[1,0,dx],[0,1,0]]),(128,128)) for dx in (0,5,10,15,15)]
+    points=corners(image,np.full_like(image,255))
+    src,dst,retention,_=continuous_tracks(images,points,measurement_start=3)
+    assert len(src)>12 and min(retention)>.4
+    assert np.median(dst-src,axis=0)==pytest.approx([0,0],abs=.1)
+    assert direction_check(src,dst,"LEFT",0)["reason"]=="INSUFFICIENT_LATERAL_MOTION"

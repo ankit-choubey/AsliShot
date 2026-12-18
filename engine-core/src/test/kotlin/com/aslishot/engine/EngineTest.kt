@@ -40,6 +40,11 @@ class EngineTest {
         assertEquals(State.SUPPORTED,claim.state)
         assertEquals(24.0,claim.metrics.getValue("delta_code")!!.content.toDouble(),1e-8)
         assertTrue(result.observations.none { it.id=="engine-invalid" })
+        val lateEvents=events.toMutableList()
+        lateEvents[1]=lateEvents[1].copy(commandElapsedNs=records[2].timestampNs,futureCompletedElapsedNs=(Wire.timestamp(records[2].timestampNs)+1).toString())
+        val late=Engine(cv).analyze(session.copy(torchEvents=lateEvents),frameSource,config).observations.first { it.id=="light-object" }
+        assertTrue("f1" !in late.captureIds && "f2" !in late.captureIds)
+        assertEquals(State.SUPPORTED,late.state)
         assertEquals("RETAKE_CLAIM_REGION",Policy.recovery(Engine().analyze(seed,frameSource,config).observations,0,config,true,0.0,30.0))
     }
 }

@@ -23,12 +23,15 @@ object Tracking {
         return minEigen >= minimumSpan*minimumSpan/9
     }
 
-    fun chain(cv: CvPrimitives, images: List<GrayImage>, initial: List<Point>, fbMax: Double): TrackChain {
+    fun chain(cv: CvPrimitives, images: List<GrayImage>, initial: List<Point>, fbMax: Double, measurementStart: Int = 0): TrackChain {
+        require(images.isNotEmpty() && measurementStart in images.indices)
         var source = initial
         var target = initial
         val retention = mutableListOf<Double>()
         val flowEnergy = mutableListOf<Double?>()
-        for ((first, second) in images.zipWithNext()) {
+        for ((index,pair) in images.zipWithNext().withIndex()) {
+            val (first,second)=pair
+            if(index==measurementStart) source=target
             val tracks = cv.track(first, second, target, fbMax)
             require(tracks.size == target.size)
             val good = tracks.indices.filter { i ->
@@ -41,6 +44,7 @@ object Tracking {
             target = good.map { tracks[it].end }
             retention.add(target.size.toDouble() / max(initial.size,1))
         }
+        if(measurementStart==images.lastIndex) source=target
         return TrackChain(Correspondences(source, target), retention, flowEnergy)
     }
 }
