@@ -20,14 +20,14 @@
 |---|---|---|
 | Git/auth/preflight | VERIFIED (read-only) | Iteration 0002; actual write proof pending approval |
 | Python environment | IMPLEMENTED_AND_TESTED (local smoke) | Python 3.12, locked dependencies, pip check and 1 pytest passed |
-| Hosted CI | IMPLEMENTED_AND_TESTED | Run 50335380344 success; Kotlin and Python steps passed |
+| Hosted CI | IMPLEMENTED_AND_TESTED | Run 50340576980 success; portable JVM actual OpenCV and Python cross-language fixture parity |
 | Shared schemas and ML lab | IMPLEMENTED_AND_TESTED (local fixture) | V4 contracts and fixtures, 4 pytest passed; Kotlin parity pending |
 | Export loader / validation | IMPLEMENTED_AND_TESTED (fixture) | 7 local tests passed; real Devraj export pending |
 | Quality and tracking | IMPLEMENTED_AND_TESTED (quality fixture) | Python and Kotlin golden quality CI success; tracking next |
 | Light Witness | IMPLEMENTED_AND_TESTED (math fixture) | Python and Kotlin golden response, cumulative CI passed; device pending |
 | Geometry Witness | IMPLEMENTED_AND_TESTED (math fixture) | Python 15px/0–3px residual, Kotlin cumulative CI success; device proof pending |
 | Motion and Damage Anchor | IMPLEMENTED_AND_TESTED (math fixture) | Python and Kotlin cumulative CI success; real capture pending |
-| Pretrained segmentation/manual fallback | IMPLEMENTED_UNVALIDATED (asset bytes verified) | MagicTouch pinned 30,525,312 bytes, Kaggle version 1 SHA verified; runtime and device pending |
+| Pretrained segmentation/manual fallback | IMPLEMENTED_AND_TESTED (remote model and JVM fixtures) | MagicTouch version 1 byte verification and version 3 MediaPipe 1.4.0 runtime smoke success; Android pending |
 | Isolated executable Kotlin-compatible engine | IMPLEMENTED_AND_TESTED (hosted fixture) | Kotlin numerical/session and actual desktop OpenCV adapter CI success; device parity pending |
 | Policy/recovery | IMPLEMENTED_AND_TESTED (fixture) | Python/Kotlin integrated session and recovery tests passed, CI 50338327959 |
 | Native Android integration | NOT_STARTED | No app in repository baseline, Devraj owns |
@@ -35,7 +35,7 @@
 | Physical calibration and holdout | BLOCKED (tools implemented/tested fixture) | Group manifest, calibration/freeze/heldout and parity CLI implemented; no Devraj recordings yet |
 | Android phone test / offline / stability | NOT_RUN | Devraj device proof |
 | Model training, passive detector, LLM, ARCore, SDK | NOT_STARTED (deferred/optional) | No custom training Round 2 |
-| Kaggle jobs | IMPLEMENTED_AND_TESTED (remote CPU smoke) | Private kernel version 1 complete, verified asset bytes, no local model download |
+| Kaggle jobs | IMPLEMENTED_AND_TESTED (remote CPU smoke) | v1 bytes verified, v2 failed documented, v3 inference smoke passed; no local model download |
 | Presentation and release guide | NOT_STARTED | DEVRAJ-INTEGRATION.md remains DRAFT |
 
 ## Open blockers / decisions

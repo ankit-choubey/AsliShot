@@ -69,10 +69,13 @@ def continuous_tracks(images, initial_points, fb_max=1.5):
     source = np.asarray(initial_points, np.float32).reshape(-1,2)
     current = source.copy()
     retention = []
+    flow_energy = []
     surviving = np.arange(len(source))
     for first, second in zip(images, images[1:]):
-        current, valid = track_pair(first, second, current, fb_max)
+        previous = current
+        current, valid = track_pair(first, second, previous, fb_max)
+        flow_energy.append(float(np.median(np.linalg.norm(current[valid]-previous[valid],axis=1))) if valid.any() else None)
         surviving = surviving[valid]
         current = current[valid]
         retention.append(len(current)/max(len(source),1))
-    return source[surviving], current, retention
+    return source[surviving], current, retention, flow_energy

@@ -10,7 +10,7 @@ data class LocalGeometry(val reference: GeometryMetrics?, val claim: GeometryMet
 data class Correspondences(val source: List<Point>, val target: List<Point>) {
     init { require(source.size == target.size) }
 }
-data class TrackChain(val matches: Correspondences, val retention: List<Double>)
+data class TrackChain(val matches: Correspondences, val retention: List<Double>, val flowEnergy: List<Double?>)
 
 object Tracking {
     fun spread(points: List<Point>, minimumSpan: Double = 6.0): Boolean {
@@ -27,6 +27,7 @@ object Tracking {
         var source = initial
         var target = initial
         val retention = mutableListOf<Double>()
+        val flowEnergy = mutableListOf<Double?>()
         for ((first, second) in images.zipWithNext()) {
             val tracks = cv.track(first, second, target, fbMax)
             require(tracks.size == target.size)
@@ -35,11 +36,12 @@ object Tracking {
                 t.valid && t.forwardBackwardError.isFinite() && t.forwardBackwardError <= fbMax &&
                     t.end.x.isFinite() && t.end.y.isFinite() && t.end.x >= 0 && t.end.x < second.size.width && t.end.y >= 0 && t.end.y < second.size.height
             }
+            flowEnergy.add(if(good.isEmpty())null else median(good.map { i -> hypot(tracks[i].end.x-target[i].x,tracks[i].end.y-target[i].y) }.toDoubleArray()))
             source = good.map { source[it] }
             target = good.map { tracks[it].end }
             retention.add(target.size.toDouble() / max(initial.size,1))
         }
-        return TrackChain(Correspondences(source, target), retention)
+        return TrackChain(Correspondences(source, target), retention, flowEnergy)
     }
 }
 

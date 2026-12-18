@@ -12,6 +12,8 @@ class ContractsTest {
         val session = Wire.json.decodeFromString<CaptureSession>(File("../fixtures/partial-session.json").readText())
         val config = Wire.json.decodeFromString<Thresholds>(File("../config/thresholds.v4.dev.json").readText())
         val observation = Wire.json.decodeFromString<Observation>(File("../fixtures/observation.json").readText())
+        val receipt = Wire.json.decodeFromString<Receipt>(File("../fixtures/receipt.json").readText())
+        assertEquals(Outcome.INCONCLUSIVE,receipt.outcome)
         assertEquals(Source.REPLAY_LAB, session.source)
         assertEquals(session.sessionId, observation.sessionId)
         assertNull(config.calibrationRunId)

@@ -180,3 +180,37 @@ object Wire {
         return value
     }
 }
+
+/** Wire records for Devraj's package writer. Sign exact persisted manifest bytes, not a reserialized object. */
+@Serializable
+data class Receipt(
+    @SerialName("schema_version") val schemaVersion: Int = 4,
+    @SerialName("receipt_id") val receiptId: String,
+    @SerialName("session_ids") val sessionIds: List<String>,
+    @SerialName("claim_id") val claimId: String,
+    val outcome: Outcome, val observations: List<Observation>, val limitations: List<String>,
+    @SerialName("config_version") val configVersion: String,
+    @SerialName("config_sha256") val configSha256: String,
+    @SerialName("policy_version") val policyVersion: String,
+    @SerialName("model_manifest_sha256") val modelManifestSha256: String?,
+    @SerialName("signer_key_id") val signerKeyId: String?,
+    @SerialName("source_mix") val sourceMix: List<Source>,
+    @SerialName("reason_codes") val reasonCodes: List<String>,
+)
+
+@Serializable
+data class ManifestFile(val path: String, val size: Long, val sha256: String)
+
+@Serializable
+data class EvidenceManifest(
+    val format: String = "asli-shot-evidence/4",
+    @SerialName("claim_id") val claimId: String,
+    @SerialName("receipt_id") val receiptId: String,
+    @SerialName("signer_key_id") val signerKeyId: String,
+    val files: List<ManifestFile>,
+    @SerialName("request_sha256") val requestSha256: String?,
+    @SerialName("config_version") val configVersion: String,
+    @SerialName("policy_version") val policyVersion: String,
+    @SerialName("capture_source") val captureSource: Source,
+    @SerialName("local_timestamp") val localTimestamp: String? = null,
+)

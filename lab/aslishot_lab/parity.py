@@ -12,18 +12,22 @@ def metric_tolerance(key):
     if "relative" in key or "normalized" in key or "fraction" in key or "coverage" in key: return .01
     if key.endswith("_px"): return .2
     if key.endswith("_deg"): return .1
+    if key.endswith("_ms"): return 1.0
     if key.endswith("_code"): return .5
     if key=="laplacian_variance": return .5
     if key=="snr_proxy": return .5
     return 0.0
 
 
-def compare(android, python, config):
+def compare(android, python, config, *, expected_config_sha256=None):
     native, reference=_result(android),_result(python)
     native_observations=native.get("observations",[]); reference_observations=reference.get("observations",[])
     left={o["id"]:o for o in native_observations}; right={o["id"]:o for o in reference_observations}
     differences=[]
     def mismatch(id,field,a,b): differences.append({"id":id,"field":field,"android":a,"python":b})
+    if expected_config_sha256 is not None:
+        for label,doc in (("android",android),("python",python)):
+            if doc.get("config_sha256")!=expected_config_sha256:mismatch("session",f"{label}_config_sha256",doc.get("config_sha256"),expected_config_sha256)
     if not left or not right: mismatch("session","observations","nonempty required","nonempty required")
     if len(left)!=len(native_observations) or len(right)!=len(reference_observations): mismatch("session","duplicate_ids",len(left),len(right))
     if set(left)!=set(right): mismatch("session","observation_ids",sorted(left),sorted(right))

@@ -1,7 +1,12 @@
-plugins { kotlin("jvm") }
+plugins {
+    `java-library`
+    kotlin("jvm")
+}
+group = "com.aslishot"
+version = "0.1.0"
 repositories { mavenCentral() }
 dependencies {
-    implementation(project(":"))
+    api(project(":"))
     // Hosted Java/OpenCV binding; Android supplies org.opencv:opencv at runtime.
     compileOnly("org.openpnp:opencv:4.9.0-0")
     testImplementation("org.openpnp:opencv:4.9.0-0")

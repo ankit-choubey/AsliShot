@@ -3,6 +3,7 @@ package com.aslishot.engine
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.json.JsonPrimitive
 
 /** Bytes are contiguous, upright, 8-bit Y or binary mask 0/255. */
@@ -31,7 +32,7 @@ interface CvPrimitives {
 }
 
 @Serializable
-data class AnalysisResult(val observations: List<Observation>, val outcome: Outcome, val reasonCodes: List<String>, val source: Source)
+data class AnalysisResult(val observations: List<Observation>, val outcome: Outcome, @SerialName("reason_codes") val reasonCodes: List<String>, val source: Source, @SerialName("session_id") val sessionId: String, @SerialName("config_version") val configVersion: String)
 
 private data class StableSlots(val slots: List<LightSlot>, val captures: List<String>, val reason: String?)
 
@@ -50,7 +51,7 @@ class Engine(private val cv: CvPrimitives? = null) {
         }
         fun finish(): AnalysisResult {
             val (outcome,reasons)=Policy.decide(session.source,config,observations)
-            return AnalysisResult(observations.toList(),outcome,reasons,session.source)
+            return AnalysisResult(observations.toList(),outcome,reasons,session.source,session.sessionId,config.configVersion)
         }
         if(session.configVersion!=config.configVersion) {
             add("session","SESSION",Scope.SESSION,"session configuration matches",reasons=listOf("CONFIG_MISMATCH")); return finish()
@@ -121,6 +122,20 @@ class Engine(private val cv: CvPrimitives? = null) {
             val validMotion=motionIndices.isNotEmpty() && dir.state=="MATCHES" && anchored && quality[Scope.OBJECT]==true
             val dirMetrics=buildMap { dir.medianDx?.let { put("median_dx_px",JsonPrimitive(it)) }; dir.medianDy?.let { put("median_dy_px",JsonPrimitive(it)) }; dir.rotationDeg?.let { put("rotation_deg",JsonPrimitive(it)) } }
             add("motion","MOTION",Scope.SESSION,"requested lateral image movement with limited measured rotation",dirMetrics,if(validMotion)emptyList()else listOf(dir.reason?:if(dir.state=="MISMATCH")"MOTION_MISMATCH"else "MOTION_UNPROVEN"),listOf("anchor","quality-object"),ids)
+            var timing=TimingResult(null,null,"INSUFFICIENT_TIMING_SAMPLES")
+            if(motionIndices.isNotEmpty()) {
+                val start=(motionIndices.first()-1).coerceAtLeast(0)
+                val times=sequence.drop(start).map { Wire.timestamp(it.timestampNs) }
+                val flows=tracks.getValue(Scope.OBJECT).flowEnergy.drop(start)
+                if(times.size==flows.size+1 && flows.all { it!=null }) {
+                    val velocity=DoubleArray(flows.size) { i->flows[i]!!/((times[i+1]-times[i])/1e9) }
+                    val acceleration=session.accelPath?.let { frames.readSensors(Wire.safePath(it)) } ?: emptyList()
+                    timing=Motion.timing(times,velocity,acceleration,session.device.timestampSource)
+                }
+            }
+            val timingReason=timing.reason ?: if(!validMotion)"MOTION_UNPROVEN"else null
+            val timingMetrics=buildMap { timing.correlation?.let{put("energy_correlation",JsonPrimitive(it))};timing.onsetDifferenceMs?.let{put("onset_difference_ms",JsonPrimitive(it))} }
+            add("motion-timing","MOTION_TIMING",Scope.SESSION,"sensor and vision motion energy timing measurement",timingMetrics,listOfNotNull(timingReason),listOf("motion"),ids)
             val h=if(validMotion && obj.source.size>=config.minObjectCorners && Tracking.spread(obj.source))cv.homography(obj.source,obj.target,config.ransacThresholdPx)else null
             val g=if(h!=null)Geometry.summary(obj,h.matrix,config.ransacThresholdPx)else null
             val geomMetrics: MutableMap<String,JsonPrimitive?> = g?.toMetrics()?.toMutableMap()?:mutableMapOf()

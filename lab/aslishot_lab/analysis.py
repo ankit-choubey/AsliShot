@@ -5,7 +5,7 @@ import numpy as np
 from .anchor import anchor_status
 from .geometry import compare_local_geometry, geometry_summary, split_reference
 from .light import light_maps, slot_median, compare_reference
-from .motion import direction_check, rotation_degrees
+from .motion import direction_check, rotation_degrees, timing_summary
 from .policy import decide
 from .quality import quality_metrics, quality_reasons
 from .schema import timestamp_ns, validate_graph, validate
@@ -134,11 +134,22 @@ def analyze_session(session, config):
     if motion_indices and meta["device"]["timestamp_source"]=="REALTIME":
         motion_start=max(0,motion_indices[0]-1)
         rotation=rotation_degrees(session.sensors["gyro"],timestamp_ns(frames[motion_start]["timestamp_ns"]),timestamp_ns(frames[last]["timestamp_ns"]))
-    obj0,obj1,_=tracks["object"]
+    obj0,obj1,_,flow_energy=tracks["object"]
     direction=direction_check(obj0,obj1,meta["motion_request"]["direction"] if meta["motion_request"] else None,rotation,config["min_flow_px"],config["max_rotation_deg_start"])
     state=direction.pop("state"); reason=direction.pop("reason",None)
     valid_motion=bool(motion_indices and state=="MATCHES" and anchored and quality.get("object"))
     add("motion","MOTION","session","requested lateral image movement with limited measured rotation",direction,[reason or ("MOTION_MISMATCH" if state=="MISMATCH" else "MOTION_UNPROVEN")] if not valid_motion else None,["anchor","quality-object"],seq_ids,valid_motion)
+    timing={"state":"NOT_MEASURABLE","reason":"INSUFFICIENT_TIMING_SAMPLES"}
+    if motion_indices:
+        start=max(0,motion_indices[0]-1)
+        times=[timestamp_ns(f["timestamp_ns"]) for f in sequence[start:]]
+        flows=flow_energy[start:]
+        if len(times)==len(flows)+1 and all(value is not None for value in flows):
+            velocity=[value/((b-a)/1e9) for value,a,b in zip(flows,times,times[1:])]
+            timing=timing_summary(times,velocity,session.sensors["accel"],meta["device"]["timestamp_source"])
+    timing_state=timing.pop("state"); timing_reason=timing.pop("reason",None)
+    if not valid_motion and timing_reason is None:timing_reason="MOTION_UNPROVEN"
+    add("motion-timing","MOTION_TIMING","session","sensor and vision motion energy timing measurement",timing,[timing_reason] if timing_reason else None,["motion"],seq_ids,valid_motion and timing_state=="MEASURED_DESCRIPTION")
     if valid_motion and len(obj0)>=config["min_object_corners"] and spread(obj0):
         matrix,inliers=homography(obj0,obj1,threshold_px=config["ransac_threshold_px"])
         geometry=geometry_summary(obj0,obj1,matrix,config["ransac_threshold_px"]) if matrix is not None else None
@@ -147,7 +158,7 @@ def analyze_session(session, config):
     add("geometry-object","GEOMETRY","object","object-wide plane compatibility measurement",geometry,["INADEQUATE_GEOMETRY"] if geometry is None else None,["motion"],seq_ids,geometry is not None)
     local=None
     if valid_motion and regions["reference_comparability"]=="REVIEWED" and quality.get("reference") and "reference" in tracks:
-        ref0,ref1,_=tracks["reference"]; cl0,cl1,_=tracks["claim"]
+        ref0,ref1,_,_=tracks["reference"]; cl0,cl1,_,_=tracks["claim"]
         if len(ref0)>=config["min_ref_corners"] and len(cl0)>=config["min_claim_corners"]:
             local=compare_local_geometry(*split_reference(ref0,ref1),cl0,cl1,config["min_flow_px"],config["ransac_threshold_px"])
     metrics={}; reason="NO_VALID_COMPARABLE_REFERENCE"

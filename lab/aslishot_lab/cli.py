@@ -44,7 +44,7 @@ def main(argv=None) -> int:
             print(json.dumps(freeze_reviewed_config(args.config,args.calibration_report,args.out),allow_nan=False))
             return 0
         if args.command == "parity":
-            result=compare(read_json(args.android),read_json(args.python),read_json(args.config))
+            result=compare(read_json(args.android),read_json(args.python),read_json(args.config),expected_config_sha256=hashlib.sha256(args.config.read_bytes()).hexdigest())
             print(json.dumps(result,allow_nan=False))
             return 0 if result["status"]=="PASS" else 1
         if args.command in ("calibrate","eval-physical"):

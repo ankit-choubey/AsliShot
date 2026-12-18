@@ -4,4 +4,4 @@ MagicTouch v2 is the official INT8, stateful two-stage interactive segmenter. `m
 
 From `lab/`, use `.venv/bin/python -m scripts.provision_models --destination /path/to/android/app/src/main/assets` before build (on the approved provisioning machine/runner). Use `--offline` on a previously provisioned directory to validate cached bytes. Missing or corrupt asset is explicit failure; the app supports manual ROI selection. The Android app must verify the asset hash and never fetch it at runtime.
 
-Model API: MediaPipe `tasks-vision:1.4.0`, CPU default, upright RGB image, normalized positive tap, task returns float mask. Device load/inference and user-confirmed outline quality remain unverified until Devraj's app test.
+Model API: MediaPipe `tasks-vision:1.4.0`, CPU default, upright RGB image, normalized positive tap, task returns float mask. Remote CPU runtime smoke with MediaPipe Python 1.4.0 succeeded (see reports/magictouch-runtime-smoke.json). Android load/inference and user-confirmed outline quality remain unverified until Devraj’s app test.
