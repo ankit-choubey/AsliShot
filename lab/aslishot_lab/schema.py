@@ -1,5 +1,6 @@
 """Strict V4 JSON decoding and shared wire schema validation."""
 import json
+import math
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -24,11 +25,19 @@ def _reject_constant(value: str):
     raise ValueError(f"nonfinite JSON value: {value}")
 
 
+def _finite_float(value: str) -> float:
+    number=float(value)
+    if not math.isfinite(number):raise ValueError("nonfinite JSON number")
+    return number
+
+
 def strict_json(raw: bytes) -> Any:
     if len(raw) > MAX_JSON_BYTES:
         raise ValueError("JSON exceeds size limit")
-    return json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object,
-                      parse_constant=_reject_constant)
+    try:
+        return json.loads(raw.decode("utf-8"),object_pairs_hook=_unique_object,parse_constant=_reject_constant,parse_float=_finite_float)
+    except RecursionError as error:
+        raise ValueError("JSON nesting exceeds limit") from error
 
 
 def read_json(path: Path) -> Any:
@@ -49,6 +58,8 @@ def validate(name: str, data: Any) -> None:
     # Fail JSON-unsafe nonfinite values even for callers bypassing strict_json.
     json.dumps(data, allow_nan=False)
     validator(name).validate(data)
+    if name=="thresholds" and data["analysis_width"]*data["analysis_height"]>4_194_304:
+        raise ValueError("analysis dimensions exceed limit")
 
 
 def timestamp_ns(value: str) -> int:
@@ -63,7 +74,7 @@ def timestamp_ns(value: str) -> int:
 
 
 def safe_relative(name: str) -> PurePosixPath:
-    if not isinstance(name, str) or not name or any(c in name for c in ("\\", ":", "\0")):
+    if not isinstance(name, str) or not name or any(c in "\\:" or ord(c)<32 or ord(c)==127 for c in name):
         raise ValueError("unsafe relative path")
     if any(part in ("", ".", "..") for part in name.split("/")):
         raise ValueError("unsafe relative path")

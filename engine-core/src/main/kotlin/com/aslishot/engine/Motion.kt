@@ -10,7 +10,7 @@ data class TimingResult(val correlation: Double?, val onsetDifferenceMs: Double?
 object Motion {
     fun rotationDegrees(samples: List<SensorSample>, start: Long, end: Long, maxGap: Long = 150_000_000): Double? {
         if (end <= start || samples.size < 2 || samples.first().timestampNs > start || samples.last().timestampNs < end) return null
-        if (samples.zipWithNext().any { (a,b) -> b.timestampNs <= a.timestampNs }) return null
+        if (samples.any { it.source!="GYROSCOPE" || it.timestampNs<0 || it.accuracy !in -1..3 || !it.x.isFinite() || !it.y.isFinite() || !it.z.isFinite() } || samples.zipWithNext().any { (a,b) -> b.timestampNs <= a.timestampNs }) return null
         var radians = 0.0
         for ((a,b) in samples.zipWithNext()) {
             val left=maxOf(start,a.timestampNs); val right=minOf(end,b.timestampNs)
@@ -29,7 +29,7 @@ object Motion {
 
     fun direction(matches: Correspondences, direction: String?, rotation: Double?, minFlow: Double, maxRotation: Double): DirectionResult {
         fun unavailable(reason: String) = DirectionResult("NOT_MEASURABLE",reason, rotationDeg=rotation)
-        if (rotation == null || !rotation.isFinite()) return unavailable("ROTATION_UNKNOWN")
+        if (rotation == null || !rotation.isFinite() || rotation<0) return DirectionResult("NOT_MEASURABLE","ROTATION_UNKNOWN")
         if (rotation>maxRotation) return unavailable("ROTATION_EXCESSIVE")
         if (matches.source.size<12) return unavailable("INSUFFICIENT_TRACKS")
         val dx=DoubleArray(matches.source.size) { matches.target[it].x-matches.source[it].x }
@@ -47,6 +47,7 @@ object Motion {
         if (clock!="REALTIME") return unavailable("UNKNOWN_TIMEBASE")
         if (times.size<4 || energy.size!=times.size-1 || times.zipWithNext().any { (a,b) -> b<=a } || energy.any { !it.isFinite() || it<0 }) return unavailable("INSUFFICIENT_TIMING_SAMPLES")
         if (acceleration.isEmpty() || acceleration.any { it.source!="LINEAR_ACCELERATION" }) return unavailable("LINEAR_ACCELERATION_UNAVAILABLE")
+        if(acceleration.any { it.timestampNs<0 || it.accuracy !in -1..3 || !it.x.isFinite() || !it.y.isFinite() || !it.z.isFinite() } || acceleration.zipWithNext().any { (a,b)->b.timestampNs<=a.timestampNs }) return unavailable("INVALID_SENSOR_DATA")
         val bins=DoubleArray(energy.size)
         for (i in bins.indices) {
             val values=acceleration.filter { it.timestampNs>=times[i] && it.timestampNs<times[i+1] && it.accuracy>0 }.map { sqrt(it.x*it.x+it.y*it.y+it.z*it.z) }.toDoubleArray()

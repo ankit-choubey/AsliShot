@@ -42,3 +42,11 @@ def test_dependency_integrity():
         validate_graph([anchor, dependent])
     with pytest.raises(ValueError):
         validate_graph([dependent])
+
+
+def test_strict_overflow_and_slot_configuration():
+    with pytest.raises(ValueError,match="nonfinite"):
+        strict_json(b'{"x":1e999}')
+    with pytest.raises(ValueError):safe_relative("frames/name\n.png")
+    config=read_json(ROOT/"config/thresholds.v4.dev.json")
+    with pytest.raises(ValidationError):validate("thresholds",{**config,"min_on_slots":1})

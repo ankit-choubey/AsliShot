@@ -12,9 +12,21 @@ from .schema import timestamp_ns, validate_graph, validate
 from .tracking import corners, track_pair, continuous_tracks, homography, spread, warp_to_anchor
 
 
+def metric_unit(key):
+    if key.endswith("_px"):return "pixel"
+    if key.endswith("_deg"):return "degree"
+    if key.endswith("_ms"):return "millisecond"
+    if key.endswith("_code"):return "Y_code"
+    if key=="laplacian_variance":return "Y_code_squared"
+    if key in {"pixels","valid_pixels","n","reference_n","claim_n","transition_count"}:return "count"
+    if key=="original_link_method":return "category"
+    if any(text in key for text in ("fraction","coverage","relative","normalized","retention")):return "fraction"
+    return "unitless"
+
+
 def _observation(session, config, key, kind, scope, proposition, metrics=None, reasons=None, dependencies=(), captures=(), supported=False):
     metrics = metrics or {}
-    units = {k: "pixel" if k.endswith("_px") else "degree" if k.endswith("_deg") else "Y_code" if k.endswith("_code") else "fraction" if "fraction" in k or "coverage" in k or "relative" in k else "unitless" for k in metrics}
+    units = {k:metric_unit(k) for k in metrics}
     return {"id":key,"kind":kind,"proposition":proposition,"scope_region_id":scope.upper(),"source_session_id":session.metadata["session_id"],
             "capture_ids":list(dict.fromkeys(captures)),"state":"SUPPORTED" if supported else "INCONCLUSIVE","metrics":metrics,"units":units,
             "reason_codes":list(reasons or ["MEASUREMENT_COLLECTED"]),"depends_on":list(dependencies),"config_version":config["config_version"],
@@ -78,8 +90,16 @@ def _stable_slots(session, config, frames, images, anchor, points):
     return values, states, masks, used, None
 
 
-def analyze_session(session, config):
+def analyze_session(session,config):
     validate("thresholds",config)
+    try:
+        return _analyze_session(session,config)
+    except (cv2.error,OSError,ValueError,np.linalg.LinAlgError):
+        observation=_observation(session,config,"engine-invalid","SESSION","session","valid input and available engine",reasons=["SESSION_OR_CV_UNAVAILABLE"])
+        return {"source":"REPLAY_LAB","input_source":session.metadata["source"],"session_id":session.metadata["session_id"],"observations":[observation],**decide("REPLAY_LAB",[observation],config)}
+
+
+def _analyze_session(session, config):
     meta=session.metadata
     observations=[]
     def add(*args,**kwargs):

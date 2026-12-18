@@ -43,8 +43,15 @@ class Engine(private val cv: CvPrimitives? = null) {
         fun add(id: String, kind: String, scope: Scope, proposition: String, metrics: Map<String,JsonPrimitive?> = emptyMap(), reasons: List<String> = emptyList(), deps: List<String> = emptyList(), captures: List<String> = emptyList()): Boolean {
             val supported=reasons.isEmpty() && deps.all { dep -> observations.any { it.id==dep && it.state==State.SUPPORTED } }
             val units=metrics.keys.associateWith { key -> when {
-                key.endsWith("_px") -> "pixel"; key.endsWith("_deg") -> "degree"; key.endsWith("_code") -> "Y_code"
-                "fraction" in key || "coverage" in key || "relative" in key -> "fraction"; else -> "unitless"
+                key.endsWith("_px") -> "pixel"
+                key.endsWith("_deg") -> "degree"
+                key.endsWith("_ms") -> "millisecond"
+                key.endsWith("_code") -> "Y_code"
+                key=="laplacian_variance" -> "Y_code_squared"
+                key in setOf("pixels","valid_pixels","n","reference_n","claim_n","transition_count") -> "count"
+                key=="original_link_method" -> "category"
+                listOf("fraction","coverage","relative","normalized","retention").any { it in key } -> "fraction"
+                else -> "unitless"
             } }
             observations.add(Observation(id,kind,proposition,scope,session.sessionId,captures.distinct(),if(supported)State.SUPPORTED else State.INCONCLUSIVE,metrics,units,
                 reasons.ifEmpty { listOf(if(supported) "MEASUREMENT_COLLECTED" else "DEPENDENCY_UNSUPPORTED") }.distinct(),deps,config.configVersion,"${kind.lowercase()}-v1",listOf("Descriptive evidence; no assertion of damage cause or presentation identity.")))
@@ -53,6 +60,9 @@ class Engine(private val cv: CvPrimitives? = null) {
         fun finish(): AnalysisResult {
             val (outcome,reasons)=Policy.decide(session.source,config,observations)
             return AnalysisResult(observations.toList(),outcome,reasons,session.source,session.sessionId,config.configVersion)
+        }
+        try { Wire.validateSession(session) } catch (_:IllegalArgumentException) {
+            add("engine-invalid","SESSION",Scope.SESSION,"valid input and available engine",reasons=listOf("SESSION_OR_CV_UNAVAILABLE"));return finish()
         }
         if(session.configVersion!=config.configVersion) {
             add("session","SESSION",Scope.SESSION,"session configuration matches",reasons=listOf("CONFIG_MISMATCH")); return finish()
@@ -65,7 +75,6 @@ class Engine(private val cv: CvPrimitives? = null) {
             add("anchor","DAMAGE_ANCHOR",Scope.CLAIM,"disputed-region continuity",reasons=listOf("CV_BACKEND_UNAVAILABLE")); return finish()
         }
         try {
-            validateSession(session)
             val anchorIndex=session.frames.indexOfFirst { it.id==regions.anchorFrameId }
             require(anchorIndex>=0)
             val records=session.frames.drop(anchorIndex)
@@ -164,20 +173,10 @@ class Engine(private val cv: CvPrimitives? = null) {
             }
             add("geometry-local","GEOMETRY_COMPARISON",Scope.CLAIM,"held-out local reference residual comparison",metrics,if(local!=null && local.reason==null)emptyList()else listOf(local?.reason?:"NO_VALID_COMPARABLE_REFERENCE"),listOf("motion")+if(Scope.REFERENCE in masks)listOf("quality-reference")else emptyList(),ids)
         } catch (problem: Exception) {
+            observations.clear()
             add("engine-invalid","SESSION",Scope.SESSION,"valid input and available engine",reasons=listOf("SESSION_OR_CV_UNAVAILABLE"))
         }
         return finish()
-    }
-
-    private fun validateSession(session: CaptureSession) {
-        require(session.frames.map { it.id }.distinct().size==session.frames.size)
-        require(session.frames.map { it.path }.distinct().size==session.frames.size)
-        require(session.frames.all { it.rotationDeg==0 })
-        require(session.frames.zipWithNext().all { (a,b)-> Wire.timestamp(a.timestampNs)<Wire.timestamp(b.timestampNs) })
-        session.frames.forEach { Wire.safePath(it.path); Wire.timestamp(it.timestampNs); it.exposureNs?.let(Wire::timestamp); it.arrivalElapsedNs?.let(Wire::timestamp) }
-        require(session.torchEvents.map { it.pose to it.slot }.distinct().size==session.torchEvents.size)
-        require(session.regionSet?.coordinateSpace=="ANALYSIS_UPRIGHT")
-        require(session.mainPhoto==null || session.mainPhoto.source==session.source)
     }
 
     private fun validateMasks(masks: Map<Scope,GrayImage>) {

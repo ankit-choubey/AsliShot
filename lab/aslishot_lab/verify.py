@@ -92,13 +92,15 @@ def _verify(archive: Path, public_key: bytes, expected_claim: str | None, expect
         config_raw=_read(z,"config_snapshot.json",MAX_MANIFEST)
         config=strict_json(config_raw); validate("thresholds",config)
         require(hashlib.sha256(config_raw).hexdigest()==receipt["config_sha256"] and config["config_version"]==receipt["config_version"],"CONFIG_MISMATCH")
-        if config["calibration_run_id"] is None:
-            require(receipt["outcome"]=="INCONCLUSIVE","UNVALIDATED_PHYSICAL_OUTCOME")
+        require(receipt["policy_version"]=="policy-v1","UNSUPPORTED_POLICY_VERSION")
+        require(receipt["outcome"]=="INCONCLUSIVE","UNVALIDATED_PHYSICAL_OUTCOME")
         model_hash=receipt["model_manifest_sha256"]
         if model_hash is not None:
             require("model_manifest.json" in names,"MISSING_MODEL_MANIFEST")
             model=_read(z,"model_manifest.json",MAX_MANIFEST); validate("model-manifest",strict_json(model))
             require(hashlib.sha256(model).hexdigest()==model_hash,"MODEL_MANIFEST_MISMATCH")
+        else:
+            require("model_manifest.json" not in names,"UNBOUND_MODEL_MANIFEST")
         request_hash=manifest["request_sha256"]
         if request_hash is not None:
             require("request.json" in names,"MISSING_REQUEST")

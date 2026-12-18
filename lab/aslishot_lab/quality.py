@@ -9,7 +9,7 @@ def quality_metrics(y: np.ndarray, mask: np.ndarray) -> dict:
     region = mask > 0
     count = int(region.sum())
     if not count:
-        return {"valid": False, "pixels": 0, "reason": "EMPTY_REGION"}
+        return {"valid": False, "pixels": 0, "glare_fraction":0.0,"dark_fraction":0.0,"valid_fraction":0.0,"laplacian_variance":None,"reason": "EMPTY_REGION"}
     inner = cv2.erode(region.astype(np.uint8), np.ones((3, 3), np.uint8),
                       borderType=cv2.BORDER_CONSTANT, borderValue=1).astype(bool)
     valid = inner & (y > 10) & (y < 250)

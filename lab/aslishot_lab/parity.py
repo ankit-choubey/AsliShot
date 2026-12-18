@@ -28,12 +28,17 @@ def compare(android, python, config, *, expected_config_sha256=None):
     if expected_config_sha256 is not None:
         for label,doc in (("android",android),("python",python)):
             if doc.get("config_sha256")!=expected_config_sha256:mismatch("session",f"{label}_config_sha256",doc.get("config_sha256"),expected_config_sha256)
+        session_sha=python.get("session_sha256")
+        if not isinstance(session_sha,str) or len(session_sha)!=64 or any(c not in "0123456789abcdef" for c in session_sha) or android.get("session_sha256")!=session_sha:
+            mismatch("session","session_sha256",android.get("session_sha256"),session_sha)
+        if native.get("source")!=reference.get("input_source"):
+            mismatch("session","input_source",native.get("source"),reference.get("input_source"))
     if not left or not right: mismatch("session","observations","nonempty required","nonempty required")
     if len(left)!=len(native_observations) or len(right)!=len(reference_observations): mismatch("session","duplicate_ids",len(left),len(right))
     if set(left)!=set(right): mismatch("session","observation_ids",sorted(left),sorted(right))
     for id in sorted(set(left)&set(right)):
         a,b=left[id],right[id]
-        for field in ("state","kind","scope_region_id","source_session_id","config_version","method_version"):
+        for field in ("state","kind","scope_region_id","source_session_id","config_version","method_version","units"):
             if a.get(field)!=b.get(field):mismatch(id,field,a.get(field),b.get(field))
         if a.get("config_version")!=config["config_version"]:mismatch(id,"expected_config_version",a.get("config_version"),config["config_version"])
         for field in ("reason_codes","capture_ids","depends_on"):
@@ -47,6 +52,7 @@ def compare(android, python, config, *, expected_config_sha256=None):
             elif x!=y:mismatch(id,key,x,y)
     # Replay and live use identical measurement semantics but distinct source-specific outcome reasons.
     # Compare outcomes only if both provenance modes are the same.
-    if native.get("source")==reference.get("source") and native.get("outcome")!=reference.get("outcome"):
-        mismatch("session","outcome",native.get("outcome"),reference.get("outcome"))
+    if native.get("source")==reference.get("source"):
+        for key in ("outcome","reason_codes"):
+            if native.get(key)!=reference.get(key):mismatch("session",key,native.get(key),reference.get(key))
     return {"status":"PASS" if not differences else "FAIL","observations_compared":len(set(left)&set(right)),"differences":differences}

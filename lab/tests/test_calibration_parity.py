@@ -34,3 +34,18 @@ def test_threshold_candidate_requires_adequate_counts():
     candidate=high_threshold([0]*20+[1]*20,[0]*20+[1]*20)
     assert candidate["threshold"]==1 and candidate["calibration_tpr"]==1 and candidate["calibration_fpr"]==0
     assert high_threshold([0]*40,[0]*20+[1]*20) is None
+
+
+def test_parity_requires_same_input_digest_and_metric_units():
+    import copy
+    config=read_json(ROOT/"config/thresholds.v4.dev.json")
+    observation=read_json(ROOT/"fixtures/observation.json")
+    native={"config_sha256":"a"*64,"session_sha256":"b"*64,"result":{"source":"LIVE_CAMERA","outcome":"INCONCLUSIVE","observations":[observation]}}
+    reference=copy.deepcopy(native)
+    reference["result"]["source"]="REPLAY_LAB";reference["result"]["input_source"]="LIVE_CAMERA"
+    assert compare(native,reference,config,expected_config_sha256="a"*64)["status"]=="PASS"
+    native["session_sha256"]="c"*64
+    assert compare(native,reference,config,expected_config_sha256="a"*64)["status"]=="FAIL"
+    native["session_sha256"]="b"*64
+    native["result"]["observations"][0]["units"]["track_retention"]="pixel"
+    assert compare(native,reference,config,expected_config_sha256="a"*64)["status"]=="FAIL"

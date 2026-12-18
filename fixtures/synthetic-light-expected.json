@@ -21,11 +21,11 @@
         "laplacian_variance": 2043.3791230755087
       },
       "units": {
-        "pixels": "unitless",
+        "pixels": "count",
         "glare_fraction": "fraction",
         "dark_fraction": "fraction",
         "valid_fraction": "fraction",
-        "laplacian_variance": "unitless"
+        "laplacian_variance": "Y_code_squared"
       },
       "reason_codes": [
         "MEASUREMENT_COLLECTED"
@@ -55,11 +55,11 @@
         "laplacian_variance": 2056.23698486253
       },
       "units": {
-        "pixels": "unitless",
+        "pixels": "count",
         "glare_fraction": "fraction",
         "dark_fraction": "fraction",
         "valid_fraction": "fraction",
-        "laplacian_variance": "unitless"
+        "laplacian_variance": "Y_code_squared"
       },
       "reason_codes": [
         "MEASUREMENT_COLLECTED"
@@ -89,11 +89,11 @@
         "laplacian_variance": 2032.4051471486418
       },
       "units": {
-        "pixels": "unitless",
+        "pixels": "count",
         "glare_fraction": "fraction",
         "dark_fraction": "fraction",
         "valid_fraction": "fraction",
-        "laplacian_variance": "unitless"
+        "laplacian_variance": "Y_code_squared"
       },
       "reason_codes": [
         "MEASUREMENT_COLLECTED"
@@ -131,7 +131,7 @@
         "track_retention": 1.0
       },
       "units": {
-        "track_retention": "unitless"
+        "track_retention": "fraction"
       },
       "reason_codes": [
         "MEASUREMENT_COLLECTED"
@@ -186,8 +186,8 @@
         "pixel_relative_median": "fraction",
         "noise_code": "Y_code",
         "snr_proxy": "unitless",
-        "valid_pixels": "unitless",
-        "transition_count": "unitless",
+        "valid_pixels": "count",
+        "transition_count": "count",
         "transition_positive_fraction": "fraction"
       },
       "reason_codes": [
@@ -243,8 +243,8 @@
         "pixel_relative_median": "fraction",
         "noise_code": "Y_code",
         "snr_proxy": "unitless",
-        "valid_pixels": "unitless",
-        "transition_count": "unitless",
+        "valid_pixels": "count",
+        "transition_count": "count",
         "transition_positive_fraction": "fraction"
       },
       "reason_codes": [
@@ -301,8 +301,8 @@
         "pixel_relative_median": "fraction",
         "noise_code": "Y_code",
         "snr_proxy": "unitless",
-        "valid_pixels": "unitless",
-        "transition_count": "unitless",
+        "valid_pixels": "count",
+        "transition_count": "count",
         "transition_positive_fraction": "fraction"
       },
       "reason_codes": [

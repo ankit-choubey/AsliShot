@@ -165,7 +165,14 @@ data class Thresholds(
     @SerialName("max_exposure_relative_drift") val maxExposureRelativeDrift: Double,
     @SerialName("max_iso_relative_drift") val maxIsoRelativeDrift: Double,
 ) {
-    init { require(maxExtraCaptures in 0..1 && minOnSlots >= 2 && minOffSlots >= 2 && minStableFramesPerSlot >= 2) }
+    init {
+        require(configVersion.isNotBlank() && (calibrationRunId==null || Wire.isId(calibrationRunId)))
+        require(analysisWidth in 1..4096 && analysisHeight in 1..4096 && analysisWidth.toLong()*analysisHeight<=4_194_304)
+        require(listOf(minRoiPixels,minObjectCorners,minRefCorners,minClaimCorners,motionOnsetToleranceMs).all { it>0 })
+        require(maxExtraCaptures in 0..1 && minOnSlots>=2 && minOffSlots>=2 && minStableFramesPerSlot>=2)
+        require(listOf(maxGlareFraction,maxDarkFraction,minValidFraction,trackRetentionMin,torchCorrMin,geometryNonplanarInlierMax,geometryPlanarInlierMin,motionEnergyCorrMin,maxExposureRelativeDrift,maxIsoRelativeDrift).all { it.isFinite() && it in 0.0..1.0 })
+        require(listOf(blurLaplacianMin,lkFbMaxPx,ransacThresholdPx,minFlowPx,maxRotationDeg,torchRelChangeMin,torchNoEffectMax,torchMinSnr,geometryNonplanarResidualPx,geometryPlanarResidualPx).all { it.isFinite() && it>=0 })
+    }
 }
 
 object Wire {
@@ -174,11 +181,62 @@ object Wire {
         require(value.matches(Regex("0|[1-9][0-9]{0,18}")))
         return requireNotNull(value.toLongOrNull()).also { require(it >= 0) }
     }
+    fun isId(value: String): Boolean = value.matches(Regex("[A-Za-z0-9][A-Za-z0-9._-]{0,127}"))
     fun safePath(value: String): String {
-        require(value.isNotEmpty() && value.none { it == '\\' || it == ':' || it == '\u0000' })
+        require(value.isNotEmpty() && value.none { it == '\\' || it == ':' || it.code<32 || it.code==127 })
         require(value.split('/').none { it.isEmpty() || it == "." || it == ".." })
         return value
     }
+
+    fun isSessionId(value: String): Boolean = value.matches(Regex("[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}"))
+    fun isSha256(value: String): Boolean = value.matches(Regex("[0-9a-f]{64}"))
+    private fun validReasons(reasons: List<String>) = reasons.all(::isId) && reasons.distinct().size==reasons.size
+
+    /** Exact exported inputs included in the Python session fingerprint. */
+    fun sessionPaths(session: CaptureSession): List<String> = buildList {
+        add("session.json")
+        addAll(session.frames.map { it.path })
+        session.mainPhoto?.let { add(it.path) }
+        session.regionSet?.let { add(it.objectMask); add(it.claimMask); it.referenceMask?.let(::add); it.backgroundMask?.let(::add) }
+        session.gyroPath?.let(::add); session.accelPath?.let(::add)
+    }.also { paths -> require(paths.distinct().size==paths.size); paths.forEach(::safePath) }
+
+    /** Validate typed, device-originated session metadata before analysis or packaging. */
+    fun validateSession(session: CaptureSession) {
+        require(session.schemaVersion==4 && isSessionId(session.sessionId) && isId(session.claimId) && session.attempt>=0 && session.poseCount>=0)
+        require(session.configVersion.isNotBlank() && validReasons(session.sessionErrors))
+        require(session.modelManifestSha256==null || isSha256(session.modelManifestSha256))
+        require(session.capabilityProfileId==null || isId(session.capabilityProfileId))
+        require(session.device.model.isNotBlank() && session.device.os.isNotBlank() && session.device.cameraId.isNotBlank() && session.device.timestampSource in setOf("REALTIME","UNKNOWN"))
+        require(session.device.hardwareLevel==null || session.device.hardwareLevel.isNotBlank())
+        require(session.device.capabilityProfileId==null || isId(session.device.capabilityProfileId))
+        sessionPaths(session)
+        require(session.frames.size<=240 && session.frames.map { it.id }.distinct().size==session.frames.size)
+        require(session.frames.zipWithNext().all { (a,b)->timestamp(a.timestampNs)<timestamp(b.timestampNs) })
+        val frames=session.frames.associateBy { it.id }
+        for(frame in session.frames) {
+            require(isId(frame.id) && frame.phase in setOf("MAIN","POSE1_OFF","POSE1_ON","MOTION","POSE2_OFF","POSE2_ON","OTHER"))
+            require(frame.pose>=0 && (frame.slot==null || frame.slot>=0) && frame.rotationDeg==0)
+            require(frame.iso==null || frame.iso>0)
+            require(frame.focusDiopters==null || (frame.focusDiopters.isFinite() && frame.focusDiopters>=0))
+            require(frame.flashState==null || frame.flashState.isNotBlank())
+            require(frame.metadataMatch in setOf("EXACT","APPROXIMATE","MISSING") && validReasons(frame.reasons))
+            timestamp(frame.timestampNs); frame.exposureNs?.let(::timestamp); frame.arrivalElapsedNs?.let(::timestamp)
+        }
+        require(session.torchEvents.size<=24 && session.torchEvents.map { it.pose to it.slot }.distinct().size==session.torchEvents.size)
+        for(event in session.torchEvents) {
+            require(event.pose>=0 && event.slot>=0 && event.clockBasis in setOf("REALTIME","UNKNOWN") && event.status in setOf("OBSERVED","TIMEOUT","UNAVAILABLE","UNKNOWN"))
+            val command=timestamp(event.commandElapsedNs)
+            event.futureCompletedElapsedNs?.let { require(timestamp(it)>=command) }
+            event.firstStableFrameId?.let { id -> val frame=requireNotNull(frames[id]); require(frame.pose==event.pose && frame.slot==event.slot) }
+        }
+        session.motionRequest?.let { require(it.direction in setOf("LEFT","RIGHT"));timestamp(it.promptElapsedNs) }
+        session.regionSet?.let { require(it.anchorFrameId in frames && it.coordinateSpace=="ANALYSIS_UPRIGHT" && it.referenceComparability in setOf("REVIEWED","UNKNOWN","UNSUITABLE")) }
+        session.mainPhoto?.let { require(it.source==session.source && it.continuityStatus in setOf("LINKED","UNKNOWN","LOST")); require(it.analysisFrameId==null || it.analysisFrameId in frames);it.timestampNs?.let(::timestamp) }
+        require(session.transforms.values.all { values->values.size==9 && values.all(Double::isFinite) })
+        require(session.intrinsics==null || (session.intrinsics.size==9 && session.intrinsics.all(Double::isFinite)))
+    }
+
 }
 
 /** Wire records for Devraj's package writer. Sign exact persisted manifest bytes, not a reserialized object. */

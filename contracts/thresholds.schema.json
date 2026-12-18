@@ -5,11 +5,13 @@
   "properties": {
     "analysis_width": {
       "type": "integer",
-      "minimum": 1
+      "minimum": 1,
+      "maximum": 4096
     },
     "analysis_height": {
       "type": "integer",
-      "minimum": 1
+      "minimum": 1,
+      "maximum": 4096
     },
     "min_roi_pixels": {
       "type": "integer",
@@ -86,15 +88,15 @@
     },
     "min_stable_frames_per_slot": {
       "type": "integer",
-      "minimum": 1
+      "minimum": 2
     },
     "min_on_slots": {
       "type": "integer",
-      "minimum": 1
+      "minimum": 2
     },
     "min_off_slots": {
       "type": "integer",
-      "minimum": 1
+      "minimum": 2
     },
     "geometry_nonplanar_residual_px": {
       "type": "number",
