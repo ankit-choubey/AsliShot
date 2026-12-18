@@ -19,7 +19,7 @@ def metric_unit(key):
     if key.endswith("_code"):return "Y_code"
     if key=="laplacian_variance":return "Y_code_squared"
     if key in {"pixels","valid_pixels","n","reference_n","claim_n","transition_count"}:return "count"
-    if key in {"original_link_method","response_band","plane_band","timing_band"}:return "category"
+    if key in {"original_link_method","response_band","plane_band","timing_band","reference_projection_model"}:return "category"
     if any(text in key for text in ("fraction","coverage","relative","normalized","retention")):return "fraction"
     return "unitless"
 
@@ -30,7 +30,7 @@ def _observation(session, config, key, kind, scope, proposition, metrics=None, r
     return {"id":key,"kind":kind,"proposition":proposition,"scope_region_id":scope.upper(),"source_session_id":session.metadata["session_id"],
             "capture_ids":list(dict.fromkeys(captures)),"state":"SUPPORTED" if supported else "INCONCLUSIVE","metrics":metrics,"units":units,
             "reason_codes":list(reasons or ["MEASUREMENT_COLLECTED"]),"depends_on":list(dependencies),"config_version":config["config_version"],
-            "method_version":f"{kind.lower()}-v{2 if kind == 'GEOMETRY_COMPARISON' else 1}","limitations":["Descriptive evidence; no assertion of damage cause or presentation identity."]}
+            "method_version":f"{kind.lower()}-v{3 if kind == 'GEOMETRY_COMPARISON' else 1}","limitations":["Descriptive evidence; no assertion of damage cause or presentation identity."]}
 
 
 def _stable_slots(session, config, frames, images, anchor, points):
@@ -215,7 +215,7 @@ def _analyze_session(session, config):
         reason=local.get("reason")
         for key in ("reference","claim"):
             if key in local: metrics.update({f"{key}_{k}":v for k,v in local[key].items()})
-        for key in ("median_residual_delta_px","normalized_delta"):
+        for key in ("median_residual_delta_px","normalized_delta","reference_projection_model"):
             if key in local: metrics[key]=local[key]
     deps=["motion"]+(["quality-reference"] if "reference" in quality else [])
     add("geometry-local","GEOMETRY_COMPARISON","claim","held-out local reference residual comparison",metrics,[reason] if reason else None,deps,seq_ids,reason is None)

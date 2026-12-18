@@ -6,7 +6,7 @@ import kotlin.math.sqrt
 
 data class GeometryMetrics(val count: Int, val medianResidualPx: Double, val p90ResidualPx: Double,
     val withinThresholdFraction: Double, val medianFlowPx: Double, val normalizedResidual: Double)
-data class LocalGeometry(val reference: GeometryMetrics?, val claim: GeometryMetrics?, val deltaPx: Double?, val normalizedDelta: Double?, val reason: String?)
+data class LocalGeometry(val reference: GeometryMetrics?, val claim: GeometryMetrics?, val deltaPx: Double?, val normalizedDelta: Double?, val reason: String?, val projectionModel: String? = null)
 data class Correspondences(val source: List<Point>, val target: List<Point>) {
     init { require(source.size == target.size) }
 }
@@ -85,18 +85,69 @@ object Geometry {
         return select(fit) to select(validation)
     }
 
+    private fun affineReference(matches: Correspondences, threshold: Double): Homography? {
+        if (matches.source.size < 12 || !Tracking.spread(matches.source) || !Tracking.spread(matches.target)) return null
+        fun fit(points: Correspondences): DoubleArray? {
+            val cx = points.source.map { it.x }.average()
+            val cy = points.source.map { it.y }.average()
+            val tx = points.target.map { it.x }.average()
+            val ty = points.target.map { it.y }.average()
+            var xx = 0.0; var xy = 0.0; var yy = 0.0
+            var xu = 0.0; var yu = 0.0; var xv = 0.0; var yv = 0.0
+            for ((p,q) in points.source.zip(points.target)) {
+                val x = p.x-cx; val y = p.y-cy; val u = q.x-tx; val v = q.y-ty
+                xx += x*x; xy += x*y; yy += y*y
+                xu += x*u; yu += y*u; xv += x*v; yv += y*v
+            }
+            val determinant = xx*yy-xy*xy
+            if (determinant <= 1e-9) return null
+            val a = (yy*xu-xy*yu)/determinant; val b = (xx*yu-xy*xu)/determinant
+            val c = (yy*xv-xy*yv)/determinant; val d = (xx*yv-xy*xv)/determinant
+            if (kotlin.math.abs(a*d-b*c) <= 1e-9) return null
+            val matrix = doubleArrayOf(a,b,tx-a*cx-b*cy,c,d,ty-c*cx-d*cy,0.0,0.0,1.0)
+            return matrix.takeIf { it.all(Double::isFinite) }
+        }
+        fun inliers(matrix: DoubleArray): BooleanArray = BooleanArray(matches.source.size) { i ->
+            val q = matches.target[i]
+            project(matches.source[i],matrix)?.let { hypot(it.x-q.x,it.y-q.y) <= threshold } ?: false
+        }
+        val initial = fit(matches) ?: return null
+        val good = inliers(initial)
+        val indices = matches.source.indices.filter { good[it] }
+        if (indices.size.toDouble()/matches.source.size < .8 || !Tracking.spread(indices.map { matches.source[it] })) return null
+        val refined = fit(Correspondences(indices.map { matches.source[it] },indices.map { matches.target[it] })) ?: return null
+        return Homography(refined,inliers(refined))
+    }
+
     fun compareLocal(cv: CvPrimitives, fit: Correspondences, validation: Correspondences, claim: Correspondences,
         minimumFlow: Double = 12.0, threshold: Double = 2.0): LocalGeometry {
-        fun unavailable(reason: String, reference: GeometryMetrics? = null) = LocalGeometry(reference, null, null, null, reason)
+        fun unavailable(reason: String) = LocalGeometry(null,null,null,null,reason)
         if (validation.source.size < 8 || claim.source.size < 12) return unavailable("TOO_FEW_HELDOUT_POINTS")
         if (!Tracking.spread(fit.source) || !Tracking.spread(validation.source) || !Tracking.spread(claim.source)) return unavailable("INSUFFICIENT_SPREAD")
+        val primary = compareModel(fit,validation,claim,minimumFlow,threshold,"HOMOGRAPHY") {
+            cv.homography(it.source,it.target,threshold)
+        }
+        if (primary.reason != "REFERENCE_PROJECTION_UNSTABLE") return primary
+        val reference = fit.source + validation.source
+        val cx = reference.map { it.x }.average(); val cy = reference.map { it.y }.average()
+        val radius = hypot(reference.maxOf { it.x }-reference.minOf { it.x },reference.maxOf { it.y }-reference.minOf { it.y })
+        if (claim.source.maxOf { hypot(it.x-cx,it.y-cy) } > 2*radius) return primary
+        val alternate = compareModel(fit,validation,claim,minimumFlow,threshold,"LOCAL_AFFINE") {
+            affineReference(it,threshold)
+        }
+        return if (alternate.reason == null) alternate else primary
+    }
+
+    private fun compareModel(fit: Correspondences, validation: Correspondences, claim: Correspondences,
+        minimumFlow: Double, threshold: Double, model: String, estimator: (Correspondences) -> Homography?): LocalGeometry {
+        fun unavailable(reason: String, reference: GeometryMetrics? = null) = LocalGeometry(reference, null, null, null, reason)
         if (fit.source.size < 12) return unavailable("UNRELIABLE_REFERENCE_PLANE")
-        val h = cv.homography(fit.source, fit.target, threshold) ?: return unavailable("UNRELIABLE_REFERENCE_PLANE")
+        val h = estimator(fit) ?: return unavailable("UNRELIABLE_REFERENCE_PLANE")
         if (h.inliers.size != fit.source.size || h.inliers.count { it }.toDouble()/fit.source.size < .8 || !Tracking.spread(fit.source.filterIndexed { i,_ -> h.inliers[i] })) return unavailable("UNRELIABLE_REFERENCE_PLANE")
         val ref = summary(validation,h.matrix,threshold) ?: return unavailable("INADEQUATE_GEOMETRY")
         val cl = summary(claim,h.matrix,threshold) ?: return unavailable("INADEQUATE_GEOMETRY")
         if (minOf(ref.medianFlowPx,cl.medianFlowPx) < minimumFlow) return unavailable("INADEQUATE_GEOMETRY")
-        if (ref.medianResidualPx > threshold) return unavailable("HELDOUT_REFERENCE_ERROR",ref)
+        if (ref.medianResidualPx > threshold || (model == "LOCAL_AFFINE" && ref.p90ResidualPx > threshold)) return unavailable("HELDOUT_REFERENCE_ERROR",ref)
         // A reference fit must remain stable when extrapolated to claim points.
         val all = Correspondences(fit.source + validation.source, fit.target + validation.target)
         val order = all.source.indices.sortedWith(compareBy({all.source[it].y},{all.source[it].x}))
@@ -106,8 +157,7 @@ object Geometry {
             val alternateFit = select(order.filterIndexed { i,_ -> i % 3 != fold })
             val alternateValidation = select(order.filterIndexed { i,_ -> i % 3 == fold })
             if (alternateFit.source.size < 12) return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref)
-            val alternate = cv.homography(alternateFit.source,alternateFit.target,threshold)
-                ?: return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref)
+            val alternate = estimator(alternateFit) ?: return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref)
             if (alternate.matrix.size != 9 || alternate.inliers.size != alternateFit.source.size ||
                 alternate.inliers.count { it }.toDouble()/alternateFit.source.size < .8 ||
                 !Tracking.spread(alternateFit.source.filterIndexed { i,_ -> alternate.inliers[i] }))
@@ -118,9 +168,10 @@ object Geometry {
                 val projected = project(p,alternate.matrix) ?: return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref)
                 hypot(projected.x-primary[i].x,projected.y-primary[i].y)
             }.toDoubleArray()
-            if (validationMetrics.medianResidualPx > threshold || median(differences) > threshold)
+            if (validationMetrics.medianResidualPx > threshold ||
+                (model == "LOCAL_AFFINE" && validationMetrics.p90ResidualPx > threshold) || median(differences) > threshold)
                 return unavailable("REFERENCE_PROJECTION_UNSTABLE",ref)
         }
-        return LocalGeometry(ref,cl,cl.medianResidualPx-ref.medianResidualPx,cl.normalizedResidual-ref.normalizedResidual,null)
+        return LocalGeometry(ref,cl,cl.medianResidualPx-ref.medianResidualPx,cl.normalizedResidual-ref.normalizedResidual,null,model)
     }
 }

@@ -96,4 +96,21 @@ class SessionParityTest {
         assertEquals(null,result.deltaPx)
     }
 
+
+    @Test fun nearbyAffineFallbackPreservesPlaneAndRelief() {
+        OpenCV.loadLocally()
+        val reference = (20..64 step 8).flatMap { x -> (20..64 step 8).map { y -> Point(x.toDouble(),y.toDouble()) } }
+        val moved = reference.mapIndexed { i,p ->
+            Point(p.x+20+.5*kotlin.math.sin(i*.7),p.y+.5*kotlin.math.cos(i*1.3))
+        }
+        val claim = reference.map { Point(it.x+75,it.y) }
+        val (fit, validation) = Geometry.splitReference(Correspondences(reference,moved))
+        for (relief in listOf(0.0,5.0)) {
+            val result = Geometry.compareLocal(OpenCvBackend(),fit,validation,
+                Correspondences(claim,claim.map { Point(it.x+20,it.y+relief) }))
+            assertEquals("LOCAL_AFFINE",result.projectionModel)
+            assertTrue(abs(result.deltaPx!!-relief) < 1.0)
+        }
+    }
+
 }

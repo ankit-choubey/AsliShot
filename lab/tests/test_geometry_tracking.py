@@ -49,3 +49,14 @@ def test_unstable_reference_projection_abstains():
     result = compare_local_geometry(*split_reference(reference, moved), claim, claim + [20, 0])
     assert result["reason"] == "REFERENCE_PROJECTION_UNSTABLE"
     assert "median_residual_delta_px" not in result
+
+
+def test_nearby_affine_fallback_preserves_known_plane_and_relief():
+    reference = np.float32([(x,y) for x in range(20,65,8) for y in range(20,65,8)])
+    indices = np.arange(len(reference))
+    moved = reference + [20,0] + .5*np.column_stack((np.sin(indices*.7),np.cos(indices*1.3)))
+    claim = reference + [75,0]
+    for relief in (0,5):
+        result = compare_local_geometry(*split_reference(reference,moved),claim,claim+[20,relief])
+        assert result["reference_projection_model"] == "LOCAL_AFFINE"
+        assert result["median_residual_delta_px"] == pytest.approx(relief,abs=1)

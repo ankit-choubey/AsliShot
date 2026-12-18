@@ -49,12 +49,12 @@ class Engine(private val cv: CvPrimitives? = null) {
                 key.endsWith("_code") -> "Y_code"
                 key=="laplacian_variance" -> "Y_code_squared"
                 key in setOf("pixels","valid_pixels","n","reference_n","claim_n","transition_count") -> "count"
-                key in setOf("original_link_method","response_band","plane_band","timing_band") -> "category"
+                key in setOf("original_link_method","response_band","plane_band","timing_band","reference_projection_model") -> "category"
                 listOf("fraction","coverage","relative","normalized","retention").any { it in key } -> "fraction"
                 else -> "unitless"
             } }
             observations.add(Observation(id,kind,proposition,scope,session.sessionId,captures.distinct(),if(supported)State.SUPPORTED else State.INCONCLUSIVE,metrics,units,
-                reasons.ifEmpty { listOf(if(supported) "MEASUREMENT_COLLECTED" else "DEPENDENCY_UNSUPPORTED") }.distinct(),deps,config.configVersion,"${kind.lowercase()}-v${if (kind == "GEOMETRY_COMPARISON") 2 else 1}",listOf("Descriptive evidence; no assertion of damage cause or presentation identity.")))
+                reasons.ifEmpty { listOf(if(supported) "MEASUREMENT_COLLECTED" else "DEPENDENCY_UNSUPPORTED") }.distinct(),deps,config.configVersion,"${kind.lowercase()}-v${if (kind == "GEOMETRY_COMPARISON") 3 else 1}",listOf("Descriptive evidence; no assertion of damage cause or presentation identity.")))
             return supported
         }
         fun finish(): AnalysisResult {
@@ -183,7 +183,7 @@ class Engine(private val cv: CvPrimitives? = null) {
             } else null
             val metrics=buildMap<String,JsonPrimitive?> {
                 local?.reference?.toMetrics()?.forEach { (k,v)->put("reference_$k",v) }; local?.claim?.toMetrics()?.forEach { (k,v)->put("claim_$k",v) }
-                local?.deltaPx?.let { put("median_residual_delta_px",JsonPrimitive(it)) }; local?.normalizedDelta?.let { put("normalized_delta",JsonPrimitive(it)) }
+                local?.deltaPx?.let { put("median_residual_delta_px",JsonPrimitive(it)) }; local?.normalizedDelta?.let { put("normalized_delta",JsonPrimitive(it)) }; local?.projectionModel?.let { put("reference_projection_model",JsonPrimitive(it)) }
             }
             add("geometry-local","GEOMETRY_COMPARISON",Scope.CLAIM,"held-out local reference residual comparison",metrics,if(local!=null && local.reason==null)emptyList()else listOf(local?.reason?:"NO_VALID_COMPARABLE_REFERENCE"),listOf("motion")+if(Scope.REFERENCE in masks)listOf("quality-reference")else emptyList(),ids)
         } catch (problem: Exception) {
