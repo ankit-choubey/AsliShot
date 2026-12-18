@@ -6,7 +6,7 @@
 **Actual repository**: `AsliShot (local checkout)`, public `https://github.com/ankit-choubey/AsliShot.git`, clean main `86e31d1c043447dd43276642f758354f32082b08`, same remote main.
 **Last known-good code commit**: NOT_AVAILABLE — inspected actual repository contains documentation only.
 **Last verified runtime**: NOT_RUN — no source code/software tests or device runs.
-**Active milestone**: ML0 / I0 preflight completed; implementation authorized; Devraj agreement confirmed by Ankit; schema implemented and local fixtures pass.
+**Active milestone**: ML1 ingestion fixture gate passed; ML0 hosted contract smoke passed. Real device export pending; ML2 independent numerical work next.
 
 ## Current evidence
 - Read master blueprint, public-data feasibility audit, team-docs/01–08, START-HERE/README, and ignored ml-handoff/AGENTS.md, team-docs/09–10 and context. Root AGENTS.md/context and canonical 09/10 absent. Promote overlay after approval.
@@ -20,15 +20,15 @@
 |---|---|---|
 | Git/auth/preflight | VERIFIED (read-only) | Iteration 0002; actual write proof pending approval |
 | Python environment | IMPLEMENTED_AND_TESTED (local smoke) | Python 3.12, locked dependencies, pip check and 1 pytest passed |
-| Hosted CI | IMPLEMENTED_UNVALIDATED | Minimal hosted workflow configured; first actual run pending |
+| Hosted CI | IMPLEMENTED_AND_TESTED | Run 50335380344 success; Kotlin and Python steps passed |
 | Shared schemas and ML lab | IMPLEMENTED_AND_TESTED (local fixture) | V4 contracts and fixtures, 4 pytest passed; Kotlin parity pending |
-| Export loader / validation | NOT_STARTED | ML1; real Devraj export later |
+| Export loader / validation | IMPLEMENTED_AND_TESTED (fixture) | 7 local tests passed; real Devraj export pending |
 | Quality and tracking | NOT_STARTED | ML2 |
 | Light Witness | NOT_STARTED | ML2, G0/G1 actual sessions |
 | Geometry Witness | NOT_STARTED | ML2, G0/G1 actual sessions |
 | Motion and Damage Anchor | NOT_STARTED | ML2, actual export and parity |
 | Pretrained segmentation/manual fallback | NOT_STARTED | ML5; compatible asset not yet verified |
-| Isolated executable Kotlin-compatible engine | IMPLEMENTED_UNVALIDATED (scaffold) | Kotlin API/wire types and fixture, hosted build pending; numerical implementation next |
+| Isolated executable Kotlin-compatible engine | IMPLEMENTED_AND_TESTED (scaffold only) | CI compile/fixture success; numerical implementation next |
 | Policy/recovery | NOT_STARTED | ML4; dev-only conservative |
 | Native Android integration | NOT_STARTED | No app in repository baseline, Devraj owns |
 | Independent verifier | NOT_STARTED | ML6 fixtures + actual signed package |
