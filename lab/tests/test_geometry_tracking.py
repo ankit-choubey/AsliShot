@@ -1,0 +1,28 @@
+import cv2
+import numpy as np
+import pytest
+from aslishot_lab.tracking import corners, track_pair, homography
+from aslishot_lab.geometry import compare_local_geometry, split_reference
+
+
+def test_tracking_translation():
+    rng = np.random.default_rng(42)
+    image = rng.integers(0, 256, (128, 128), dtype=np.uint8)
+    moved = cv2.warpAffine(image, np.float32([[1,0,15],[0,1,0]]), (128,128))
+    p = corners(image, np.full_like(image, 255))
+    q, valid = track_pair(image, moved, p)
+    assert valid.sum() > 20
+    assert np.median((q-p)[valid], axis=0) == pytest.approx([15,0], abs=.2)
+    assert len(track_pair(image,moved,[])[1]) == 0
+
+
+def test_local_reference_residual():
+    points = np.float32([(x,y) for x in range(20,100,15) for y in range(20,100,15)])
+    shift = np.float32([15,0])
+    fit0, fit1, val0, val1 = split_reference(points, points+shift)
+    claim = points[:18] + 100
+    for change in (0,3):
+        result = compare_local_geometry(fit0,fit1,val0,val1,claim,claim+shift+[0,change])
+        assert result["median_residual_delta_px"] == pytest.approx(change, abs=1e-4)
+    line = np.float32([(x,0) for x in range(12)])
+    assert homography(line,line)[0] is None

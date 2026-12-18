@@ -25,7 +25,7 @@
 | Export loader / validation | IMPLEMENTED_AND_TESTED (fixture) | 7 local tests passed; real Devraj export pending |
 | Quality and tracking | IMPLEMENTED_AND_TESTED (quality fixture) | Python and Kotlin golden quality CI success; tracking next |
 | Light Witness | IMPLEMENTED_UNVALIDATED (numerical twins) | Python synthetic 0.30 relative response, Kotlin pending hosted check; session integration/device pending |
-| Geometry Witness | NOT_STARTED | ML2, G0/G1 actual sessions |
+| Geometry Witness | IMPLEMENTED_UNVALIDATED (math and tracking) | Python known translation/residual fixtures passed; Kotlin pending hosted check and actual capture |
 | Motion and Damage Anchor | NOT_STARTED | ML2, actual export and parity |
 | Pretrained segmentation/manual fallback | NOT_STARTED | ML5; compatible asset not yet verified |
 | Isolated executable Kotlin-compatible engine | IMPLEMENTED_AND_TESTED (scaffold only) | CI compile/fixture success; numerical implementation next |
