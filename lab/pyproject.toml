@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aslishot-lab"
+version = "0.1.0"
+description = "Offline AsliShot reference laboratory and evidence verifier"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.2.6", "opencv-python-headless==4.12.0.88", "Pillow==12.0.0",
+    "jsonschema==4.26.0", "cryptography==46.0.3",
+]
+
+[tool.setuptools.packages.find]
+include = ["aslishot_lab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

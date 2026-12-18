@@ -10,8 +10,8 @@
 
 ## Current evidence
 - Read master blueprint, public-data feasibility audit, team-docs/01–08, START-HERE/README, and ignored ml-handoff/AGENTS.md, team-docs/09–10 and context. Root AGENTS.md/context and canonical 09/10 absent. Promote overlay after approval.
-- Git remote and CLI authentication verified (Keychain, push/admin rights). GitHub Actions enabled, zero workflows; main unprotected, no applied rules. No non-owner push collaborator, one pending invitation; Devraj access requires confirmation. `feature/ai-engine` created locally from verified main; first push pending. CI NOT_RUN.
-- Python 3.12.12 installed with pip; selected interpreter has none of the required packages. Default 3.14 has mixed global packages including two OpenCV wheels; planned isolated 3.12 environment.
+- Git remote and CLI authentication verified (Keychain, push/admin rights). GitHub Actions enabled, zero workflows; main unprotected, no applied rules. No non-owner push collaborator, one pending invitation; Devraj access requires confirmation. `feature/ai-engine` created and pushed at 0333852; remote ref verified. CI NOT_RUN.
+- Python 3.12.12 installed with pip; selected interpreter has none of the required packages. Default 3.14 has mixed global packages including two OpenCV wheels; isolated lab/.venv Python 3.12 configured with exact resolved lock; pip check and one runtime smoke passed.
 - Kaggle CLI 2.2.4 authenticated and able to list own notebooks; installed CLI supports kernel operations. No runner launched, quota/execution availability unverified. HTTPS metadata probes successful across required providers. Public MagicTouch candidates found; actual bytes/hash/runtime/license compatibility unverified.
 - Public-data audit reported exploratory reference tests, not reproduced here. Round 2 remains zero custom training; device analysis offline; actual physical capture and native parity required.
 
@@ -19,7 +19,7 @@
 | Module | Status | Evidence / gate |
 |---|---|---|
 | Git/auth/preflight | VERIFIED (read-only) | Iteration 0002; actual write proof pending approval |
-| Python environment | NOT_STARTED (setup authorized) | 3.12 installed, isolated dependencies absent |
+| Python environment | IMPLEMENTED_AND_TESTED (local smoke) | Python 3.12, locked dependencies, pip check and 1 pytest passed |
 | Hosted CI | NOT_STARTED | Enabled, no workflow/run yet |
 | Shared schemas and ML lab | NOT_STARTED | ML0 joint review and scaffold |
 | Export loader / validation | NOT_STARTED | ML1; real Devraj export later |
@@ -42,7 +42,7 @@
 | Item | Owner | Status |
 |---|---|---|
 | Initial ML0, repository/branch, standing pushes, light dependency and hosted CI authorization | Ankit | APPROVED |
-| Canonical documentation promotion and clean guards | Ankit | ML0 in progress |
+| Canonical documentation promotion and clean guards | Ankit | Completed 0333852, remote verified |
 | Devraj collaborator, shared schema/typed boundary, CI toolchain, OpenCV/MediaPipe versions | Ankit + Devraj | OPEN |
 | Main protection and required checks | Ankit | Deferred by Ankit |
 | Actual recorder/device/commissioning, signed export and private data transfer | Devraj + Ankit | OPEN, later device gates |
@@ -70,6 +70,8 @@ Proceed with ML0 on feature/ai-engine. Ankit approved ML0–ML8 and recurring ve
 - iterations/0001-two-person-plan.md
 - decisions/0001-two-person-delivery.md (active)
 - iterations/0002-ml0-preflight.md
+- iterations/0003-ml0-repository-setup.md
+- iterations/0004-python-environment.md
 - decisions/0002-ml0-boundary-and-toolchain.md (proposed)
 - handoffs/ML0-CONTRACT-REVIEW.md (proposed)
 - handoffs/DEVRAJ-INTEGRATION.md (DRAFT)
