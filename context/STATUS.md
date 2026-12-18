@@ -26,7 +26,7 @@
 | Quality and tracking | IMPLEMENTED_AND_TESTED (quality fixture) | Python and Kotlin golden quality CI success; tracking next |
 | Light Witness | IMPLEMENTED_UNVALIDATED (numerical twins) | Python synthetic 0.30 relative response, Kotlin pending hosted check; session integration/device pending |
 | Geometry Witness | IMPLEMENTED_UNVALIDATED (math and tracking) | Python known translation/residual fixtures passed; Kotlin pending hosted check and actual capture |
-| Motion and Damage Anchor | NOT_STARTED | ML2, actual export and parity |
+| Motion and Damage Anchor | IMPLEMENTED_UNVALIDATED (numerical twins) | Python gyro/direction/missing-anchor fixtures; Kotlin and capture integration pending |
 | Pretrained segmentation/manual fallback | NOT_STARTED | ML5; compatible asset not yet verified |
 | Isolated executable Kotlin-compatible engine | IMPLEMENTED_AND_TESTED (scaffold only) | CI compile/fixture success; numerical implementation next |
 | Policy/recovery | NOT_STARTED | ML4; dev-only conservative |
