@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aslishot.local/contracts/model-manifest.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 4
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "source_url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "filename": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*[\\\\:\\x00])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^/]+(?:/[^/]+)*$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "license_source": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "runtime": {
+            "type": "string",
+            "minLength": 1
+          },
+          "preprocessing_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input_contract": {
+            "type": "string",
+            "minLength": 1
+          },
+          "output_contract": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fallback": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "asset_id",
+          "source_url",
+          "revision",
+          "filename",
+          "bytes",
+          "sha256",
+          "license",
+          "license_source",
+          "runtime",
+          "preprocessing_version",
+          "input_contract",
+          "output_contract",
+          "fallback"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "assets"
+  ],
+  "additionalProperties": false
+}

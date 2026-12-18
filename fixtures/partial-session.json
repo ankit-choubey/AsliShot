@@ -1,0 +1,32 @@
+{
+  "schema_version": 4,
+  "session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+  "claim_id": "fixture-demo",
+  "attempt": 0,
+  "source": "REPLAY_LAB",
+  "device": {
+    "model": "synthetic-fixture",
+    "os": "fixture",
+    "camera_id": "fixture",
+    "hardware_level": null,
+    "timestamp_source": "UNKNOWN"
+  },
+  "frame_size": {
+    "width": 64,
+    "height": 64
+  },
+  "main_photo": null,
+  "region_set": null,
+  "pose_count": 0,
+  "frames": [],
+  "torch_events": [],
+  "motion_request": null,
+  "gyro_path": null,
+  "accel_path": null,
+  "config_version": "4.0.0-dev",
+  "model_manifest_sha256": null,
+  "capability_profile_id": null,
+  "session_errors": [
+    "FIXTURE_NO_CAPTURE"
+  ]
+}

@@ -13,7 +13,7 @@ See [AGENTS.md](AGENTS.md), [execution plan](team-docs/09-ML-OWNERSHIP-AND-EXECU
 
 | Component | Status |
 |---|---|
-| Session schema and Python laboratory | NOT_STARTED |
+| Session schema and Python laboratory | IMPLEMENTED_AND_TESTED (local schema and environment smoke) |
 | Portable Kotlin engine and fixture parity | NOT_STARTED |
 | Quality, tracking, Light Witness, Geometry Witness | NOT_STARTED |
 | Motion and Damage Anchor | NOT_STARTED |

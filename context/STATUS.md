@@ -6,7 +6,7 @@
 **Actual repository**: `AsliShot (local checkout)`, public `https://github.com/ankit-choubey/AsliShot.git`, clean main `86e31d1c043447dd43276642f758354f32082b08`, same remote main.
 **Last known-good code commit**: NOT_AVAILABLE — inspected actual repository contains documentation only.
 **Last verified runtime**: NOT_RUN — no source code/software tests or device runs.
-**Active milestone**: ML0 / I0 preflight completed; implementation authorized; joint contract review pending.
+**Active milestone**: ML0 / I0 preflight completed; implementation authorized; Devraj agreement confirmed by Ankit; schema implemented and local fixtures pass.
 
 ## Current evidence
 - Read master blueprint, public-data feasibility audit, team-docs/01–08, START-HERE/README, and ignored ml-handoff/AGENTS.md, team-docs/09–10 and context. Root AGENTS.md/context and canonical 09/10 absent. Promote overlay after approval.
@@ -21,7 +21,7 @@
 | Git/auth/preflight | VERIFIED (read-only) | Iteration 0002; actual write proof pending approval |
 | Python environment | IMPLEMENTED_AND_TESTED (local smoke) | Python 3.12, locked dependencies, pip check and 1 pytest passed |
 | Hosted CI | NOT_STARTED | Enabled, no workflow/run yet |
-| Shared schemas and ML lab | NOT_STARTED | ML0 joint review and scaffold |
+| Shared schemas and ML lab | IMPLEMENTED_AND_TESTED (local fixture) | V4 contracts and fixtures, 4 pytest passed; Kotlin parity pending |
 | Export loader / validation | NOT_STARTED | ML1; real Devraj export later |
 | Quality and tracking | NOT_STARTED | ML2 |
 | Light Witness | NOT_STARTED | ML2, G0/G1 actual sessions |
@@ -43,7 +43,7 @@
 |---|---|---|
 | Initial ML0, repository/branch, standing pushes, light dependency and hosted CI authorization | Ankit | APPROVED |
 | Canonical documentation promotion and clean guards | Ankit | Completed 0333852, remote verified |
-| Devraj collaborator, shared schema/typed boundary, CI toolchain, OpenCV/MediaPipe versions | Ankit + Devraj | OPEN |
+| Devraj collaborator and exact CI/native runtime versions | Ankit + Devraj | Contract/module agreed via Ankit; versions and collaborator access open |
 | Main protection and required checks | Ankit | Deferred by Ankit |
 | Actual recorder/device/commissioning, signed export and private data transfer | Devraj + Ankit | OPEN, later device gates |
 | Confirm organizer rules and deadline | Ankit | OPEN |
@@ -62,7 +62,7 @@
 | Kaggle remote compute | NOT_RUN | NOT_RUN | — |
 
 ## Next action
-Proceed with ML0 on feature/ai-engine. Ankit approved ML0–ML8 and recurring verified commits/pushes, minimal hosted CI and private free Kaggle when needed. Contract review remains pending. Keep data/model bytes/secrets out of public Git.
+Proceed with ML0 on feature/ai-engine. Ankit approved ML0–ML8 and recurring verified commits/pushes, minimal hosted CI and private free Kaggle when needed. Devraj agrees to proposed schema/module per Ankit; exact runtime pins remain open. Keep data/model bytes/secrets out of public Git.
 
 ## Latest context entries
 - iterations/0000-planning-checkpoint.md

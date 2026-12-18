@@ -1,0 +1,24 @@
+{
+  "id": "obs-anchor",
+  "kind": "DAMAGE_ANCHOR",
+  "proposition": "disputed region continuity",
+  "scope_region_id": "CLAIM",
+  "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+  "capture_ids": [],
+  "state": "INCONCLUSIVE",
+  "metrics": {
+    "track_retention": null
+  },
+  "units": {
+    "track_retention": "fraction"
+  },
+  "reason_codes": [
+    "NOT_MEASURED"
+  ],
+  "depends_on": [],
+  "config_version": "4.0.0-dev",
+  "method_version": "anchor-v1",
+  "limitations": [
+    "Synthetic fixture"
+  ]
+}

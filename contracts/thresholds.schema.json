@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aslishot.local/contracts/thresholds.schema.json",
+  "type": "object",
+  "properties": {
+    "analysis_width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "analysis_height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "min_roi_pixels": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "blur_laplacian_min": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max_glare_fraction": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "max_dark_fraction": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "min_valid_fraction": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "min_object_corners": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "min_ref_corners": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "min_claim_corners": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "lk_fb_max_px": {
+      "type": "number",
+      "minimum": 0
+    },
+    "ransac_threshold_px": {
+      "type": "number",
+      "minimum": 0
+    },
+    "track_retention_min": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "min_flow_px": {
+      "type": "number",
+      "minimum": 0
+    },
+    "max_rotation_deg_start": {
+      "type": "number",
+      "minimum": 0
+    },
+    "torch_corr_min": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "torch_rel_change_min": {
+      "type": "number",
+      "minimum": 0
+    },
+    "torch_no_effect_max_start": {
+      "type": "number",
+      "minimum": 0
+    },
+    "torch_min_snr_start": {
+      "type": "number",
+      "minimum": 0
+    },
+    "min_stable_frames_per_slot": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "min_on_slots": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "min_off_slots": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "geometry_nonplanar_residual_px": {
+      "type": "number",
+      "minimum": 0
+    },
+    "geometry_nonplanar_inlier_max": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "geometry_planar_residual_px": {
+      "type": "number",
+      "minimum": 0
+    },
+    "geometry_planar_inlier_min": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "motion_energy_corr_min": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "motion_onset_tolerance_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_extra_captures": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "max_exposure_relative_drift": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "max_iso_relative_drift": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "config_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calibration_run_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "analysis_width",
+    "analysis_height",
+    "min_roi_pixels",
+    "blur_laplacian_min",
+    "max_glare_fraction",
+    "max_dark_fraction",
+    "min_valid_fraction",
+    "min_object_corners",
+    "min_ref_corners",
+    "min_claim_corners",
+    "lk_fb_max_px",
+    "ransac_threshold_px",
+    "track_retention_min",
+    "min_flow_px",
+    "max_rotation_deg_start",
+    "torch_corr_min",
+    "torch_rel_change_min",
+    "torch_no_effect_max_start",
+    "torch_min_snr_start",
+    "min_stable_frames_per_slot",
+    "min_on_slots",
+    "min_off_slots",
+    "geometry_nonplanar_residual_px",
+    "geometry_nonplanar_inlier_max",
+    "geometry_planar_residual_px",
+    "geometry_planar_inlier_min",
+    "motion_energy_corr_min",
+    "motion_onset_tolerance_ms",
+    "max_extra_captures",
+    "max_exposure_relative_drift",
+    "max_iso_relative_drift",
+    "config_version",
+    "calibration_run_id"
+  ],
+  "additionalProperties": false
+}

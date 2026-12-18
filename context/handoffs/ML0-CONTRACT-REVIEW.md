@@ -1,6 +1,6 @@
 # ML0 shared interface review — Ankit and Devraj
 
-Status: PROPOSED, awaiting both owners' approval. No implementation or shared interface freeze yet.
+Status: AGREED in principle. Ankit confirmed Devraj agrees to the proposed contract and module on 18 Dec 2026. V4 schemas and fixtures implemented; exact runtime pins and device validation remain open.
 
 - Repository `ankit-choubey/AsliShot`, existing base main. Proposed branches feature/ai-engine and feature/android-app; confirm Devraj's actual branch and collaborator invitation.
 - Isolated `engine-core/` Kotlin/JVM module, package `com.aslishot.engine`; request JDK/Kotlin/serialization and Android compatible OpenCV and MediaPipe task versions, native ABI and Gradle incorporation (source module vs jar). Ankit owns complete deterministic algorithms, Kotlin source/tests and reference CV adapters; Devraj owns Android binding of primitives, camera/export/sensors, asset packaging, signer/UI/build. Engine `analyze(session, frameSource, config)` returns typed observations/outcome/recovery, with segmentation callable on a selected still image and manual ROI fallback.
