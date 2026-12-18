@@ -53,3 +53,23 @@ def test_torch_frame_after_next_command_is_excluded(tmp_path):
     obs=next(o for o in result["observations"] if o["id"]=="light-object")
     assert "f1" not in obs["capture_ids"] and "f2" not in obs["capture_ids"]
     assert obs["state"]=="SUPPORTED"
+
+
+def test_original_link_uses_real_image_for_distinct_exposure(tmp_path):
+    import numpy as np
+    from PIL import Image
+    from scripts.create_fixture import create_fixture
+    create_fixture(tmp_path)
+    path=tmp_path/"session.json"
+    meta=json.loads(path.read_text())
+    meta["main_photo"]["frame_timestamp_ns"]="1010000000"
+    meta["transforms"]={"main_to_analysis":[1,0,0,0,1,0,0,0,1]}
+    path.write_text(json.dumps(meta))
+    config=read_json(ROOT/"config/thresholds.v4.dev.json")
+    def anchor():
+        return next(o for o in analyze_session(load_session(tmp_path),config)["observations"] if o["id"]=="anchor")
+    assert anchor()["metrics"].get("original_link_method")=="IMAGE_VERIFIED"
+    assert anchor()["state"]=="SUPPORTED"
+    Image.fromarray(np.full((192,192),80,dtype=np.uint8)).save(tmp_path/"main.jpg")
+    assert anchor()["state"]=="INCONCLUSIVE"
+    assert "ORIGINAL_LINK_UNPROVEN" in anchor()["reason_codes"]

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 from .schema import read_json, safe_relative, timestamp_ns, validate
 
@@ -48,6 +48,20 @@ class Session:
 
     def frame(self, frame: dict) -> np.ndarray:
         return read_gray(resolve(self.root, frame["path"]), self.shape)
+
+    def main_gray(self) -> tuple[np.ndarray, int, int]:
+        photo=self.metadata["main_photo"]
+        if photo is None:
+            raise ValueError("original image unavailable")
+        with Image.open(resolve(self.root,photo["path"])) as image:
+            if image.format!="JPEG" or image.width*image.height>40_000_000:
+                raise ValueError("invalid original JPEG")
+            upright=ImageOps.exif_transpose(image).convert("L")
+            width,height=upright.size
+            scale=min(1.0, (MAX_PIXELS/(width*height))**.5, 4096/max(width,height))
+            if scale<1.0:
+                upright=upright.resize((max(1,int(width*scale)),max(1,int(height*scale))),Image.Resampling.BILINEAR)
+            return np.array(upright,dtype=np.uint8),width,height
 
 
 def resolve(root: Path, relative: str) -> Path:
@@ -159,7 +173,12 @@ def load_session(root: Path) -> Session:
             raise ValueError("unknown original analysis frame")
         if photo["source"] != data["source"]:
             raise ValueError("original source differs from session")
-        resolve(root, photo["path"])
+        if photo["path"] in paths:
+            raise ValueError("duplicate original path")
+        original=resolve(root,photo["path"])
+        with Image.open(original) as image:
+            if image.format!="JPEG" or image.width*image.height>40_000_000:
+                raise ValueError("invalid original JPEG")
         paths.add(photo["path"])
     masks = {}
     regions = data["region_set"]
@@ -186,6 +205,8 @@ def load_session(root: Path) -> Session:
     sensors = {}
     for key, sources in (("gyro", {"GYROSCOPE"}), ("accel", {"LINEAR_ACCELERATION", "ACCELEROMETER"})):
         path = data[f"{key}_path"]
+        if path and path in paths:
+            raise ValueError("duplicate sensor path")
         sensors[key] = read_sensors(resolve(root, path), sources) if path else []
         if path:
             paths.add(path)

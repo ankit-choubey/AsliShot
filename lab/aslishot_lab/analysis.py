@@ -2,7 +2,7 @@
 import cv2
 import numpy as np
 
-from .anchor import anchor_status
+from .anchor import anchor_status, verify_original_image_link
 from .geometry import compare_local_geometry, geometry_summary, split_reference
 from .light import light_maps, slot_median, compare_reference
 from .motion import direction_check, rotation_degrees, timing_summary
@@ -115,14 +115,17 @@ def analyze_session(session, config):
     sequence=frames[:last+1]; sequence_images=[images[f["frame_id"]] for f in sequence]
     tracks={scope:continuous_tracks(sequence_images,p,config["lk_fb_max_px"],motion_start) for scope,p in points.items()}
     seq_ids=[f["frame_id"] for f in sequence]
-    anchor_reason=anchor_status(meta,seq_ids,tracks["claim"][2],config["track_retention_min"])
+    image_link=verify_original_image_link(session,anchor,points,config)
+    anchor_reason=anchor_status(meta,seq_ids,tracks["claim"][2],config["track_retention_min"],image_link_verified=image_link)
     claim_points=points["claim"]
     _,final_claim_points,_,_=tracks["claim"]
     if len(claim_points)<config["min_claim_corners"] or len(final_claim_points)<config["min_claim_corners"] or not spread(claim_points) or not spread(final_claim_points):
         anchor_reason=anchor_reason or "ANCHOR_INSUFFICIENT_POINTS"
     if not quality.get("claim"):
         anchor_reason=anchor_reason or "QUALITY_INVALID"
-    anchored=add("anchor","DAMAGE_ANCHOR","claim","continuous disputed region linked to original",{"track_retention":min(tracks["claim"][2],default=0)},[anchor_reason] if anchor_reason else None,["quality-claim"],seq_ids,not anchor_reason)
+    anchor_metrics={"track_retention":min(tracks["claim"][2],default=0)}
+    if image_link:anchor_metrics["original_link_method"]="IMAGE_VERIFIED"
+    anchored=add("anchor","DAMAGE_ANCHOR","claim","continuous disputed region linked to original",anchor_metrics,[anchor_reason] if anchor_reason else None,["quality-claim"],seq_ids,not anchor_reason)
     try:
         values,states,valid,used,slot_reason=_stable_slots(session,config,frames,images,anchor,points["object"])
     except (cv2.error, np.linalg.LinAlgError):

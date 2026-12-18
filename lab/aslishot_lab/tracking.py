@@ -56,12 +56,12 @@ def spread(points, minimum_span=6.0):
     return bool(singular[1] / np.sqrt(len(points)) >= minimum_span / 3 and np.min(np.ptp(points, axis=0)) >= minimum_span)
 
 
-def warp_to_anchor(image, anchor_to_image):
-    h, w = image.shape
-    inverse = np.linalg.inv(anchor_to_image)
-    aligned = cv2.warpPerspective(image, inverse, (w,h), flags=cv2.INTER_LINEAR)
+def warp_to_anchor(image, anchor_to_image, target_shape=None):
+    h, w = target_shape if target_shape is not None else image.shape
+    flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP
+    aligned = cv2.warpPerspective(image, anchor_to_image, (w,h), flags=flags)
     # Linear interpolation of all-valid mask excludes fractional pixels at the border.
-    valid = cv2.warpPerspective(np.full_like(image,255), inverse, (w,h), flags=cv2.INTER_LINEAR) == 255
+    valid = cv2.warpPerspective(np.full_like(image,255), anchor_to_image, (w,h), flags=flags) == 255
     return aligned, valid
 
 

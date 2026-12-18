@@ -61,7 +61,7 @@ object Motion {
 }
 
 object Anchor {
-    fun reason(session: CaptureSession, frameIds: List<String>, retention: List<Double>, minimum: Double): String? {
+    fun reason(session: CaptureSession, frameIds: List<String>, retention: List<Double>, minimum: Double, imageLinkVerified: Boolean = false): String? {
         val regions=session.regionSet ?: return "REGIONS_UNCONFIRMED"
         if (!regions.userConfirmed) return "REGIONS_UNCONFIRMED"
         val photo=session.mainPhoto ?: return "ORIGINAL_LINK_UNPROVEN"
@@ -69,7 +69,7 @@ object Anchor {
         if (frameIds.firstOrNull()!=regions.anchorFrameId || retention.size!=frameIds.size-1) return "ANCHOR_SEQUENCE_INCOMPLETE"
         val frames=session.frames.associateBy { it.id }
         if (frameIds.any { it !in frames }) return "ANCHOR_SEQUENCE_INCOMPLETE"
-        if (photo.timestampNs!=frames.getValue(frameIds.first()).timestampNs) return "ORIGINAL_LINK_UNPROVEN"
+        if (photo.timestampNs!=frames.getValue(frameIds.first()).timestampNs && !imageLinkVerified) return "ORIGINAL_LINK_UNPROVEN"
         val times=frameIds.map { Wire.timestamp(frames.getValue(it).timestampNs) }
         if (times.zipWithNext().any { (a,b)-> b<=a || b-a>500_000_000 }) return "FRAME_GAP"
         if (session.sessionErrors.any { it in setOf("LENS_SWITCH","CAMERA_REBIND","OBJECT_SWAP","OCCLUSION") }) return "CAPTURE_INTERRUPTED"

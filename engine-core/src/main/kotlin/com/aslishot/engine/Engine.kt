@@ -16,6 +16,7 @@ interface FrameSource {
     fun readGray(relativePath: String): GrayImage
     fun readMask(relativePath: String): GrayImage
     fun readSensors(relativePath: String): List<SensorSample> = emptyList()
+    fun readMainGray(relativePath: String): MainImage? = null
 }
 
 data class Point(val x: Double, val y: Double)
@@ -95,12 +96,15 @@ class Engine(private val cv: CvPrimitives? = null) {
             val retention=tracks.getValue(Scope.CLAIM).retention
             val claimPoints=points.getValue(Scope.CLAIM)
             val finalClaimPoints=tracks.getValue(Scope.CLAIM).matches.target
-            val anchorReason=Anchor.reason(session,ids,retention,config.trackRetentionMin) ?: when {
+            val imageLink=OriginalLink.verify(session,frames,cv,anchor,points,config)
+            val anchorReason=Anchor.reason(session,ids,retention,config.trackRetentionMin,imageLink) ?: when {
                 claimPoints.size<config.minClaimCorners || finalClaimPoints.size<config.minClaimCorners || !Tracking.spread(claimPoints) || !Tracking.spread(finalClaimPoints) -> "ANCHOR_INSUFFICIENT_POINTS"
                 quality[Scope.CLAIM]!=true -> "QUALITY_INVALID"
                 else -> null
             }
-            val anchored=add("anchor","DAMAGE_ANCHOR",Scope.CLAIM,"continuous disputed region linked to original",mapOf("track_retention" to JsonPrimitive(retention.minOrNull()?:0.0)),listOfNotNull(anchorReason),listOf("quality-claim"),ids)
+            val anchorMetrics=mutableMapOf("track_retention" to JsonPrimitive(retention.minOrNull()?:0.0))
+            if(imageLink)anchorMetrics["original_link_method"]=JsonPrimitive("IMAGE_VERIFIED")
+            val anchored=add("anchor","DAMAGE_ANCHOR",Scope.CLAIM,"continuous disputed region linked to original",anchorMetrics,listOfNotNull(anchorReason),listOf("quality-claim"),ids)
             val stable=stableSlots(cv,session,config,records,images,anchor,points.getValue(Scope.OBJECT))
             val lights=mutableMapOf<Scope,LightMetrics?>()
             for((scope,mask) in masks) {
