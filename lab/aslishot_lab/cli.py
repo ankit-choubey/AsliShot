@@ -2,6 +2,11 @@
 import argparse
 import hashlib
 import time
+import platform
+import subprocess
+from datetime import datetime, timezone
+
+import cv2
 import json
 import sys
 from pathlib import Path
@@ -10,7 +15,7 @@ from jsonschema import ValidationError
 
 from .io import load_session
 from .analysis import analyze_session
-from .schema import read_json
+from .schema import read_json, ROOT
 from .verify import verify_archive
 from .parity import compare
 from .calibration import calibrate, evaluate, freeze_reviewed_config
@@ -63,7 +68,11 @@ def main(argv=None) -> int:
             config = read_json(args.config)
             result = analyze_session(session, config)
             args.out.mkdir(parents=True, exist_ok=False)
-            run = {"status": "SUCCESS", "mode": "replay", "elapsed_s": time.monotonic()-started, "session_sha256": session.input_sha256, "config_sha256": hashlib.sha256(args.config.read_bytes()).hexdigest(), "result": result}
+            revision=subprocess.run(["git","rev-parse","HEAD"],cwd=ROOT,capture_output=True,text=True,check=False).stdout.strip() or None
+            run = {"status": "SUCCESS", "mode": "replay", "utc": datetime.now(timezone.utc).isoformat(), "elapsed_s": time.monotonic()-started,
+                   "git_revision": revision, "python_version": platform.python_version(), "opencv_version": cv2.__version__,
+                   "session_sha256": session.input_sha256, "config_sha256": hashlib.sha256(args.config.read_bytes()).hexdigest(),
+                   "model_manifest_sha256": session.metadata["model_manifest_sha256"], "result": result}
             (args.out / "run.json").write_text(json.dumps(run, indent=2, allow_nan=False)+"\n")
             print(json.dumps({"status": "SUCCESS", "outcome": result["outcome"], "output": str(args.out)}))
             return 0

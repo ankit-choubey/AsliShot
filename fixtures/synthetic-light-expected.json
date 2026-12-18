@@ -1,0 +1,515 @@
+{
+  "source": "REPLAY_LAB",
+  "input_source": "REPLAY_LAB",
+  "session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+  "observations": [
+    {
+      "id": "quality-object",
+      "kind": "QUALITY",
+      "proposition": "region quality prerequisites",
+      "scope_region_id": "OBJECT",
+      "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+      "capture_ids": [
+        "f0"
+      ],
+      "state": "SUPPORTED",
+      "metrics": {
+        "pixels": 36864,
+        "glare_fraction": 0.0,
+        "dark_fraction": 0.0,
+        "valid_fraction": 1.0,
+        "laplacian_variance": 2043.3791230755087
+      },
+      "units": {
+        "pixels": "unitless",
+        "glare_fraction": "fraction",
+        "dark_fraction": "fraction",
+        "valid_fraction": "fraction",
+        "laplacian_variance": "unitless"
+      },
+      "reason_codes": [
+        "MEASUREMENT_COLLECTED"
+      ],
+      "depends_on": [],
+      "config_version": "4.0.0-dev",
+      "method_version": "quality-v1",
+      "limitations": [
+        "Descriptive evidence; no assertion of damage cause or presentation identity."
+      ]
+    },
+    {
+      "id": "quality-claim",
+      "kind": "QUALITY",
+      "proposition": "region quality prerequisites",
+      "scope_region_id": "CLAIM",
+      "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+      "capture_ids": [
+        "f0"
+      ],
+      "state": "SUPPORTED",
+      "metrics": {
+        "pixels": 18432,
+        "glare_fraction": 0.0,
+        "dark_fraction": 0.0,
+        "valid_fraction": 0.9895833333333334,
+        "laplacian_variance": 2056.23698486253
+      },
+      "units": {
+        "pixels": "unitless",
+        "glare_fraction": "fraction",
+        "dark_fraction": "fraction",
+        "valid_fraction": "fraction",
+        "laplacian_variance": "unitless"
+      },
+      "reason_codes": [
+        "MEASUREMENT_COLLECTED"
+      ],
+      "depends_on": [],
+      "config_version": "4.0.0-dev",
+      "method_version": "quality-v1",
+      "limitations": [
+        "Descriptive evidence; no assertion of damage cause or presentation identity."
+      ]
+    },
+    {
+      "id": "quality-reference",
+      "kind": "QUALITY",
+      "proposition": "region quality prerequisites",
+      "scope_region_id": "REFERENCE",
+      "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+      "capture_ids": [
+        "f0"
+      ],
+      "state": "SUPPORTED",
+      "metrics": {
+        "pixels": 18432,
+        "glare_fraction": 0.0,
+        "dark_fraction": 0.0,
+        "valid_fraction": 0.9895833333333334,
+        "laplacian_variance": 2032.4051471486418
+      },
+      "units": {
+        "pixels": "unitless",
+        "glare_fraction": "fraction",
+        "dark_fraction": "fraction",
+        "valid_fraction": "fraction",
+        "laplacian_variance": "unitless"
+      },
+      "reason_codes": [
+        "MEASUREMENT_COLLECTED"
+      ],
+      "depends_on": [],
+      "config_version": "4.0.0-dev",
+      "method_version": "quality-v1",
+      "limitations": [
+        "Descriptive evidence; no assertion of damage cause or presentation identity."
+      ]
+    },
+    {
+      "id": "anchor",
+      "kind": "DAMAGE_ANCHOR",
+      "proposition": "continuous disputed region linked to original",
+      "scope_region_id": "CLAIM",
+      "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+      "capture_ids": [
+        "f0",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12"
+      ],
+      "state": "SUPPORTED",
+      "metrics": {
+        "track_retention": 1.0
+      },
+      "units": {
+        "track_retention": "unitless"
+      },
+      "reason_codes": [
+        "MEASUREMENT_COLLECTED"
+      ],
+      "depends_on": [
+        "quality-claim"
+      ],
+      "config_version": "4.0.0-dev",
+      "method_version": "damage_anchor-v1",
+      "limitations": [
+        "Descriptive evidence; no assertion of damage cause or presentation identity."
+      ]
+    },
+    {
+      "id": "light-object",
+      "kind": "LIGHT_RESPONSE",
+      "proposition": "registered controlled illumination measurement",
+      "scope_region_id": "OBJECT",
+      "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+      "capture_ids": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12"
+      ],
+      "state": "SUPPORTED",
+      "metrics": {
+        "coverage": 1.0,
+        "correlation": 0.9999999999999998,
+        "delta_code": 24.0,
+        "relative_change": 0.2926829268292683,
+        "pixel_relative_median": 0.2926829268292683,
+        "noise_code": 0.0,
+        "snr_proxy": 24.0,
+        "valid_pixels": 36864,
+        "transition_count": 5,
+        "transition_positive_fraction": 1.0
+      },
+      "units": {
+        "coverage": "fraction",
+        "correlation": "unitless",
+        "delta_code": "Y_code",
+        "relative_change": "fraction",
+        "pixel_relative_median": "fraction",
+        "noise_code": "Y_code",
+        "snr_proxy": "unitless",
+        "valid_pixels": "unitless",
+        "transition_count": "unitless",
+        "transition_positive_fraction": "fraction"
+      },
+      "reason_codes": [
+        "MEASUREMENT_COLLECTED"
+      ],
+      "depends_on": [
+        "quality-object"
+      ],
+      "config_version": "4.0.0-dev",
+      "method_version": "light_response-v1",
+      "limitations": [
+        "Descriptive evidence; no assertion of damage cause or presentation identity."
+      ]
+    },
+    {
+      "id": "light-claim",
+      "kind": "LIGHT_RESPONSE",
+      "proposition": "registered controlled illumination measurement",
+      "scope_region_id": "CLAIM",
+      "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+      "capture_ids": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12"
+      ],
+      "state": "SUPPORTED",
+      "metrics": {
+        "coverage": 1.0,
+        "correlation": 0.9999999999999998,
+        "delta_code": 24.0,
+        "relative_change": 0.2926829268292683,
+        "pixel_relative_median": 0.2926829268292683,
+        "noise_code": 0.0,
+        "snr_proxy": 24.0,
+        "valid_pixels": 18432,
+        "transition_count": 5,
+        "transition_positive_fraction": 1.0
+      },
+      "units": {
+        "coverage": "fraction",
+        "correlation": "unitless",
+        "delta_code": "Y_code",
+        "relative_change": "fraction",
+        "pixel_relative_median": "fraction",
+        "noise_code": "Y_code",
+        "snr_proxy": "unitless",
+        "valid_pixels": "unitless",
+        "transition_count": "unitless",
+        "transition_positive_fraction": "fraction"
+      },
+      "reason_codes": [
+        "MEASUREMENT_COLLECTED"
+      ],
+      "depends_on": [
+        "quality-claim",
+        "anchor"
+      ],
+      "config_version": "4.0.0-dev",
+      "method_version": "light_response-v1",
+      "limitations": [
+        "Descriptive evidence; no assertion of damage cause or presentation identity."
+      ]
+    },
+    {
+      "id": "light-reference",
+      "kind": "LIGHT_RESPONSE",
+      "proposition": "registered controlled illumination measurement",
+      "scope_region_id": "REFERENCE",
+      "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+      "capture_ids": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12"
+      ],
+      "state": "SUPPORTED",
+      "metrics": {
+        "coverage": 1.0,
+        "correlation": 0.9999999999999998,
+        "delta_code": 24.0,
+        "relative_change": 0.2926829268292683,
+        "pixel_relative_median": 0.2926829268292683,
+        "noise_code": 0.0,
+        "snr_proxy": 24.0,
+        "valid_pixels": 18432,
+        "transition_count": 5,
+        "transition_positive_fraction": 1.0
+      },
+      "units": {
+        "coverage": "fraction",
+        "correlation": "unitless",
+        "delta_code": "Y_code",
+        "relative_change": "fraction",
+        "pixel_relative_median": "fraction",
+        "noise_code": "Y_code",
+        "snr_proxy": "unitless",
+        "valid_pixels": "unitless",
+        "transition_count": "unitless",
+        "transition_positive_fraction": "fraction"
+      },
+      "reason_codes": [
+        "MEASUREMENT_COLLECTED"
+      ],
+      "depends_on": [
+        "quality-reference"
+      ],
+      "config_version": "4.0.0-dev",
+      "method_version": "light_response-v1",
+      "limitations": [
+        "Descriptive evidence; no assertion of damage cause or presentation identity."
+      ]
+    },
+    {
+      "id": "light-local",
+      "kind": "LIGHT_COMPARISON",
+      "proposition": "claim response relative to comparable reference",
+      "scope_region_id": "CLAIM",
+      "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+      "capture_ids": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12"
+      ],
+      "state": "SUPPORTED",
+      "metrics": {
+        "relative_response_delta": 0.0,
+        "claim_coverage": 1.0,
+        "reference_coverage": 1.0
+      },
+      "units": {
+        "relative_response_delta": "fraction",
+        "claim_coverage": "fraction",
+        "reference_coverage": "fraction"
+      },
+      "reason_codes": [
+        "MEASUREMENT_COLLECTED"
+      ],
+      "depends_on": [
+        "light-claim",
+        "light-reference"
+      ],
+      "config_version": "4.0.0-dev",
+      "method_version": "light_comparison-v1",
+      "limitations": [
+        "Descriptive evidence; no assertion of damage cause or presentation identity."
+      ]
+    },
+    {
+      "id": "motion",
+      "kind": "MOTION",
+      "proposition": "requested lateral image movement with limited measured rotation",
+      "scope_region_id": "SESSION",
+      "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+      "capture_ids": [
+        "f0",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12"
+      ],
+      "state": "INCONCLUSIVE",
+      "metrics": {},
+      "units": {},
+      "reason_codes": [
+        "ROTATION_UNKNOWN"
+      ],
+      "depends_on": [
+        "anchor",
+        "quality-object"
+      ],
+      "config_version": "4.0.0-dev",
+      "method_version": "motion-v1",
+      "limitations": [
+        "Descriptive evidence; no assertion of damage cause or presentation identity."
+      ]
+    },
+    {
+      "id": "motion-timing",
+      "kind": "MOTION_TIMING",
+      "proposition": "sensor and vision motion energy timing measurement",
+      "scope_region_id": "SESSION",
+      "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+      "capture_ids": [
+        "f0",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12"
+      ],
+      "state": "INCONCLUSIVE",
+      "metrics": {},
+      "units": {},
+      "reason_codes": [
+        "INSUFFICIENT_TIMING_SAMPLES"
+      ],
+      "depends_on": [
+        "motion"
+      ],
+      "config_version": "4.0.0-dev",
+      "method_version": "motion_timing-v1",
+      "limitations": [
+        "Descriptive evidence; no assertion of damage cause or presentation identity."
+      ]
+    },
+    {
+      "id": "geometry-object",
+      "kind": "GEOMETRY",
+      "proposition": "object-wide plane compatibility measurement",
+      "scope_region_id": "OBJECT",
+      "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+      "capture_ids": [
+        "f0",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12"
+      ],
+      "state": "INCONCLUSIVE",
+      "metrics": {},
+      "units": {},
+      "reason_codes": [
+        "INADEQUATE_GEOMETRY"
+      ],
+      "depends_on": [
+        "motion"
+      ],
+      "config_version": "4.0.0-dev",
+      "method_version": "geometry-v1",
+      "limitations": [
+        "Descriptive evidence; no assertion of damage cause or presentation identity."
+      ]
+    },
+    {
+      "id": "geometry-local",
+      "kind": "GEOMETRY_COMPARISON",
+      "proposition": "held-out local reference residual comparison",
+      "scope_region_id": "CLAIM",
+      "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+      "capture_ids": [
+        "f0",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12"
+      ],
+      "state": "INCONCLUSIVE",
+      "metrics": {},
+      "units": {},
+      "reason_codes": [
+        "NO_VALID_COMPARABLE_REFERENCE"
+      ],
+      "depends_on": [
+        "motion",
+        "quality-reference"
+      ],
+      "config_version": "4.0.0-dev",
+      "method_version": "geometry_comparison-v1",
+      "limitations": [
+        "Descriptive evidence; no assertion of damage cause or presentation identity."
+      ]
+    }
+  ],
+  "outcome": "INCONCLUSIVE",
+  "reason_codes": [
+    "LIVE_EVIDENCE_REQUIRED"
+  ]
+}

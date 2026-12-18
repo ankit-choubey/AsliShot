@@ -55,6 +55,7 @@ local.properties
 /models/*
 !/models/manifest.json
 !/models/README.md
+!/models/LICENSE-MAGICTOUCH.txt
 *.tflite
 *.task
 *.onnx

@@ -22,25 +22,19 @@ def test_partial_and_replay(tmp_path):
 def test_complete_synthetic_light_export(tmp_path):
     import os
     from pathlib import Path
-    import numpy as np
-    from PIL import Image
+    from scripts.create_fixture import create_fixture
     from aslishot_lab.parity import compare
-    meta=read_json(ROOT/"fixtures/synthetic-light-session.json")
     config=read_json(ROOT/"config/thresholds.v4.dev.json")
-    y,x=np.indices((192,192))
-    base=(65+(x*73+y*151+(x*y*13)%256)%35).astype(np.uint8)
-    full=np.full_like(base,255); claim=np.zeros_like(base); claim[:,:96]=255; ref=255-claim
-    for name,image in (("obj",full),("claim",claim),("ref",ref)):
-        Image.fromarray(image).save(tmp_path/f"{name}.png")
-    Image.fromarray(base).save(tmp_path/"main.jpg")
-    for frame in meta["frames"]:
-        Image.fromarray(base+(24 if frame["actual_torch"] else 0)).save(tmp_path/frame["path"])
-    (tmp_path/"session.json").write_text(json.dumps(meta))
+    create_fixture(tmp_path)
     result=analyze_session(load_session(tmp_path),config)
     by_id={obs["id"]:obs for obs in result["observations"]}
     assert by_id["light-object"]["metrics"].get("delta_code",0)>20, by_id["light-object"]
     assert by_id["light-claim"]["state"]=="SUPPORTED"
     assert result["outcome"]=="INCONCLUSIVE"
+    golden=ROOT/"fixtures/synthetic-light-expected.json"
+    if golden.exists():
+        parity=compare(read_json(golden),result,config)
+        assert parity["status"]=="PASS", parity
     if native_path:=os.environ.get("ASLISHOT_NATIVE_FIXTURE"):
         parity=compare(read_json(Path(native_path)),result,config)
         assert parity["status"]=="PASS", parity

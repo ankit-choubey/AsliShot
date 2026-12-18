@@ -15,6 +15,8 @@ The older 16 Dec plan (`asli-shot-plan/docs`) is replaced by V4 and is not inclu
 AsliShot is an offline Android app. The customer taps the damaged item. For a few seconds the phone flashes its torch in a random pattern and asks the user to move the phone left or right at random. Plain code measures how the damaged area responds to the light and how it moves, compares it with a clean nearby area, and signs everything so later edits are detected. The reviewer sees the real views, each measurement and one of three results. **No AI model training. No server. No internet permission.** Details: `team-docs/01-REALITY-CHECK.md`.
 
 ## Roles
+
+Current roles: Ankit owns all non-Android work, including the complete reusable engine, and Devraj owns Android plus integration. Older assignments and times below are historical; 09/10 and context/STATUS.md govern implementation.
 | Role | Person | Read first | Owns |
 |---|---|---|---|
 | A — Android | [name] | `team-docs/02`, `03`, `05`, `06`, `08`; V4 §5–6, §10–11 | UI, camera, torch, sensors, evidence, signing |
@@ -22,7 +24,7 @@ AsliShot is an offline Android app. The customer taps the damaged item. For a fe
 | Lead | [name] | All of `team-docs/` | Repository, reviews and merges, test sessions, results, videos, deck, submission |
 
 ## Today (18 Dec), in order
-1. **Lead:** create the GitHub repository and protect `main` (`team-docs/08` §1).
+1. **Ankit:** use the existing GitHub repository and owned `feature/ai-engine` branch; main protection setup is deferred. See team-docs/09–10 for the active two-person workflow.
 2. **A:** set up Android Studio and open PR #1: project skeleton, all libraries, contracts, placeholder analyzers, CI (`team-docs/08` §3).
 3. **B:** set up Python 3.12 and open PR #2: the `lab/` package with tests (`team-docs/08` §4).
 4. **Lead:** collect test objects, a glossy phone screen, a laptop screen and colour prints (`team-docs/04` §3.1).
