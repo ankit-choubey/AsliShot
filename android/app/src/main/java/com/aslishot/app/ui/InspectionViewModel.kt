@@ -2,10 +2,15 @@ package com.aslishot.app.ui
 
 import android.app.Application
 import android.graphics.Bitmap
+import android.net.Uri
 import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.aslishot.app.AsliShotApp
+import com.aslishot.app.ai.AiPrompts
+import com.aslishot.app.ai.AiReview
+import com.aslishot.app.ai.CaseReport
+import com.aslishot.app.ai.GemmaModel
 import com.aslishot.app.capture.AssembledSession
 import com.aslishot.app.capture.CaptureFailed
 import com.aslishot.app.capture.CaptureLog
@@ -71,13 +76,19 @@ data class InspectionUi(
     val recovery: String? = null,
     val error: String? = null,
     val savedClaimId: String? = null,
+    val item: String = "",
+    val complaint: String = "",
+    val review: AiReview? = null,
+    val aiBusy: Boolean = false,
+    val aiMessage: String? = null,
+    val modelInstalled: Boolean = false,
 )
 
 class InspectionViewModel(app: Application) : AndroidViewModel(app) {
     private val container = (app as AsliShotApp).container
     val runner = container.runner
 
-    private val _ui = MutableStateFlow(InspectionUi())
+    private val _ui = MutableStateFlow(InspectionUi(modelInstalled = GemmaModel.installed(app)))
     val ui: StateFlow<InspectionUi> = _ui
 
     private var claimId = newClaimId()
@@ -90,7 +101,7 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
         claimId = newClaimId()
         recording = null
         runner.reset()
-        _ui.value = InspectionUi(useTorch = _ui.value.useTorch)
+        _ui.value = InspectionUi(useTorch = _ui.value.useTorch, modelInstalled = GemmaModel.installed(getApplication()))
     }
 
     fun setTorch(enabled: Boolean) = _ui.update { it.copy(useTorch = enabled) }
@@ -251,7 +262,7 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
                 val recovery = Policy.recovery(completed.result.observations, attemptIndex, container.config, userAllows = true,
                     elapsedSeconds = elapsed.coerceAtLeast(0.0), budgetSeconds = RECOVERY_BUDGET_S, allowedActions = ALLOWED_ACTIONS)
                 recording = null
-                _ui.update { it.copy(stage = Stage.RESULT, attempts = attempts, recovery = recovery) }
+                _ui.update { it.copy(stage = Stage.RESULT, attempts = attempts, recovery = recovery, review = null, aiMessage = null) }
             } catch (e: Exception) {
                 _ui.update { it.copy(stage = Stage.MARK, error = "Analysis could not run on this capture. Please capture again.") }
             }
@@ -262,6 +273,47 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
     fun retry() {
         recording = null
         _ui.update { it.copy(stage = Stage.CAPTURE, anchor = null, mark = MarkState(), recovery = null) }
+    }
+
+    /* ---------------- On-device AI ---------------- */
+
+    fun setItem(text: String) = _ui.update { it.copy(item = text.take(120), review = null) }
+    fun setComplaint(text: String) = _ui.update { it.copy(complaint = text.take(300), review = null) }
+
+    fun checkWithAi() {
+        val state = _ui.value
+        val attempt = state.attempts.lastOrNull() ?: return
+        if (state.aiBusy || state.complaint.isBlank()) return
+        _ui.update { it.copy(aiBusy = true, aiMessage = null, review = null) }
+        viewModelScope.launch {
+            val answer = runCatching {
+                withContext(Dispatchers.Default) {
+                    GemmaModel.ask(getApplication(), jpeg(attempt.anchor), AiPrompts.review(state.item, state.complaint))
+                }
+            }
+            _ui.update { now ->
+                // A new capture or an edited request makes this answer stale.
+                if (now.attempts.lastOrNull() !== attempt || now.complaint != state.complaint || now.item != state.item) now.copy(aiBusy = false)
+                else answer.fold(
+                    { now.copy(aiBusy = false, review = AiPrompts.parse(state.complaint, it)) },
+                    { now.copy(aiBusy = false, aiMessage = "The AI could not run on this phone. The measured result above is unaffected.") },
+                )
+            }
+        }
+    }
+
+    fun installModel(uri: Uri) {
+        if (_ui.value.aiBusy) return
+        _ui.update { it.copy(aiBusy = true, aiMessage = "Copying the model into the app. This takes a minute or two.") }
+        viewModelScope.launch {
+            val copied = runCatching {
+                withContext(Dispatchers.IO) {
+                    val app = getApplication<Application>()
+                    app.contentResolver.openInputStream(uri).use { GemmaModel.install(app, requireNotNull(it)) }
+                }
+            }
+            _ui.update { it.copy(aiBusy = false, modelInstalled = GemmaModel.installed(getApplication()), aiMessage = copied.exceptionOrNull()?.message) }
+        }
     }
 
     /* ---------------- Save, sign, export ---------------- */
@@ -292,7 +344,11 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
             extra["views/view_%02d.jpg".format(i + 1)] = jpeg(toBitmap(frame.argb!!, last.recording.width, last.recording.height))
         }
         attempts.forEach { extra["sessions/${it.assembled.session.sessionId}.json"] = it.assembled.sessionJson }
-        extra["verdict.json"] = VerdictRules.decide(last.result.observations).toBytes()
+        val verdict = VerdictRules.decide(last.result.observations)
+        extra["verdict.json"] = verdict.toBytes()
+        val state = _ui.value
+        state.review?.let { extra["ai_review.json"] = it.toBytes() }
+        extra["case_summary.txt"] = CaseReport.text(state.item, state.complaint, verdict, state.review).toByteArray(Charsets.UTF_8)
         extra.putAll(CaptureLog.packageFiles(attempts.map { it.recording }, container.config.maxRotationDeg.toDouble()))
         val receiptId = "receipt-" + claimId.removePrefix("claim-")
         val pkg = EvidencePackager.build(
