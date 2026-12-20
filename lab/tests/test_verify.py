@@ -20,17 +20,21 @@ def evidence(tmp_path):
     receipt=read_json(ROOT/"fixtures/receipt.json"); receipt["signer_key_id"]=sha(spki)
     files={"receipt.json":encode(receipt),"main.jpg":b"illustrative synthetic original bytes","config_snapshot.json":config}
     manifest={"format":"asli-shot-evidence/4","claim_id":receipt["claim_id"],"receipt_id":receipt["receipt_id"],"signer_key_id":sha(spki),"request_sha256":None,"config_version":receipt["config_version"],"policy_version":receipt["policy_version"],"capture_source":"REPLAY_LAB"}
-    def build(filename="evidence.zip", *, mutate=None, modify_manifest=None, bad_sig=False, duplicate=False, signed_extras=None, config_override=None, bind_config=True):
+    def build(filename="evidence.zip", *, mutate=None, modify_manifest=None, bad_sig=False, duplicate=False, signed_extras=None, config_override=None, bind_config=True, request_bytes=None):
         payload = {**files, **(signed_extras or {})}
         if config_override is not None:
             payload["config_snapshot.json"] = config_override
             if bind_config:
                 updated_receipt = {**receipt, "config_sha256": sha(config_override)}
                 payload["receipt.json"] = encode(updated_receipt)
+        if request_bytes is not None:
+            payload["request.json"] = request_bytes
         current = {**manifest, "files": [
             {"path": path, "size": len(data), "sha256": sha(data)}
             for path, data in sorted(payload.items())
         ]}
+        if request_bytes is not None:
+            current["request_sha256"] = sha(request_bytes)
         if modify_manifest: modify_manifest(current)
         raw=encode(current); sig=key.sign(raw,ec.ECDSA(hashes.SHA256()))
         if mutate: mutate(payload)
@@ -120,3 +124,32 @@ def test_same_config_version_still_requires_exact_config_digest(evidence, bind_c
         assert result["integrity"] == "VALID_UNDER_SUPPLIED_KEY"
     else:
         assert result["reason"] == "CONFIG_MISMATCH"
+
+
+def test_tenant_challenge_binds_signed_response_and_consumes_once(evidence, tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from aslishot_lab.v5.merchant_challenge import MerchantChallenges
+
+    pem, build = evidence
+    key = serialization.load_pem_public_key(pem)
+    kid = sha(key.public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo))
+    now = [100]
+    ledger = MerchantChallenges(tmp_path/"challenges.sqlite", clock=lambda: now[0])
+    challenge = ledger.issue("tenant-a", "fixture-demo", kid, ttl_seconds=30)
+    archive = build(request_bytes=challenge.request)
+    assert ledger.verify_response("tenant-b", challenge.sha256, archive, pem)["challenge_status"] == "UNKNOWN"
+    unbound = build("unbound.zip")
+    assert ledger.verify_response("tenant-a", challenge.sha256, unbound, pem)["challenge_status"] == "REJECTED"
+    with ThreadPoolExecutor() as pool:
+        results = list(pool.map(lambda _: ledger.verify_response("tenant-a", challenge.sha256, archive, pem), range(2)))
+    successes = [r for r in results if r["challenge_status"] == "RESPONSE_BOUND_AND_CONSUMED"]
+    assert len(successes) == 1
+    assert successes[0]["verification"]["freshness"] == "NOT_CHECKED"
+    assert ledger.verify_response("tenant-a", challenge.sha256, archive, pem)["challenge_status"] == "ALREADY_CONSUMED"
+
+    expired = ledger.issue("tenant-a", "fixture-demo", kid, ttl_seconds=30)
+    now[0] += 30
+    assert ledger.verify_response("tenant-a", expired.sha256, archive, pem)["challenge_status"] == "EXPIRED"
+    wrong_signer = ledger.issue("tenant-a", "fixture-demo", "a"*64)
+    wrong_archive = build("wrong-signer.zip", request_bytes=wrong_signer.request)
+    assert ledger.verify_response("tenant-a", wrong_signer.sha256, wrong_archive, pem)["challenge_status"] == "REJECTED"
