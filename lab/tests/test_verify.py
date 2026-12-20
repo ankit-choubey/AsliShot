@@ -20,8 +20,17 @@ def evidence(tmp_path):
     receipt=read_json(ROOT/"fixtures/receipt.json"); receipt["signer_key_id"]=sha(spki)
     files={"receipt.json":encode(receipt),"main.jpg":b"illustrative synthetic original bytes","config_snapshot.json":config}
     manifest={"format":"asli-shot-evidence/4","claim_id":receipt["claim_id"],"receipt_id":receipt["receipt_id"],"signer_key_id":sha(spki),"request_sha256":None,"config_version":receipt["config_version"],"policy_version":receipt["policy_version"],"capture_source":"REPLAY_LAB"}
-    def build(filename="evidence.zip", *, mutate=None, modify_manifest=None, bad_sig=False, duplicate=False):
-        payload=files.copy(); current={**manifest,"files":[{"path":p,"size":len(b),"sha256":sha(b)} for p,b in sorted(files.items())]}
+    def build(filename="evidence.zip", *, mutate=None, modify_manifest=None, bad_sig=False, duplicate=False, signed_extras=None, config_override=None, bind_config=True):
+        payload = {**files, **(signed_extras or {})}
+        if config_override is not None:
+            payload["config_snapshot.json"] = config_override
+            if bind_config:
+                updated_receipt = {**receipt, "config_sha256": sha(config_override)}
+                payload["receipt.json"] = encode(updated_receipt)
+        current = {**manifest, "files": [
+            {"path": path, "size": len(data), "sha256": sha(data)}
+            for path, data in sorted(payload.items())
+        ]}
         if modify_manifest: modify_manifest(current)
         raw=encode(current); sig=key.sign(raw,ec.ECDSA(hashes.SHA256()))
         if mutate: mutate(payload)
@@ -70,3 +79,44 @@ def test_duplicate_manifest_file_list(evidence):
     with pytest.warns(UserWarning): path=build(duplicate=True)
     assert verify_archive(path,pem)["reason"]=="DUPLICATE_ENTRIES"
     assert verify_archive(build(modify_manifest=lambda m:m["files"].append(m["files"][0])),pem)["reason"]=="FILE_LIST_MISMATCH"
+
+
+@pytest.mark.parametrize("review", [
+    None,
+    {"complaint": "broken item", "match": "NO", "seen": "Synthetic observation", "model": "fixture"},
+    {"complaint": "broken item", "damage": "YES", "match": "NO", "same": "UNCLEAR",
+     "seen": "Synthetic observation", "model": "fixture"},
+], ids=["without-review", "legacy-review", "three-field-fixture"])
+def test_optional_review_preserves_signed_v4_receipt(evidence, review):
+    pem, build = evidence
+    extras = {"case_summary.txt": b"Synthetic advisory summary"}
+    if review is not None:
+        extras["ai_review.json"] = encode(review)
+    archive = build(signed_extras=extras)
+    result = verify_archive(archive, pem, expected_claim="fixture-demo")
+    assert result["integrity"] == "VALID_UNDER_SUPPLIED_KEY"
+    assert result["files_verified"] == 3 + len(extras)
+    with zipfile.ZipFile(archive) as package:
+        assert json.loads(package.read("receipt.json"))["outcome"] == "INCONCLUSIVE"
+
+
+def test_signed_optional_review_is_covered_by_payload_hash(evidence):
+    pem, build = evidence
+    archive = build(
+        signed_extras={"ai_review.json": encode({"match": "NO"})},
+        mutate=lambda payload: payload.update({"ai_review.json": encode({"match": "YES"})}),
+    )
+    assert verify_archive(archive, pem)["reason"] == "PAYLOAD_HASH_MISMATCH"
+
+
+@pytest.mark.parametrize("bind_config", [True, False], ids=["correct-digest", "stale-digest"])
+def test_same_config_version_still_requires_exact_config_digest(evidence, bind_config):
+    pem, build = evidence
+    config = read_json(ROOT/"config/thresholds.v4.dev.json")
+    config["max_rotation_deg_start"] = 30.0
+    config["geometry_nonplanar_residual_px"] = 1.0
+    result = verify_archive(build(config_override=encode(config), bind_config=bind_config), pem)
+    if bind_config:
+        assert result["integrity"] == "VALID_UNDER_SUPPLIED_KEY"
+    else:
+        assert result["reason"] == "CONFIG_MISMATCH"

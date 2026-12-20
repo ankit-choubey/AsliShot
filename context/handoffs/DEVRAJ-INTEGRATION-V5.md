@@ -30,3 +30,17 @@ Run the [offline file verification commands](../../models/README.md) on the exac
 | Genuine intact and broken controls, wrong item, receipt round trip | Test the same labeled cases on both APKs, distinguish saved from live capture, record sample counts, and verify signed receipt bytes and outcomes. |
 
 After pushing the revised Android commit, provide its SHA, test evidence, build settings, model and config digests, and actual device outcomes. Use the [device evidence intake checklist](../../ml-handoff/ASLISHOT_AI_ENGINE_CONTINUATION.md) for private exports. Baseline and candidate must be separately identified. Candidate review, device validation and promotion are separate gates.
+
+## Signed receipt check at final integration
+
+Run the portable regression from `lab/`.
+
+```sh
+python -m pytest -q tests/test_verify.py
+python -m aslishot_lab.cli verify --zip /private/baseline.zip --trusted-key /private/baseline-public.pem --expected-claim fixture-claim
+python -m aslishot_lab.cli verify --zip /private/candidate.zip --trusted-key /private/candidate-public.pem --expected-claim fixture-claim
+```
+
+Replace the paths and expected claim identifier with the actual values. Use the public key for the corresponding build, confirmed through a separate trusted channel. Save the verifier output for both APKs and report build SHA, session ID, exact config digest, whether advisory review was present, signed receipt outcome, and the separate UI headline. Include a candidate case where the model reports visible damage and a complaint mismatch. The verifier confirms signed bytes and bindings under the supplied key. Device observation accuracy and the advisory field interpretation require separate checks against the acceptance matrix.
+
+The portable tests use synthetic V4 receipts with no review, legacy review, and illustrative three-field advisory payloads. They check that the signed outcome remains unchanged, a modified advisory payload fails verification, and a changed config with the same version string still requires its exact digest.
