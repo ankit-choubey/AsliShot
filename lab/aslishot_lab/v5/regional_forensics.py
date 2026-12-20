@@ -1,5 +1,6 @@
 """Prepare center and overlapping regional inputs for advisory imdet research."""
 from dataclasses import dataclass
+import math
 
 import numpy as np
 from PIL import Image
@@ -30,6 +31,9 @@ def region_plan(width: int, height: int, *, minimum_side: int = 32) -> tuple[Reg
 
 def imdet_input(image: Image.Image, region: Region) -> np.ndarray:
     """RGB, CHW, float32 in [0,1]. Pillow kernels are a reference diagnostic."""
+    l, t, r, b = region.box
+    if not (0 <= l < r <= image.width and 0 <= t < b <= image.height and r-l == b-t):
+        raise ValueError("Region must be a square inside the source image")
     crop = image.convert("RGB").crop(region.box)
     while min(crop.size) >= 512:
         crop = crop.resize((crop.width // 2, crop.height // 2), Image.Resampling.BILINEAR)
@@ -41,6 +45,6 @@ def fake_score(logits: np.ndarray) -> float:
     logits = np.asarray(logits, dtype=np.float64)
     if logits.shape != (2,) or not np.isfinite(logits).all():
         raise ValueError("Expected two finite logits")
-    shift = logits - logits.max()
-    weights = np.exp(shift)
-    return float(weights[0] / weights.sum())
+    gap = float(logits[0]) - float(logits[1])
+    weight = math.exp(-abs(gap))
+    return (1 if gap >= 0 else weight) / (1 + weight)

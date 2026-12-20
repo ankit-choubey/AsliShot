@@ -2,7 +2,7 @@ import numpy as np
 from PIL import Image
 import pytest
 
-from aslishot_lab.v5.regional_forensics import fake_score, imdet_input, region_plan
+from aslishot_lab.v5.regional_forensics import Region, fake_score, imdet_input, region_plan
 
 
 def test_regions_preserve_original_coordinates():
@@ -20,5 +20,9 @@ def test_model_input_and_fake_index():
     assert tensor[:, 0, 0] == pytest.approx([1, 0, 128/255])
     assert fake_score([1000, 0]) == 1
     assert fake_score([0, 1000]) == 0
+    assert fake_score([1e308, -1e308]) == 1
+    assert fake_score([-1e308, 1e308]) == 0
+    with pytest.raises(ValueError, match="inside"):
+        imdet_input(image, Region("invalid", (-1, 0, 31, 32)))
     with pytest.raises(ValueError):
         fake_score([float("nan"), 0])
