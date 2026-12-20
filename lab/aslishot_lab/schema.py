@@ -47,7 +47,7 @@ def read_json(path: Path) -> Any:
 
 @lru_cache(maxsize=8)
 def validator(name: str) -> Draft202012Validator:
-    if name not in {"session", "observation", "receipt", "thresholds", "model-manifest", "evidence-manifest"}:
+    if name not in {"session", "observation", "receipt", "thresholds", "model-manifest", "evidence-manifest", "v5/vision-inspection"}:
         raise ValueError("unknown contract")
     schema = read_json(ROOT / "contracts" / f"{name}.schema.json")
     Draft202012Validator.check_schema(schema)
