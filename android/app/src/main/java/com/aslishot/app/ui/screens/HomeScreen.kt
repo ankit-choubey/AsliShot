@@ -44,6 +44,7 @@ import com.aslishot.app.ui.InfoCard
 import com.aslishot.app.ui.Page
 import com.aslishot.app.ui.PrimaryButton
 import com.aslishot.app.ui.QuietButton
+import com.aslishot.app.ui.SecondaryButton
 import com.aslishot.app.ui.StatusChip
 import com.aslishot.app.ui.Tone
 import com.aslishot.app.ui.WideLayout
@@ -51,7 +52,7 @@ import java.text.DateFormat
 import java.util.Date
 
 @Composable
-fun HomeScreen(container: AppContainer, claims: List<ClaimSummary>, onStart: () -> Unit, onOpen: (String) -> Unit, onDevice: () -> Unit, onLab: () -> Unit) {
+fun HomeScreen(container: AppContainer, claims: List<ClaimSummary>, onStart: () -> Unit, onOpen: (String) -> Unit, onDevice: () -> Unit, onLab: () -> Unit, onUpload: () -> Unit) {
     Page {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
             IconBadge(Icons.Rounded.Verified, container = MaterialTheme.colorScheme.primary, content = MaterialTheme.colorScheme.onPrimary)
@@ -70,6 +71,7 @@ fun HomeScreen(container: AppContainer, claims: List<ClaimSummary>, onStart: () 
             )
             Spacer(Modifier.height(4.dp))
             PrimaryButton("Start inspection", onStart, icon = Icons.Rounded.CameraAlt)
+            SecondaryButton("Check an uploaded photo", onUpload)
         }
 
         Text("How it works", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 4.dp))

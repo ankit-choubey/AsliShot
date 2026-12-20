@@ -1,0 +1,9 @@
+imdet_pe_small.onnx: PE-Core Small AI-image detector
+Source: https://huggingface.co/Deckard618/imdet (pe_small/model.onnx), downloaded 2026-12-20
+Licence: Apache-2.0 (as stated on the model page)
+SHA-256: 7c65b8ec821821c298e995db8e2efffe31b4b2293fc72f7be2c7af2432ce9d91
+Accuracy figures are the author's, on faces. Not tested on product photos.
+
+The model is not in Git (over 10 MB). Without it the app still runs, but shows no AI score.
+To add it, from the repository root:
+  curl -L -o android/app/src/main/assets/detector/imdet_pe_small.onnx https://huggingface.co/Deckard618/imdet/resolve/main/pe_small/model.onnx

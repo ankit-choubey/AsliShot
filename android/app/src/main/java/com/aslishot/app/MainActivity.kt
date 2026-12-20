@@ -18,6 +18,7 @@ import com.aslishot.app.ui.screens.HomeScreen
 import com.aslishot.app.ui.screens.InspectScreen
 import com.aslishot.app.ui.screens.LabScreen
 import com.aslishot.app.ui.screens.ReceiptScreen
+import com.aslishot.app.ui.screens.UploadScreen
 import com.aslishot.app.ui.theme.AsliShotTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -51,6 +52,7 @@ private fun AppNav(container: AppContainer, vm: InspectionViewModel) {
                 onOpen = { id -> nav.navigate("receipt/$id") },
                 onDevice = { nav.navigate("device") },
                 onLab = { nav.navigate("lab") },
+                onUpload = { nav.navigate("upload") },
             )
         }
         composable("inspect") {
@@ -61,6 +63,7 @@ private fun AppNav(container: AppContainer, vm: InspectionViewModel) {
         composable("receipt/{id}") { entry ->
             ReceiptScreen(container, entry.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() })
         }
+        composable("upload") { UploadScreen(container, onBack = { nav.popBackStack() }) }
         composable("device") { DeviceScreen(container, onBack = { nav.popBackStack() }) }
         composable("lab") { LabScreen(container, onBack = { nav.popBackStack() }) }
     }

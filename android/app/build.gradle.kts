@@ -110,6 +110,7 @@ dependencies {
 
     implementation(libs.opencv)
     implementation(libs.mediapipe.tasks.vision)
+    implementation(libs.onnxruntime)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlin.test.junit)
