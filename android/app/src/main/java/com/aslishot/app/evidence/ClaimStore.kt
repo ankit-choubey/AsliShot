@@ -19,6 +19,9 @@ data class ClaimSummary(
     @SerialName("supported_checks") val supportedChecks: Int,
     @SerialName("total_checks") val totalChecks: Int,
     @SerialName("signer_level") val signerLevel: String,
+    /** Item name and headline, shown in the report list; empty for reports saved before these existed. */
+    val item: String = "",
+    val headline: String = "",
 )
 
 /** App-private storage, one folder per claim (team-docs/03 §4). Nothing leaves the app unless shared. */

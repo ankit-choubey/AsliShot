@@ -16,8 +16,7 @@ data class Verdict(val level: VerdictLevel, val title: String, val reasons: List
     fun toBytes(): ByteArray = Wire.json.encodeToString(this).toByteArray(Charsets.UTF_8)
 
     companion object {
-        const val NOTE = "Experimental: the limits are not calibrated, so this can be wrong. A person makes the final decision. " +
-            "\"No issues found\" does not prove the item or the damage is real."
+        const val NOTE = "Experimental: this can be wrong. A person makes the final decision."
 
         fun parse(bytes: ByteArray): Verdict = Wire.json.decodeFromString(bytes.toString(Charsets.UTF_8))
     }
@@ -56,7 +55,7 @@ object VerdictRules {
             flat && responds -> suspicious("The item looks flat. It may be a printed photo, or an item that really is flat.")
             flat -> suspicious("The item looks flat and the torch test could not be measured.")
             depth && light != null -> Verdict(
-                VerdictLevel.NO_ISSUES, "No issues found",
+                VerdictLevel.NO_ISSUES, "Depth seen, torch test measured",
                 listOf(
                     "The item showed depth during the slide, which a flat screen or print cannot.",
                     if (responds) "It reacted to the torch like a real surface." else "The torch had little effect, which is common in bright light.",

@@ -7,7 +7,9 @@ import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.aslishot.app.AsliShotApp
+import com.aslishot.app.ai.AiPhoto
 import com.aslishot.app.ai.AiPrompts
+import com.aslishot.app.ai.ClaimKind
 import com.aslishot.app.ai.AiReview
 import com.aslishot.app.ai.CaseReport
 import com.aslishot.app.ai.GemmaModel
@@ -39,6 +41,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.aslishot.app.verdict.Headlines
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.text.SimpleDateFormat
@@ -78,6 +81,7 @@ data class InspectionUi(
     val savedClaimId: String? = null,
     val item: String = "",
     val complaint: String = "",
+    val claimKind: ClaimKind = ClaimKind.DAMAGE,
     val review: AiReview? = null,
     val aiBusy: Boolean = false,
     val aiMessage: String? = null,
@@ -106,6 +110,7 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setTorch(enabled: Boolean) = _ui.update { it.copy(useTorch = enabled) }
     fun acceptConsent() = _ui.update { it.copy(stage = Stage.CAPTURE, error = null) }
+    fun backToDetails() = _ui.update { it.copy(stage = Stage.CONSENT, error = null) }
     fun dismissError() = _ui.update { it.copy(error = null) }
 
     fun startCapture() {
@@ -277,26 +282,30 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
 
     /* ---------------- On-device AI ---------------- */
 
+    fun setClaimKind(kind: ClaimKind) = _ui.update { it.copy(claimKind = kind, review = null) }
     fun setItem(text: String) = _ui.update { it.copy(item = text.take(120), review = null) }
     fun setComplaint(text: String) = _ui.update { it.copy(complaint = text.take(300), review = null) }
 
     fun checkWithAi() {
         val state = _ui.value
         val attempt = state.attempts.lastOrNull() ?: return
-        if (state.aiBusy || state.complaint.isBlank()) return
+        if (state.aiBusy) return
+        // The description is optional on the report screen.
+        val complaint = if (state.claimKind == ClaimKind.WRONG_ITEM) "Wrong item or colour was delivered"
+        else state.complaint.ifBlank { "The item is broken or damaged" }
         _ui.update { it.copy(aiBusy = true, aiMessage = null, review = null) }
         viewModelScope.launch {
             val answer = runCatching {
                 withContext(Dispatchers.Default) {
-                    GemmaModel.ask(getApplication(), jpeg(attempt.anchor), AiPrompts.review(state.item, state.complaint))
+                    GemmaModel.ask(getApplication(), AiPhoto.jpeg(attempt.anchor, state.claimKind), AiPrompts.review(state.item, complaint, state.claimKind))
                 }
             }
             _ui.update { now ->
                 // A new capture or an edited request makes this answer stale.
-                if (now.attempts.lastOrNull() !== attempt || now.complaint != state.complaint || now.item != state.item) now.copy(aiBusy = false)
+                if (now.attempts.lastOrNull() !== attempt || now.complaint != state.complaint || now.item != state.item || now.claimKind != state.claimKind) now.copy(aiBusy = false)
                 else answer.fold(
-                    { now.copy(aiBusy = false, review = AiPrompts.parse(state.complaint, it)) },
-                    { now.copy(aiBusy = false, aiMessage = "The AI could not run on this phone. The measured result above is unaffected.") },
+                    { now.copy(aiBusy = false, review = AiPrompts.parse(complaint, it, state.claimKind)) },
+                    { now.copy(aiBusy = false, aiMessage = "We couldn't read the photo on this phone. You can still save it.") },
                 )
             }
         }
@@ -361,7 +370,8 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
         val all = pkg.receipt.observations
         container.claims.save(
             ClaimSummary(claimId, receiptId, System.currentTimeMillis(), pkg.receipt.outcome, pkg.receipt.reasonCodes,
-                attempts.size, all.count { it.state == State.SUPPORTED }, all.size, signer.securityLevel),
+                attempts.size, all.count { it.state == State.SUPPORTED }, all.size, signer.securityLevel,
+                item = state.item, headline = Headlines.of(verdict.level, state.review).title),
             pkg.zipBytes, jpeg(last.anchor, 80),
         )
         if (container.labExportEnabled) {
