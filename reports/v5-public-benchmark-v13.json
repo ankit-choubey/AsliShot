@@ -1,0 +1,1263 @@
+{
+  "revision": "5797171d3e58ed7ccb16a4b137dbf78f86b4d16e",
+  "visa": [
+    {
+      "category": "fryum",
+      "reference": [
+        {
+          "path": "fryum/Data/Images/Normal/287.JPG",
+          "sha256": "e6325c7a49716c4da2332c22d8df180d51f76269ba02826f16f65248965ed2ec",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/331.JPG",
+          "sha256": "c4dc4c1bbe6ad275f7ff84a8dfe4768d601336d37048167623b037a71134fbef",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/162.JPG",
+          "sha256": "e3f6db91c389aff628a3eff096a5ce1bc027fc78a9fd9ecbfab41f57f617e0a1",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/341.JPG",
+          "sha256": "441f6afe26a691bd1652cb6ba73e7c08cbc82d394775aff73dc51e0ff51ed0b8",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/114.JPG",
+          "sha256": "5315ea46eb4c9ea4d579947c2c87a0c13aae9ab3811766aed8fbd5f36a670fbd",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/167.JPG",
+          "sha256": "85797d788acafedf5a61dc8bc5520207ae736589ba15f981ba7905920edb57e4",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/463.JPG",
+          "sha256": "74f96906ed5143931ab1bc1a745967d6d47d64884c653b8ec25b2d4a637c0981",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/472.JPG",
+          "sha256": "0a69677a286f1b20b31b2782cf408cdd42007055ca65853b082bac78c99f2749",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/218.JPG",
+          "sha256": "152b825fbe389357fd8edad3339a74151c7cc04b86311ca873c4e4d0b66e2a4c",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/225.JPG",
+          "sha256": "91ad9ee0ee872a5becc2d09918fd444972ee92d3fafe5c64314df7c12e9d0243",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/491.JPG",
+          "sha256": "dc38147172438a493629daf2d8c7c9c1eb57ca2c90c526dfcace2526d6eb9240",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/111.JPG",
+          "sha256": "00e8542db2460d7d718e3f077b6e13e5552b5377c89f8b10152bdbc5ef1932d9",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/088.JPG",
+          "sha256": "e7837c5bfe73b4f73932d9f3b31f693ac57e70c37b3ab1b40e94e95474050188",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/242.JPG",
+          "sha256": "7188afc9e2f0c6ea727f7f67d979acb4c7aaa582733ddacdc769d341df7ae690",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/056.JPG",
+          "sha256": "36568211a2d472b3cb4b445243f4d8b237497271ff0597c47c335384ac1db0ba",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/094.JPG",
+          "sha256": "4f8bc55f7efa13c20d72b43dfd9c82b82b9c49990d15a536220eab4744c7c4cf",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/474.JPG",
+          "sha256": "b0c67cf66f30ecbcca82ed6742a829998ab9b71aec43291fcf013088071d96b0",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/343.JPG",
+          "sha256": "3a7ede7ec219e589c43458e65c4f499d181e5fa5776457f879865dde2fc127d6",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/086.JPG",
+          "sha256": "68e7e702d29682109abedcbc1257211f4a25f84416d717301c2553efc5e021ee",
+          "label": "normal"
+        },
+        {
+          "path": "fryum/Data/Images/Normal/062.JPG",
+          "sha256": "dc0d9a941418a8a45f664494d4638883ab164ac99366f83082292748f00b51a2",
+          "label": "normal"
+        }
+      ],
+      "heldout": [
+        {
+          "path": "fryum/Data/Images/Normal/245.JPG",
+          "sha256": "d42890c01abf725b80e8360530afeb6a748323685bbcf585281346a6c7239c47",
+          "label": "normal",
+          "global_score": 3.2186508178710938e-06,
+          "patch_score": 0.00044023990631103516,
+          "pretrained_score": 0.04179060459136963
+        },
+        {
+          "path": "fryum/Data/Images/Normal/377.JPG",
+          "sha256": "1fad3113220b049c8113b6be0dd57b17441abee658a1a49a8f04bf48fb8fa06e",
+          "label": "normal",
+          "global_score": 2.765655517578125e-05,
+          "patch_score": 0.0012971758842468262,
+          "pretrained_score": 0.08340960741043091
+        },
+        {
+          "path": "fryum/Data/Images/Normal/446.JPG",
+          "sha256": "872aab6e3dcbd647acfe00c52917ba413f1c0efdc352230dc3aefdbfafdc4bb2",
+          "label": "normal",
+          "global_score": 1.3589859008789062e-05,
+          "patch_score": 0.0034624338150024414,
+          "pretrained_score": 0.10101091861724854
+        },
+        {
+          "path": "fryum/Data/Images/Normal/098.JPG",
+          "sha256": "85e89ddf9c346894b6a58e546b80b9cebcab342cb7b2f011f99e506cf0f096ba",
+          "label": "normal",
+          "global_score": 1.2636184692382812e-05,
+          "patch_score": 0.00036031007766723633,
+          "pretrained_score": 0.039089083671569824
+        },
+        {
+          "path": "fryum/Data/Images/Normal/089.JPG",
+          "sha256": "26a01f50ddd796e601875228cd570767eddca1993090309949e917a57908a3c5",
+          "label": "normal",
+          "global_score": 1.3589859008789062e-05,
+          "patch_score": 0.000423431396484375,
+          "pretrained_score": 0.05112874507904053
+        },
+        {
+          "path": "fryum/Data/Images/Normal/337.JPG",
+          "sha256": "1faf9fb1966c8859f96b78d63658ea851b9f988b9398a355f09d54b37db595e4",
+          "label": "normal",
+          "global_score": 2.5093555450439453e-05,
+          "patch_score": 0.0010133981704711914,
+          "pretrained_score": 0.06822699308395386
+        },
+        {
+          "path": "fryum/Data/Images/Normal/435.JPG",
+          "sha256": "a4227775b9ae20e2cad322ffe0735597d08a1b2d8ec5302c208c6df588cc1bce",
+          "label": "normal",
+          "global_score": 2.002716064453125e-05,
+          "patch_score": 0.005466818809509277,
+          "pretrained_score": 0.10296958684921265
+        },
+        {
+          "path": "fryum/Data/Images/Normal/093.JPG",
+          "sha256": "80fe64758838707d7e94e64c612360154107935a8e21c036c79661ddbc55c6e6",
+          "label": "normal",
+          "global_score": 5.841255187988281e-06,
+          "patch_score": 0.0006815195083618164,
+          "pretrained_score": 0.02581930160522461
+        },
+        {
+          "path": "fryum/Data/Images/Normal/400.JPG",
+          "sha256": "6a20b1475d7e035227787df106808474ebc07be0530f10fc8d347f92588d492d",
+          "label": "normal",
+          "global_score": 4.088878631591797e-05,
+          "patch_score": 0.0006979703903198242,
+          "pretrained_score": 0.06733238697052002
+        },
+        {
+          "path": "fryum/Data/Images/Normal/087.JPG",
+          "sha256": "5cd8cf26b477b8d6afd778f8394fe9e915cb316660cfcd45ab78f13a2da27837",
+          "label": "normal",
+          "global_score": 1.9073486328125e-05,
+          "patch_score": 0.00034749507904052734,
+          "pretrained_score": 0.04804259538650513
+        },
+        {
+          "path": "fryum/Data/Images/Normal/369.JPG",
+          "sha256": "989b125a15f5bef9086bba0aab22155c15cd955631f0c5583dacf5e0f0334052",
+          "label": "normal",
+          "global_score": 5.4836273193359375e-06,
+          "patch_score": 0.000302731990814209,
+          "pretrained_score": 0.037053704261779785
+        },
+        {
+          "path": "fryum/Data/Images/Normal/239.JPG",
+          "sha256": "5b1bf851e7b917ec5251d5db0dd89c13ab9270fd2aa1616670fbc4e0c924c3d4",
+          "label": "normal",
+          "global_score": 0.00024759769439697266,
+          "patch_score": 0.0015087723731994629,
+          "pretrained_score": 0.08563804626464844
+        },
+        {
+          "path": "fryum/Data/Images/Normal/405.JPG",
+          "sha256": "9be1911119237ac1d65a6d69abd838c7d07eeb2084c3e6edd57f753ae55ed970",
+          "label": "normal",
+          "global_score": 7.510185241699219e-06,
+          "patch_score": 0.0006649494171142578,
+          "pretrained_score": 0.07854986190795898
+        },
+        {
+          "path": "fryum/Data/Images/Normal/482.JPG",
+          "sha256": "1f61bf836ede10fa60771c7f982eba729340ed73f04470e4429e17a70bf6e8df",
+          "label": "normal",
+          "global_score": 8.64267349243164e-06,
+          "patch_score": 0.0010224580764770508,
+          "pretrained_score": 0.04822802543640137
+        },
+        {
+          "path": "fryum/Data/Images/Normal/284.JPG",
+          "sha256": "b5d1be27fb34748dde6301193d8fa19eb43bc882bc3a7fe8212cda7ba23ba623",
+          "label": "normal",
+          "global_score": 3.147125244140625e-05,
+          "patch_score": 0.0005388259887695312,
+          "pretrained_score": 0.03360474109649658
+        },
+        {
+          "path": "fryum/Data/Images/Normal/467.JPG",
+          "sha256": "c8f66a8a4fe18d7cdf8dc5055add8f704548a8ed3fdd1a90a60e217d28136544",
+          "label": "normal",
+          "global_score": 0.00011432170867919922,
+          "patch_score": 0.0004775524139404297,
+          "pretrained_score": 0.04957163333892822
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/031.JPG",
+          "sha256": "575546c6e692a9e5a7622a5fa66993393f6494a33fe9b1d62773812403a9784e",
+          "label": "anomaly",
+          "global_score": 6.943941116333008e-05,
+          "patch_score": 0.0021511316299438477,
+          "pretrained_score": 0.06317412853240967,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "3f263fe65238cf239650fc9150796f2100c26d896e80eef3db41501ec1981c61",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/020.JPG",
+          "sha256": "41ed9c16cdab902370f597a51bfeb124480e4d4da6aa611570abec7190e2823d",
+          "label": "anomaly",
+          "global_score": 2.2172927856445312e-05,
+          "patch_score": 0.004074215888977051,
+          "pretrained_score": 0.05904513597488403,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "41f17bb7b77433b03f96e278f76a2afe54a2465e3296e73a357d783bb90ff318",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/036.JPG",
+          "sha256": "0ae1a4ae995b0f87ceed9e19b6481dcc7cd765762332375731f28121ea05e830",
+          "label": "anomaly",
+          "global_score": 6.693601608276367e-05,
+          "patch_score": 0.0024123191833496094,
+          "pretrained_score": 0.04831743240356445,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "126946f1355693b69a78d5700b537427a427adec94fad51c0ca283b9a1fff85c",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/003.JPG",
+          "sha256": "3717fd8ca05244f2edf406bbfdb1870d97a5aa12f0fa59537d1001385566c331",
+          "label": "anomaly",
+          "global_score": 0.0001513957977294922,
+          "patch_score": 0.0009421110153198242,
+          "pretrained_score": 0.05621635913848877,
+          "pretrained_top_patch_hits_annotation": true,
+          "mask_sha256": "4e47661d816873eb7d5d4520d1ec01e877b7710133b3d53ca8c19f451cebccc3",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/089.JPG",
+          "sha256": "19369fef93aaab6c78f02585965b8f53b3ed9270cf8ae889a325395370dd1be2",
+          "label": "anomaly",
+          "global_score": 0.00013834238052368164,
+          "patch_score": 0.0026650428771972656,
+          "pretrained_score": 0.0749024748802185,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "5aa6f1684c23067dfbf0ac5578b7e6c8fcfc38d1d275625999321a33fb74078b",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/063.JPG",
+          "sha256": "17d594b5f2f602a071333753243c34be3a8bde01106d8f458cd1a59118dc2a2d",
+          "label": "anomaly",
+          "global_score": 6.210803985595703e-05,
+          "patch_score": 0.0009600520133972168,
+          "pretrained_score": 0.10133582353591919,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "2fcd919f258f41c8ae6ce088dc1876e1979de5e501b1b94d8963d25d7b51fe04",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/070.JPG",
+          "sha256": "605a0256b0e4b973e676415c50ebd9b118e911fddb96f35fb2c937349e510d64",
+          "label": "anomaly",
+          "global_score": 5.4717063903808594e-05,
+          "patch_score": 0.0020591020584106445,
+          "pretrained_score": 0.07980793714523315,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "423b82ee25818aabeb9f3f26489af1d6770db4d57e6cc0eb6238856f929d7b28",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/066.JPG",
+          "sha256": "11fa4e1b75a39bd73c3f760089787ef6686e8d3ab246e66e051e1b09cfdb02e3",
+          "label": "anomaly",
+          "global_score": 2.5272369384765625e-05,
+          "patch_score": 0.00038307905197143555,
+          "pretrained_score": 0.09598338603973389,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "0d0b1e4f87f23331e40246e47ee716285c8c97cd9594ba971112b335b2f4979b",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/051.JPG",
+          "sha256": "6b6c78513751314419209dffa03c21d693c0791f4e9ec92158addb73c1eca987",
+          "label": "anomaly",
+          "global_score": 0.00010776519775390625,
+          "patch_score": 0.0014955997467041016,
+          "pretrained_score": 0.12894248962402344,
+          "pretrained_top_patch_hits_annotation": true,
+          "mask_sha256": "053685db77de7b23636d3402153496b27eda4e56f840cf5cbfd22520ae6250d7",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/038.JPG",
+          "sha256": "5cdee635ac3e6b22b3518f58615d881fc2bf232dac5e9fe63fc11fb73bdfc08e",
+          "label": "anomaly",
+          "global_score": 0.00010371208190917969,
+          "patch_score": 0.0015839338302612305,
+          "pretrained_score": 0.064777672290802,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "30638df77e145d625ca407b5a87c025ce18bec971f18e1572bad6812c07b697f",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/076.JPG",
+          "sha256": "dc4ac3faa4555bb81c6389645b3dac6feceee097d243bb1a5f485f9eb40b3749",
+          "label": "anomaly",
+          "global_score": 6.121397018432617e-05,
+          "patch_score": 0.0014783143997192383,
+          "pretrained_score": 0.08269047737121582,
+          "pretrained_top_patch_hits_annotation": true,
+          "mask_sha256": "ca4c88666712797b2651d888cf9ef06c6a03a56705df0be1d492eaa95afc01a4",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/011.JPG",
+          "sha256": "bc67c9c2582c17a83b159af30264bee5589e217f033285fb755e22279ad45597",
+          "label": "anomaly",
+          "global_score": 2.5510787963867188e-05,
+          "patch_score": 0.001656949520111084,
+          "pretrained_score": 0.068867027759552,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "d598834f372d9d91ce00031616092c03d5b39ced57dfb2f54b29d16d7d270ae8",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/073.JPG",
+          "sha256": "6ee0716ab64fb9dcd670692e0cf7e9e2d705ba76978c8187ae4865b1ab7c4621",
+          "label": "anomaly",
+          "global_score": 5.996227264404297e-05,
+          "patch_score": 0.0008757114410400391,
+          "pretrained_score": 0.04441875219345093,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "ba7953e285720c4c4034447bb11396b91ef305daecc92a0d10b4ff9ccfa006c5",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/037.JPG",
+          "sha256": "33dc9a7d67391f49d3b3f82e492c850d339ed616320c31f439cdafd0e7538416",
+          "label": "anomaly",
+          "global_score": 0.00011301040649414062,
+          "patch_score": 0.002458810806274414,
+          "pretrained_score": 0.0542868971824646,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "885bc12ac43955dada937081e1e85f1d84085d31f8bb42b290391edc88b5d652",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/004.JPG",
+          "sha256": "c0ed8287db0248bde475a3dc858b83860f480c6e79bb988a4f0d258e9b08bb6c",
+          "label": "anomaly",
+          "global_score": 8.499622344970703e-05,
+          "patch_score": 0.0009467005729675293,
+          "pretrained_score": 0.05012404918670654,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "9367ecd99b7bbce0652720bf313dc6888bda59020e60605bd7b71d0e9b43ec37",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "fryum/Data/Images/Anomaly/019.JPG",
+          "sha256": "7e2c337a1ef165c8ae0fe5d3b5d8d295ee37285658424a61c6a1c33cda6b3b0d",
+          "label": "anomaly",
+          "global_score": 9.870529174804688e-05,
+          "patch_score": 0.0038390755653381348,
+          "pretrained_score": 0.1076284646987915,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "e3c78d8335a4be04d169ff81c0c6737e4de7240b7da5af800deaa4b41f031e42",
+          "top_patch_hits_annotation": false
+        }
+      ],
+      "errors": [],
+      "global_auc": 0.84375,
+      "patch_auc": 0.76953125,
+      "pretrained_auc": 0.671875
+    },
+    {
+      "category": "macaroni1",
+      "reference": [
+        {
+          "path": "macaroni1/Data/Images/Normal/0412.JPG",
+          "sha256": "7ef02694089baca327e81f47fa6577b53033160f80e23bb136f5c8c99a5a8811",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0055.JPG",
+          "sha256": "c629c33110b84966596d82d4d1bb7a1d2d177a912a8118818575896a7b55c742",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0843.JPG",
+          "sha256": "d76d775741d2f976920bdcd1922e60f68497382cd6735a41e66470115db377f3",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0330.JPG",
+          "sha256": "4cfb1e4fc1de6466131fa5696b2f6e28691fd3fdcf9c83c2556e1b362cf00e6f",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0384.JPG",
+          "sha256": "5dafd3162d54d103e7f3ebd45295145eae46540200985dc53a8d349acc69d22d",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0628.JPG",
+          "sha256": "a3e98846956100da6845bd6dcf71bf4369782a87b14901df0359995d9390bddf",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0131.JPG",
+          "sha256": "f2dacae41fc52b95db2e2f91151e1a153d046199bfbda89180b7d6a912390d4f",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0986.JPG",
+          "sha256": "2189cc13adbf4f33e640354221f9ba97b78756ff9264becc9ff23d0e8f820e9b",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0717.JPG",
+          "sha256": "660db9fa79b66cf327b1aa73ec5bceb4dbe11095e62289366031464b4511bdd8",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0422.JPG",
+          "sha256": "1c645caa200f5eb55f00d37dc5fece6c5f96956022b342d7db3fa0269a54dacf",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0673.JPG",
+          "sha256": "af97d4824a40f060e65a0c54b407301a536871acf3fd182e11dbecc36fcb8547",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0348.JPG",
+          "sha256": "74004b7f97b84f2519c03c0f2ebfee3235b6ccc4d01c76ab7b718fdb39220160",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0918.JPG",
+          "sha256": "f87c19c36fe4dc4634c43c4fa3aa4ece0ef781d57f3497c743170289381d1ea7",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0192.JPG",
+          "sha256": "c808e9155c9b2fad342954dcfa287f2d9ca51acaf75204cfd5c59c7f691f23d4",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0641.JPG",
+          "sha256": "2cc1ed521a1ce9134ec40c1b6f903806553cdfdca91684288108423885ed0737",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0778.JPG",
+          "sha256": "9a91c0f5f1db5067c5ff11197740c5fde5f1a9ab1f2a7b98c32a8113b41edcd7",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0198.JPG",
+          "sha256": "3c6344149f3c35a925ee6cfef071bf234c8da4a219ef5d2df161d5d2f4908060",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0173.JPG",
+          "sha256": "1a2c6c74ca0b2e59d5535dd0d9a1e5a6a605c294e4158033dcbc65dc559efc6f",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0989.JPG",
+          "sha256": "feb9b8b35daa48b694c5619e204927ff019d8d927bdffc1f93b353108d9ea6d0",
+          "label": "normal"
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0944.JPG",
+          "sha256": "9accca52e9bdd90b51e2d880c4996007cffccea96b29d17133cc7d87a066ddd9",
+          "label": "normal"
+        }
+      ],
+      "heldout": [
+        {
+          "path": "macaroni1/Data/Images/Normal/0011.JPG",
+          "sha256": "5031073e4913245b033b6910c4d85f5c16ae2cfbab374fa8dfeee3824523710a",
+          "label": "normal",
+          "global_score": 0.00020039081573486328,
+          "patch_score": 0.006979584693908691,
+          "pretrained_score": 0.10556936264038086
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0844.JPG",
+          "sha256": "2e8fe2ab1e6fc83e29c2b3144471f18d14ade7876f8c05071138ae9fa1a27efe",
+          "label": "normal",
+          "global_score": 3.165006637573242e-05,
+          "patch_score": 0.001397252082824707,
+          "pretrained_score": 0.08311283588409424
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0900.JPG",
+          "sha256": "02c7c6c2599e0c4e6339677b6c7cccabe0a708d3896c021712c6835d6d4c72f7",
+          "label": "normal",
+          "global_score": 4.9054622650146484e-05,
+          "patch_score": 0.00036221742630004883,
+          "pretrained_score": 0.09816539287567139
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0026.JPG",
+          "sha256": "1c1fbd1bd654e5bb253fb1f58dafb3467bfb934d7156e07ba2712095b3ce47e8",
+          "label": "normal",
+          "global_score": 0.0001620650291442871,
+          "patch_score": 0.005151152610778809,
+          "pretrained_score": 0.08014124631881714
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0518.JPG",
+          "sha256": "d82c91f73302438c85446219601494824e554857acd71327ade90e49fcf37f5b",
+          "label": "normal",
+          "global_score": 3.790855407714844e-05,
+          "patch_score": 0.0004323124885559082,
+          "pretrained_score": 0.06092017889022827
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0735.JPG",
+          "sha256": "9ca1ed02a751fe47806a42784605e03ef18063f6cfd10e42116a6d55b97037dc",
+          "label": "normal",
+          "global_score": 4.011392593383789e-05,
+          "patch_score": 0.0007466673851013184,
+          "pretrained_score": 0.07361257076263428
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0779.JPG",
+          "sha256": "4f25c9feb517f6a935709dba1bfb6e4d1c2ba1134a9bd0f500b87f02919071da",
+          "label": "normal",
+          "global_score": 3.2007694244384766e-05,
+          "patch_score": 0.0006299018859863281,
+          "pretrained_score": 0.06730067729949951
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0985.JPG",
+          "sha256": "389935da4244b1446092fc5393f0e61e8a0d050dd81e440ba0194331f50c9e00",
+          "label": "normal",
+          "global_score": 0.00010216236114501953,
+          "patch_score": 0.002057313919067383,
+          "pretrained_score": 0.0768049955368042
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0685.JPG",
+          "sha256": "8c954813247e632ccbe727ac118c415be9f39cb66234e9943f15dc14f4ca93be",
+          "label": "normal",
+          "global_score": 2.014636993408203e-05,
+          "patch_score": 0.0010682940483093262,
+          "pretrained_score": 0.07859683036804199
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0674.JPG",
+          "sha256": "724b233231149487eed8e85db020e63583ebc17926272bf7f6365fe903376e61",
+          "label": "normal",
+          "global_score": 2.86102294921875e-05,
+          "patch_score": 0.001015305519104004,
+          "pretrained_score": 0.061122775077819824
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0974.JPG",
+          "sha256": "359e4727bec6853a0b85e2a07d523b2c149e1c3c471c6039360f6e5f7afa1f65",
+          "label": "normal",
+          "global_score": 6.377696990966797e-05,
+          "patch_score": 0.0006603598594665527,
+          "pretrained_score": 0.08544653654098511
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0621.JPG",
+          "sha256": "5508f714332b44cdd9fe3461d8733da72103351f60bf473f7301de615fad500c",
+          "label": "normal",
+          "global_score": 0.00015866756439208984,
+          "patch_score": 0.0008674860000610352,
+          "pretrained_score": 0.12846314907073975
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0892.JPG",
+          "sha256": "b05a04b38babc18213f1c849f90640c2caf146e10f8bc9065dfb33d70aca1c87",
+          "label": "normal",
+          "global_score": 2.3365020751953125e-05,
+          "patch_score": 0.0006570816040039062,
+          "pretrained_score": 0.08209997415542603
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0796.JPG",
+          "sha256": "ad22167c9a1f7d0abe2a5d17a40441b383479d6a523b4e17fdcf08251d9a2920",
+          "label": "normal",
+          "global_score": 1.806020736694336e-05,
+          "patch_score": 0.0005983710289001465,
+          "pretrained_score": 0.0616755485534668
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0654.JPG",
+          "sha256": "d64c99f9745b1fe6efcc4b02af441b9e2bd4ab5d18237150f039eb3bcfb2ae11",
+          "label": "normal",
+          "global_score": 2.8908252716064453e-05,
+          "patch_score": 0.0005837678909301758,
+          "pretrained_score": 0.06782680749893188
+        },
+        {
+          "path": "macaroni1/Data/Images/Normal/0483.JPG",
+          "sha256": "7447c4b732bbd22738162c128907bb9a2d6471b1a94cceccc17a481261519f06",
+          "label": "normal",
+          "global_score": 3.504753112792969e-05,
+          "patch_score": 0.0004347562789916992,
+          "pretrained_score": 0.06640231609344482
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/028.JPG",
+          "sha256": "d83c71eaf4b15923ed632a73bf61f21c2e2a31b01405d3a9ea5c9b85588e12a1",
+          "label": "anomaly",
+          "global_score": 0.00013774633407592773,
+          "patch_score": 0.002101302146911621,
+          "pretrained_score": 0.07853782176971436,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "2297e2d1cd0fd7b88ae1b94c24410440ad8fac4b99e7107c6ca7c2b9bf792f90",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/080.JPG",
+          "sha256": "de5f6dc0675e69c4e04af0e4307f4c4c4154ac13673d6c6fe0d7e4dceec78de7",
+          "label": "anomaly",
+          "global_score": 0.00010371208190917969,
+          "patch_score": 0.0009900331497192383,
+          "pretrained_score": 0.1111760139465332,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "9dd927fe440606c72bf12387abdbd3b6b79924b19f83629bf5aa1187d0c9fd76",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/021.JPG",
+          "sha256": "25e758bf2a1a2eaac84921257496aff14b4fed54f80e5e6de3dbfdf468b42f33",
+          "label": "anomaly",
+          "global_score": 0.00015789270401000977,
+          "patch_score": 0.0020957589149475098,
+          "pretrained_score": 0.15938562154769897,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "7be55d3cedb42bb0ffc0b84c507637ee04e1f88578580301d928dd37453bef69",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/077.JPG",
+          "sha256": "280129c4f3842411f3ea52a197615c9083c6ad1be529eae4613c2d1090eda162",
+          "label": "anomaly",
+          "global_score": 0.0002224445343017578,
+          "patch_score": 0.001727283000946045,
+          "pretrained_score": 0.11280322074890137,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "87b349d631e8963522fce3033f72817705f17d40dfb3d5575fd54cf97ce38a4e",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/016.JPG",
+          "sha256": "204ee95464de30358989677585832c4c6ab88b85e4a785a6e37e56e57baf108e",
+          "label": "anomaly",
+          "global_score": 6.73532485961914e-05,
+          "patch_score": 0.0006238818168640137,
+          "pretrained_score": 0.07077604532241821,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "a01ba619d68fef32406817281a5046d4cbc08be85ddd45fec19cb24baf04ee5b",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/091.JPG",
+          "sha256": "7eace5a2fd5b57b63c61f2f9aab9a61694c9f667b5e9ca8c5a206d3d9852a848",
+          "label": "anomaly",
+          "global_score": 5.9545040130615234e-05,
+          "patch_score": 0.004245936870574951,
+          "pretrained_score": 0.11493217945098877,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "446fa505220336572335a40674abecf35d06b632c8c886aa9a2819181dc80003",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/024.JPG",
+          "sha256": "facbeb1f61f74301a4b9154c59f6c57f2797f73c754da1e2ee3356578f4518ad",
+          "label": "anomaly",
+          "global_score": 5.9664249420166016e-05,
+          "patch_score": 0.0008512139320373535,
+          "pretrained_score": 0.10444748401641846,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "282d0316783dd9eb3c386340efb2b8382593bb287e8de3c33a988b62e0a1a318",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/074.JPG",
+          "sha256": "3f0f5a7401ca54471802a1f97b5a2fbec12c7f3834357748dce5f217c78dd1a2",
+          "label": "anomaly",
+          "global_score": 2.6106834411621094e-05,
+          "patch_score": 0.0010377168655395508,
+          "pretrained_score": 0.10184335708618164,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "3c74a2795d2b64f0e67afde3ef06376fe14c4447775ea52608d260b857c7c170",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/062.JPG",
+          "sha256": "d0a7e12ba5c9a44a9043482462683bba9129095b4fd0ae6b92236ed174093986",
+          "label": "anomaly",
+          "global_score": 4.0590763092041016e-05,
+          "patch_score": 0.0009766221046447754,
+          "pretrained_score": 0.11720526218414307,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "015fccbcffa4e3921897e25b485a0b97f89c75f4308315874cf0b3a911a7f9bd",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/064.JPG",
+          "sha256": "7d548a83e5c482c7e7e715833d7802ec56a3c1c523b2ce8c9ecc1054dfaae6ce",
+          "label": "anomaly",
+          "global_score": 2.6345252990722656e-05,
+          "patch_score": 0.0004126429557800293,
+          "pretrained_score": 0.09958118200302124,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "83e9d3840fec4e09a2856e96acc1280e0306a02015fd65a2d2fc94d6c1419f3b",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/001.JPG",
+          "sha256": "ea2ceb1add4fdc31fb0fd25818bf0b7ea663ca9242dd00b4fd182a34c2664186",
+          "label": "anomaly",
+          "global_score": 8.14199447631836e-05,
+          "patch_score": 0.0020245909690856934,
+          "pretrained_score": 0.0869603157043457,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "cd38cf2c62bfb230fc48733758a62070257c488299f5ee9fe51a2333dbf0fe03",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/058.JPG",
+          "sha256": "9c7a681e1154e5312cf0625ade0ab331fb3c45e194f5f22f32493d04c4301ec8",
+          "label": "anomaly",
+          "global_score": 0.00010442733764648438,
+          "patch_score": 0.0008466839790344238,
+          "pretrained_score": 0.07206028699874878,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "ff1db1855573ad707a504629b0365c9489724306fc0f1b30a27ffd1038758392",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/071.JPG",
+          "sha256": "2b05a04f9896cd5b5dff9ae758fc548ebe59da00abe3b1909f54de7fc90d52b7",
+          "label": "anomaly",
+          "global_score": 8.52346420288086e-06,
+          "patch_score": 0.0006321072578430176,
+          "pretrained_score": 0.0627983808517456,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "22c629a9bba37cd6d9b16cce85a3b07683b3c0a0dbe04d9c1c3f42fe45670636",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/010.JPG",
+          "sha256": "c9b188e0d18a2c51cbf1e55b32b1a7f26e60af14480ebe0a037c35cf7c029488",
+          "label": "anomaly",
+          "global_score": 4.7326087951660156e-05,
+          "patch_score": 0.0017392635345458984,
+          "pretrained_score": 0.06397020816802979,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "0cd3b202a3ecb5b8cf022c83b84fa065e284e8df6ddf82549f71c164d9e21b82",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/012.JPG",
+          "sha256": "b2774446412a0c2336a6cddf7c327db417d6949ab7f8fb662ae60ec6429b3c31",
+          "label": "anomaly",
+          "global_score": 5.7816505432128906e-05,
+          "patch_score": 0.0018861889839172363,
+          "pretrained_score": 0.07917076349258423,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "6f7ca0e9369134c19e9288e433b7da3b323141861f5164a8091799abff8fe6fa",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "macaroni1/Data/Images/Anomaly/035.JPG",
+          "sha256": "3f2787c4d4c600fc31685088d6072dbfe3dfac70e573cc381009669152376d61",
+          "label": "anomaly",
+          "global_score": 8.0108642578125e-05,
+          "patch_score": 0.002757549285888672,
+          "pretrained_score": 0.11787617206573486,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "8788d6336ef1bfb6422b96b8817747cbfc05261c5ee31a434b0c4366a37755c3",
+          "top_patch_hits_annotation": false
+        }
+      ],
+      "errors": [],
+      "global_auc": 0.63671875,
+      "patch_auc": 0.66015625,
+      "pretrained_auc": 0.70703125
+    },
+    {
+      "category": "pcb2",
+      "reference": [
+        {
+          "path": "pcb2/Data/Images/Normal/0219.JPG",
+          "sha256": "574faf4dc8522d053971d1258796d8959d8218847ea22ede44f5ab66ec366a4d",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0809.JPG",
+          "sha256": "b496322eb656fb6ed1bb123d121111ec08f4916b099c3c50bf7cae28ce9d5f07",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0106.JPG",
+          "sha256": "684499402413ffeb333ccae4fe749c884ddda9fb5a6ea6941f1e54b51e7bc0b1",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0133.JPG",
+          "sha256": "984ab59cb2265fd66cc014f0de2f859dd6ea4097abaca217017d14a7c8f05a53",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0142.JPG",
+          "sha256": "f15e15ef104ac9714f7d4b713b15029ec24dd2acccba9afef514f15b4573a4f0",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0183.JPG",
+          "sha256": "eae4429cdf48d830d81289e084b6082cb3a8fb968486ec84f0e88d86c6609004",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0182.JPG",
+          "sha256": "51c897657693c125706ae1479136eee409d1b96f250c4796cbdc4672583935d0",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0675.JPG",
+          "sha256": "e11a8ef5a6a63e8e725d5e0f0e2bb60ba5d1fe493fddf85d7498eb7877262bd4",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0884.JPG",
+          "sha256": "79ca8fce9a0fc38ce1ffc005e89e9a05396bff2e1d76d756442fd857b7561674",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0959.JPG",
+          "sha256": "f71976b65b070f8fde6202bfb604180af271d3d9946526f7d2345f27eb8cbf5a",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0250.JPG",
+          "sha256": "9ef4ff2840e153014fa53322d52f2bbdd1992fe49b55852e3f424df475dd05a7",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0711.JPG",
+          "sha256": "15d97048da634d4c7dd1615cb330b4ed527d5c872a2a29bae0cb1aedc2c5b405",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0351.JPG",
+          "sha256": "7723189c16461740f93ce94412565a38fa7cffd4e7aaca587eb34ae68d6b92e8",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0155.JPG",
+          "sha256": "c0a764778863e348ab5d25caf0f800db43cd8d0531d08a3cf770d0832b602eaa",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0612.JPG",
+          "sha256": "d9b007f48b63ee9b55cbd1683c7453305ca2d2f1f950968fbe79fb2efac74f41",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0004.JPG",
+          "sha256": "f073db8a203a092a5b31c47c66036db689288145a29c9e7b4f789ddedaa9c9de",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0062.JPG",
+          "sha256": "0252a41d1cfc4c2876f15cf967562e0f16b857fedc99dbf98c2d4f539146f69b",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0361.JPG",
+          "sha256": "61a67bf6aa4eb22066aad722a8781f147db4eaa056666779d1d57cf96c349cb9",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0280.JPG",
+          "sha256": "14014c769c4ca7c538b890878c9548d18af9728b28dd6d517d37c67a9ccfe1fa",
+          "label": "normal"
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0499.JPG",
+          "sha256": "cc4927286660346bc5dae486a28a57ab378c4b9546678a2a3ff4fe4ed7569417",
+          "label": "normal"
+        }
+      ],
+      "heldout": [
+        {
+          "path": "pcb2/Data/Images/Normal/0174.JPG",
+          "sha256": "9681ac69a50f7af3417d5e7c71bb5eed89a2f49f53eb88ec36bac4c052376a41",
+          "label": "normal",
+          "global_score": 2.002716064453125e-05,
+          "patch_score": 0.0009552240371704102,
+          "pretrained_score": 0.07022261619567871
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0178.JPG",
+          "sha256": "770182b3497e3dcf610a1a32bc1e63d32af91384a6e29cde07e5b7236c054714",
+          "label": "normal",
+          "global_score": 5.59687614440918e-05,
+          "patch_score": 0.0038069486618041992,
+          "pretrained_score": 0.10455513000488281
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0237.JPG",
+          "sha256": "05533046d6431dbc2133777fa15111a87f4095b0da1a2dc6cd39c1a78914b979",
+          "label": "normal",
+          "global_score": 1.2159347534179688e-05,
+          "patch_score": 0.0014363527297973633,
+          "pretrained_score": 0.07084643840789795
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0631.JPG",
+          "sha256": "1e56f4e9d4ac43f590d76dc1a2224ec5735139a720b0b8777c2ae7d2c063c884",
+          "label": "normal",
+          "global_score": 3.600120544433594e-05,
+          "patch_score": 0.001094043254852295,
+          "pretrained_score": 0.06168317794799805
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0377.JPG",
+          "sha256": "a7850e882f7ac12db40bc8aeb0a8c69a5fd95dff93a300cf8255fa6b6f48541e",
+          "label": "normal",
+          "global_score": 1.8596649169921875e-05,
+          "patch_score": 0.0013508200645446777,
+          "pretrained_score": 0.10901236534118652
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0569.JPG",
+          "sha256": "c57e2d5ff9c7a872e22d9661f9e73aa49589f3fa9729180e64a71beb04f9cf6b",
+          "label": "normal",
+          "global_score": 1.7523765563964844e-05,
+          "patch_score": 0.0006352663040161133,
+          "pretrained_score": 0.0530322790145874
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0479.JPG",
+          "sha256": "220b0e737ec10fea648d06e2633c661f8949ffdd643853d37b3d7879738b07b6",
+          "label": "normal",
+          "global_score": 4.4465065002441406e-05,
+          "patch_score": 0.002885103225708008,
+          "pretrained_score": 0.07337838411331177
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0168.JPG",
+          "sha256": "540eea0bae38a0b6328052871951f26774f75f83269ea123e4a4e1da17352e73",
+          "label": "normal",
+          "global_score": 1.8477439880371094e-05,
+          "patch_score": 0.0005462169647216797,
+          "pretrained_score": 0.05020248889923096
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0520.JPG",
+          "sha256": "461b5e4fa2f32deeb3ccf29f6f088504f8e90a95b55c0be727785d9f99c28e32",
+          "label": "normal",
+          "global_score": 6.794929504394531e-06,
+          "patch_score": 0.00282895565032959,
+          "pretrained_score": 0.07322084903717041
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0011.JPG",
+          "sha256": "d2e925aba355079bbb108322e64efcb9db5f68bca3d0763d3b1b2fd95706fbe6",
+          "label": "normal",
+          "global_score": 3.600120544433594e-05,
+          "patch_score": 0.0031354427337646484,
+          "pretrained_score": 0.2322862148284912
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0483.JPG",
+          "sha256": "938ba3eb556def17dda6c22f6ea6d7e1567dd25633d584ba7d0a19b6c1a952ea",
+          "label": "normal",
+          "global_score": 8.225440979003906e-06,
+          "patch_score": 0.0008462667465209961,
+          "pretrained_score": 0.07648420333862305
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0619.JPG",
+          "sha256": "19713791ae5a513d9a87cb5cc996060f0b128700ef8fae9f62691837c81775c3",
+          "label": "normal",
+          "global_score": 4.398822784423828e-05,
+          "patch_score": 0.0018121004104614258,
+          "pretrained_score": 0.05732208490371704
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0688.JPG",
+          "sha256": "413424850fc9c2b54037fde5bbacce499464a682b5e9b89dda98e29982b86bd5",
+          "label": "normal",
+          "global_score": 2.7060508728027344e-05,
+          "patch_score": 0.003141343593597412,
+          "pretrained_score": 0.0978119969367981
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0046.JPG",
+          "sha256": "3fbe55fba6721ae30a664817a10ae8f4c410b62ecabe70ad3abd4dc0e06ba27d",
+          "label": "normal",
+          "global_score": 7.462501525878906e-05,
+          "patch_score": 0.00253903865814209,
+          "pretrained_score": 0.07758253812789917
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0800.JPG",
+          "sha256": "2d3807ccd0409ff157f78259d091829481a4836b26a86afa9c6134a425c588b5",
+          "label": "normal",
+          "global_score": 0.00012421607971191406,
+          "patch_score": 0.005234241485595703,
+          "pretrained_score": 0.06574815511703491
+        },
+        {
+          "path": "pcb2/Data/Images/Normal/0940.JPG",
+          "sha256": "12ed9899e65db98ecc1adc4a5d5fa179fc1fe4fbed5f77ff5177ae403b959b74",
+          "label": "normal",
+          "global_score": 4.1365623474121094e-05,
+          "patch_score": 0.0011232495307922363,
+          "pretrained_score": 0.07433176040649414
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/028.JPG",
+          "sha256": "489e688c69ed7811ec54aa4de9ba2bb84505b86771fc24b6cd625e8e393c8784",
+          "label": "anomaly",
+          "global_score": 0.0005614757537841797,
+          "patch_score": 0.0025481581687927246,
+          "pretrained_score": 0.08147066831588745,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "28f1f1d1b005e3557370e19a535aa078884e3ffbce0d84828387468334e64f86",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/071.JPG",
+          "sha256": "35d60f91ca3b0a641650c3ef6c4cdd7423a52f78b1dfc3e78482feec07ba3428",
+          "label": "anomaly",
+          "global_score": 0.00030428171157836914,
+          "patch_score": 0.004528522491455078,
+          "pretrained_score": 0.10326987504959106,
+          "pretrained_top_patch_hits_annotation": true,
+          "mask_sha256": "4b991fb9f93480da26cb1f313a8c666f9bcd6a479dea1342148dff8ffd70bd53",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/092.JPG",
+          "sha256": "ae5d8f1c2120b1d5f4c8f6244a97c218463dd0beaa684e5d91f454f6ae980f95",
+          "label": "anomaly",
+          "global_score": 5.2094459533691406e-05,
+          "patch_score": 0.0015479326248168945,
+          "pretrained_score": 0.09666919708251953,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "29c69c0280fbd7825c7ef5bf960156c9cb6f584592f835f5201957b375d0fcde",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/084.JPG",
+          "sha256": "989f1ee5016dbad390a1890b933fdb8ee062f72f5b5b06ad6e57ab922f8b9568",
+          "label": "anomaly",
+          "global_score": 3.7789344787597656e-05,
+          "patch_score": 0.0023425817489624023,
+          "pretrained_score": 0.08478230237960815,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "fcc0cc749d0a05eceabdd9d578522734e85f8b489a43164e34a2bfa0ae784e70",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/047.JPG",
+          "sha256": "1be7809506f2372505d7506c47502f75ec9ba094e306c9d394a067b368c6a8e3",
+          "label": "anomaly",
+          "global_score": 0.0004900693893432617,
+          "patch_score": 0.0012159943580627441,
+          "pretrained_score": 0.35277247428894043,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "a59499edb9319a8759d22bcde2547f63a118a816f1e708b3a1bde5104387b5dc",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/096.JPG",
+          "sha256": "3643f82077c841eb618d3915f5cc33cfd533ec441af3b39237ebb37ba2d9bd39",
+          "label": "anomaly",
+          "global_score": 5.1081180572509766e-05,
+          "patch_score": 0.0011748671531677246,
+          "pretrained_score": 0.08377736806869507,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "1fc7e1c8bf42e9a66db430f0a0a4abb8b42b1f981b2ff9c32176e8adfe60ad66",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/029.JPG",
+          "sha256": "4e39e6046d6bf1aade782ad64342e8972a9a9d4bc1a160b4c7ac7f1ff0164d47",
+          "label": "anomaly",
+          "global_score": 0.00030285120010375977,
+          "patch_score": 0.001442551612854004,
+          "pretrained_score": 0.06567025184631348,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "507258f074913fcbc452850e21f12a416f54ea8c5152b0b66c5b7df831a58caf",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/041.JPG",
+          "sha256": "170b7c294b54dd223492b3a60e5e5efd23fd84aaa1e1e5f276051b101e32dd26",
+          "label": "anomaly",
+          "global_score": 0.0002599954605102539,
+          "patch_score": 0.002657175064086914,
+          "pretrained_score": 0.3769259452819824,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "556a1ca7e540ec74133ebd807e660b2ca82d70fbce61bd18dc05178928445f0f",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/026.JPG",
+          "sha256": "e505c38ca03978ffa64150a707bcd392669810fbe99e86ceafef0c5e976d7486",
+          "label": "anomaly",
+          "global_score": 0.0003342628479003906,
+          "patch_score": 0.0018437504768371582,
+          "pretrained_score": 0.1729649305343628,
+          "pretrained_top_patch_hits_annotation": true,
+          "mask_sha256": "493434cb9d24a0d884dd8609f08bd09a3c6881b198678e5820ff22c4a7f2be0d",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/018.JPG",
+          "sha256": "1e1341c30443a9ff5c24589f9b83dfc723009fb9004b9db0924be25ee619cba8",
+          "label": "anomaly",
+          "global_score": 0.00028771162033081055,
+          "patch_score": 0.0029050111770629883,
+          "pretrained_score": 0.39939212799072266,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "eefe49539bc04e7a83a59809cb781237b2ce40fecf234ecce981cd4b5628d0b0",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/043.JPG",
+          "sha256": "d66a748ed43f099f0f31ebdf2d502e3cca10c506e184a1a5290791edf0d2facf",
+          "label": "anomaly",
+          "global_score": 0.0004839897155761719,
+          "patch_score": 0.0030813217163085938,
+          "pretrained_score": 0.08820140361785889,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "c73e5ffd1c0cb76111e94b07a477cc2e2c6395fe201593665799fe63f6bba066",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/094.JPG",
+          "sha256": "50ce6bfc29c44835997be18c08f51e91bac4f2919656fa814df6128f6b9e9a25",
+          "label": "anomaly",
+          "global_score": 3.796815872192383e-05,
+          "patch_score": 0.002469301223754883,
+          "pretrained_score": 0.1075822114944458,
+          "pretrained_top_patch_hits_annotation": true,
+          "mask_sha256": "c971b33fc2a9d5c08cf9e996ea4b9fa468aa23e7b818c068c18988cd93260321",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/097.JPG",
+          "sha256": "0db2cf5dff69bb45fd02578ba70d0ead6e79152a3ee418f712390b6c3b46a13b",
+          "label": "anomaly",
+          "global_score": 0.00010508298873901367,
+          "patch_score": 0.002676725387573242,
+          "pretrained_score": 0.0883682370185852,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "850c56e54e93d989caf8f0afb31d503c17c86a39b19a5139f00c0a09c46f9083",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/053.JPG",
+          "sha256": "35d6f7af17b204eeebe6337e73e33483165e89431960a0fa3ac71bdab215ed3d",
+          "label": "anomaly",
+          "global_score": 0.0001431107521057129,
+          "patch_score": 0.0020087361335754395,
+          "pretrained_score": 0.06359505653381348,
+          "pretrained_top_patch_hits_annotation": true,
+          "mask_sha256": "5354ee808e7dccda892378360bb093758e76566e7999b3ac5428058eb701e937",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/075.JPG",
+          "sha256": "8b41fc389d47b91864fd7c890278d829b1473bbd47f7f9991074c64e968bcd46",
+          "label": "anomaly",
+          "global_score": 0.00025844573974609375,
+          "patch_score": 0.00241696834564209,
+          "pretrained_score": 0.09659099578857422,
+          "pretrained_top_patch_hits_annotation": true,
+          "mask_sha256": "2664cda3ee9de64f9b774b907a27361f3fcce84b77aa32531fcff94d5af6f1cf",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb2/Data/Images/Anomaly/014.JPG",
+          "sha256": "060031a92242246b4a8897346c9ee67831e2d0579b2855af7d4bfbda54e15e7c",
+          "label": "anomaly",
+          "global_score": 9.512901306152344e-05,
+          "patch_score": 0.0008199214935302734,
+          "pretrained_score": 0.17833328247070312,
+          "pretrained_top_patch_hits_annotation": false,
+          "mask_sha256": "27c717f7a83190466a4c8867a7e3da1792d5fffd4ecba554a484086c7a76ca7f",
+          "top_patch_hits_annotation": false
+        }
+      ],
+      "errors": [],
+      "global_auc": 0.921875,
+      "patch_auc": 0.5625,
+      "pretrained_auc": 0.76953125
+    }
+  ],
+  "forensics": {},
+  "errors": {},
+  "mode": "pretrained",
+  "numpy": "2.1.3",
+  "resnet18": {
+    "source": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "weights_bytes": 46830571,
+    "torch": "2.11.0+cpu",
+    "torchvision": "0.26.0+cpu",
+    "extractor": "112x112 RGB resized, ImageNet normalized, layer3, 7x7"
+  },
+  "elapsed_s": 98.41677300500004
+}

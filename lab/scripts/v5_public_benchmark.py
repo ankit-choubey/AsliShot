@@ -61,7 +61,7 @@ def patch_vectors(image):
     return np.column_stack([local, np.full(len(local), .1)])
 
 
-def visa(report, cache, *, categories=("candle", "capsules", "pcb1"), pretrained=None):
+def visa(report, cache, *, categories=("candle", "capsules", "pcb1"), pretrained=None, ensemble=False):
     from aslishot_lab.v5.anomaly import nearest_normal_distance
 
     rows = list(csv.DictReader(get(VISA + "split_csv/1cls.csv", 4000000).decode().splitlines()))
@@ -75,6 +75,9 @@ def visa(report, cache, *, categories=("candle", "capsules", "pcb1"), pretrained
         report.append(case)
         banks = []
         pretrained_banks = []
+        global_banks = []
+        learned_globals = []
+        scales = None
         for row in normal + heldout:
             try:
                 image, digest = image_from(VISA, row["image"])
@@ -88,8 +91,10 @@ def visa(report, cache, *, categories=("candle", "capsules", "pcb1"), pretrained
                 if is_ref:
                     case["reference"].append(item)
                     banks.append(vectors)
+                    global_banks.append(vectors.mean(axis=0))
                     if learned is not None:
                         pretrained_banks.append(learned)
+                        learned_globals.append(learned.mean(axis=0))
                 elif banks:
                     item["global_score"] = float(nearest_normal_distance(np.asarray(banks).mean(axis=1), vectors.mean(axis=0)[None])[0])
                     distances = nearest_normal_distance(np.concatenate(banks), vectors)
@@ -97,6 +102,23 @@ def visa(report, cache, *, categories=("candle", "capsules", "pcb1"), pretrained
                     if learned is not None:
                         learned_distances = nearest_normal_distance(np.concatenate(pretrained_banks), learned)
                         item["pretrained_score"] = float(learned_distances.max())
+                        if ensemble:
+                            if scales is None:
+                                if len(global_banks) < 2:
+                                    raise ValueError("Need at least two normal references")
+                                scales = []
+                                for bank in (np.asarray(global_banks), np.asarray(learned_globals)):
+                                    loo = np.array([nearest_normal_distance(
+                                        np.delete(bank, i, axis=0), row[None],
+                                    )[0] for i, row in enumerate(bank)])
+                                    center = np.median(loo)
+                                    scales.append((center, max(float(np.quantile(loo,.9)-center), .001)))
+                            learned_global = float(nearest_normal_distance(np.asarray(learned_globals), learned.mean(axis=0)[None])[0])
+                            item["pretrained_global_score"] = learned_global
+                            item["ensemble_score"] = float(np.mean([
+                                (score - center)/scale for score,(center,scale) in
+                                zip((item["global_score"], learned_global), scales)
+                            ]))
                     if row["mask"]:
                         mask, mask_hash = image_from(VISA, row["mask"], mode="L")
                         grid = np.asarray(mask.resize((112,112), Image.Resampling.NEAREST)) > 0
@@ -115,10 +137,13 @@ def visa(report, cache, *, categories=("candle", "capsules", "pcb1"), pretrained
             case["patch_auc"] = auc([item["patch_score"] for item in measured], labels)
             if pretrained is not None:
                 case["pretrained_auc"] = auc([item["pretrained_score"] for item in measured], labels)
+            if ensemble:
+                case["pretrained_global_auc"] = auc([item["pretrained_global_score"] for item in measured], labels)
+                case["ensemble_auc"] = auc([item["ensemble_score"] for item in measured], labels)
 
 
 
-def pretrained_visa(report):
+def pretrained_visa(report, *, ensemble=False):
     import torch
     import torchvision
     from torchvision.models import ResNet18_Weights, resnet18
@@ -127,7 +152,7 @@ def pretrained_visa(report):
     weights = ResNet18_Weights.IMAGENET1K_V1
     raw = get(weights.url, 50_000_000)
     digest = sha(raw)
-    if not digest.startswith("f37072fd"):
+    if digest != "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec":
         raise ValueError("Unexpected resnet18 checkpoint")
     model = resnet18(weights=None)
     model.load_state_dict(torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True))
@@ -145,7 +170,8 @@ def pretrained_visa(report):
     report["resnet18"] = {"source": weights.url, "sha256": digest, "weights_bytes": len(raw),
                           "torch": torch.__version__, "torchvision": torchvision.__version__,
                           "extractor": "112x112 RGB resized, ImageNet normalized, layer3, 7x7"}
-    visa(report["visa"], set(), categories=("fryum", "macaroni1", "pcb2"), pretrained=encode)
+    categories = ("cashew", "macaroni2", "pcb3") if ensemble else ("fryum", "macaroni1", "pcb2")
+    visa(report["visa"], set(), categories=categories, pretrained=encode, ensemble=ensemble)
 
 def forensics(report):
     import onnxruntime as ort
@@ -213,7 +239,7 @@ def main():
     mode = os.getenv("ASLISHOT_BENCHMARK_MODE", "initial")
     report["mode"] = mode
     report["numpy"] = np.__version__
-    tasks = (("pretrained_visa", lambda: pretrained_visa(report)),) if mode == "pretrained" else (
+    tasks = (("pretrained_visa", lambda: pretrained_visa(report, ensemble=mode == "ensemble")),) if mode in ("pretrained", "ensemble") else (
         ("visa", lambda: visa(report["visa"], set())), ("forensics", lambda: forensics(report["forensics"])),
     )
     for name, task in tasks:
