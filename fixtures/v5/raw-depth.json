@@ -1,0 +1,8 @@
+[
+  {"frame":10,"depth":10,"confidence":10,"prior":9,"mask":[255,255,255,255],"coverage":0.5,"reason":"DEPTH_MEASURED","target":4,"accepted":2,"median":16800.0},
+  {"frame":10,"depth":10,"confidence":10,"prior":9,"mask":[255,255,255,255],"coverage":0.75,"reason":"INSUFFICIENT_DEPTH","target":4,"accepted":2,"median":null},
+  {"frame":10,"depth":9,"confidence":9,"prior":8,"mask":[255,255,255,255],"coverage":0.5,"reason":"DEPTH_NOT_FRESH_OR_ALIGNED","target":0,"accepted":0,"median":null},
+  {"frame":10,"depth":10,"confidence":9,"prior":8,"mask":[255,255,255,255],"coverage":0.5,"reason":"DEPTH_NOT_FRESH_OR_ALIGNED","target":0,"accepted":0,"median":null},
+  {"frame":10,"depth":10,"confidence":10,"prior":10,"mask":[255,255,255,255],"coverage":0.5,"reason":"DEPTH_NOT_FRESH_OR_ALIGNED","target":0,"accepted":0,"median":null},
+  {"frame":10,"depth":10,"confidence":10,"prior":null,"mask":[0,0,0,0],"coverage":0.5,"reason":"EMPTY_TARGET","target":0,"accepted":0,"median":null}
+]
