@@ -1,0 +1,332 @@
+[
+  {
+    "category": "DAMAGE",
+    "gap": "OVERVIEW",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "OVERVIEW"
+    ],
+    "completed_actions": [],
+    "expected": "OVERVIEW"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "DETAIL",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "DAMAGE_CLOSEUP"
+    ],
+    "completed_actions": [],
+    "expected": "DAMAGE_CLOSEUP"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "ATTACHMENT",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "ATTACHMENT_POINT"
+    ],
+    "completed_actions": [],
+    "expected": "ATTACHMENT_POINT"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "BOUNDARY",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "SEAL_OR_BOUNDARY"
+    ],
+    "completed_actions": [],
+    "expected": "SEAL_OR_BOUNDARY"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "LABEL",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "LABEL"
+    ],
+    "completed_actions": [],
+    "expected": "LABEL"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "ANGLE",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "ALTERNATE_ANGLE"
+    ],
+    "completed_actions": [],
+    "expected": "ALTERNATE_ANGLE"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "MOTION",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "MOVE_SIDEWAYS"
+    ],
+    "completed_actions": [],
+    "expected": "MOVE_SIDEWAYS"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "BLUR",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "HOLD_STEADY"
+    ],
+    "completed_actions": [],
+    "expected": "HOLD_STEADY"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "SCALE",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "MOVE_CLOSER"
+    ],
+    "completed_actions": [],
+    "expected": "MOVE_CLOSER"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "REFERENCE",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "SELECT_REFERENCE"
+    ],
+    "completed_actions": [],
+    "expected": "SELECT_REFERENCE"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "EXPECTED_PART",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "COMPARE_EXPECTED_PART"
+    ],
+    "completed_actions": [],
+    "expected": "COMPARE_EXPECTED_PART"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "DETAIL",
+    "integrity_invalid": true,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "DAMAGE_CLOSEUP"
+    ],
+    "completed_actions": [],
+    "expected": "MANUAL_REVIEW"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "DETAIL",
+    "integrity_invalid": false,
+    "product_mismatch": true,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "DAMAGE_CLOSEUP"
+    ],
+    "completed_actions": [],
+    "expected": "MANUAL_REVIEW"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "DETAIL",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": false,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "DAMAGE_CLOSEUP"
+    ],
+    "completed_actions": [],
+    "expected": "MANUAL_REVIEW"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "DETAIL",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": false,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "DAMAGE_CLOSEUP"
+    ],
+    "completed_actions": [],
+    "expected": "MANUAL_REVIEW"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "DETAIL",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 0,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "DAMAGE_CLOSEUP"
+    ],
+    "completed_actions": [],
+    "expected": "MANUAL_REVIEW"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "DETAIL",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 0,
+    "available_actions": [
+      "DAMAGE_CLOSEUP"
+    ],
+    "completed_actions": [],
+    "expected": "MANUAL_REVIEW"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "DETAIL",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [],
+    "completed_actions": [],
+    "expected": "MANUAL_REVIEW"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "DETAIL",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "DAMAGE_CLOSEUP"
+    ],
+    "completed_actions": [
+      "DAMAGE_CLOSEUP"
+    ],
+    "expected": "MANUAL_REVIEW"
+  },
+  {
+    "category": "WRONG_ITEM",
+    "gap": "DETAIL",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "DAMAGE_CLOSEUP"
+    ],
+    "completed_actions": [],
+    "expected": "MANUAL_REVIEW"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "NONE",
+    "integrity_invalid": false,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "DAMAGE_CLOSEUP"
+    ],
+    "completed_actions": [],
+    "expected": "FINISH"
+  },
+  {
+    "category": "DAMAGE",
+    "gap": "NONE",
+    "integrity_invalid": true,
+    "product_mismatch": false,
+    "capture_consented": true,
+    "safe_to_capture": true,
+    "remaining_attempts": 1,
+    "remaining_millis": 4000,
+    "available_actions": [
+      "DAMAGE_CLOSEUP"
+    ],
+    "completed_actions": [],
+    "expected": "MANUAL_REVIEW"
+  }
+]
