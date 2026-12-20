@@ -13,12 +13,13 @@ import org.junit.Test
 
 class AiReviewTest {
     private fun match(answer: String) = AiPrompts.parse("sole torn", answer).match
+    private fun item(answer: String) = AiPrompts.parse("white one arrived", answer, ClaimKind.WRONG_ITEM)
 
-    @Test fun readsTheTwoLinesEvenWithMarkdownAround() {
-        val review = AiPrompts.parse("sole torn", "**SEEN:** A white shoe on a table. No tear is visible.\n**MATCH:** NO")
+    @Test fun readsTheLinesEvenWithMarkdownAround() {
+        val review = AiPrompts.parse("sole torn", "**DAMAGE:** NO\n**SEEN:** A white shoe on a table. No tear is visible.\n**MATCH:** NO")
         assertEquals(ComplaintMatch.NO, review.match)
         assertEquals("A white shoe on a table. No tear is visible.", review.seen)
-        assertEquals(ComplaintMatch.YES, match("seen: a torn sole\nmatch: yes."))
+        assertEquals(ComplaintMatch.YES, match("damage: yes\nseen: a torn sole\nmatch: yes."))
     }
 
     @Test fun anythingElseIsUnclearNotAGuess() {
@@ -42,7 +43,7 @@ class AiReviewTest {
     }
 
     @Test fun aDifferentItemSupportsAWrongItemComplaint() {
-        fun review(same: String) = AiPrompts.parse("white one arrived", "SEEN: White sneaker\nSAME: $same")
+        fun review(same: String) = item("SEEN: White sneaker\nSAME: $same")
         assertEquals(ComplaintMatch.YES, review("NO").match)
         assertEquals("The AI sees a different item or colour from the order", review("NO").headline())
         assertEquals(ComplaintMatch.NO, review("YES").match)
@@ -60,8 +61,35 @@ class AiReviewTest {
         assertEquals("The AI could not tell if it is damaged", headline("maybe", "YES"))
     }
 
-    @Test fun answersWithoutADamageLineKeepTheComplaintHeadline() {
-        val review = AiPrompts.parse("white one arrived", "SEEN: a white shoe\nMATCH: YES")
+    @Test fun noDamageThatStillMatchesTheComplaintIsUnclear() {
+        val review = AiPrompts.parse("broken", "DAMAGE: NO\nSEEN: an intact cup\nMATCH: YES")
+        assertEquals(ComplaintMatch.UNCLEAR, review.damage)
+        assertEquals(ComplaintMatch.UNCLEAR, review.match)
+    }
+
+    @Test fun missingRepeatedOrUnaskedLinesAreUnclear() {
+        listOf(
+            "SEEN: a cup\nMATCH: YES",
+            "DAMAGE: YES\nSEEN: a cup",
+            "DAMAGE: YES\nMATCH: YES",
+            "DAMAGE: YES\nDAMAGE: NO\nSEEN: a cup\nMATCH: YES",
+            "DAMAGE: YES\nSEEN: a cup\nMATCH: YES\nSAME: NO",
+        ).forEach {
+            val review = AiPrompts.parse("broken", it)
+            assertEquals(it, ComplaintMatch.UNCLEAR, review.damage)
+            assertEquals(it, ComplaintMatch.UNCLEAR, review.match)
+            assertEquals(it, null, review.same)
+        }
+        listOf("SEEN: a shoe", "SEEN: a shoe\nSAME: NO\nSAME: YES", "SEEN: a shoe\nSAME: NO\nDAMAGE: YES").forEach {
+            assertEquals(it, ComplaintMatch.UNCLEAR, item(it).same)
+            assertEquals(it, ComplaintMatch.UNCLEAR, item(it).match)
+            assertEquals(it, null, item(it).damage)
+        }
+    }
+
+    @Test fun olderSavedReadingsWithoutADamageAnswerStillOpen() {
+        val old = """{"complaint":"white one arrived","match":"YES","seen":"a white shoe","model":"m"}"""
+        val review = AiReview.parse(old.toByteArray())
         assertEquals(null, review.damage)
         assertEquals("The photo appears to show the complaint", review.headline())
     }

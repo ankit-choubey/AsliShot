@@ -73,4 +73,7 @@ class VerdictRulesTest {
         assertTrue("fake" !in words && "fraud" !in words && "%" !in words)
         assertTrue(Verdict.NOTE.contains("Experimental"))
     }
+
+    @Test fun aPassDescribesWhatWasMeasuredNotAClearance() =
+        assertEquals("Depth seen, torch test measured", VerdictRules.decide(listOf(responds, depth, moved)).title)
 }

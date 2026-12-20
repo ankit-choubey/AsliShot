@@ -55,7 +55,7 @@ object VerdictRules {
             flat && responds -> suspicious("The item looks flat. It may be a printed photo, or an item that really is flat.")
             flat -> suspicious("The item looks flat and the torch test could not be measured.")
             depth && light != null -> Verdict(
-                VerdictLevel.NO_ISSUES, "Real object check passed",
+                VerdictLevel.NO_ISSUES, "Depth seen, torch test measured",
                 listOf(
                     "The item showed depth during the slide, which a flat screen or print cannot.",
                     if (responds) "It reacted to the torch like a real surface." else "The torch had little effect, which is common in bright light.",

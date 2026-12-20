@@ -331,7 +331,7 @@ private fun ResultContent(vm: InspectionViewModel, turnLimitDeg: Double, onExit:
         }
         ui.review?.let { review ->
             Appear(2) {
-                Text("What we see", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("What the AI sees", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(review.seen, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 4.dp))
             }
         }

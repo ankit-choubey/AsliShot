@@ -21,6 +21,14 @@ class HeadlineTest {
         assertEquals(HeadlineTone.GOOD, h.tone)
     }
 
+    @Test fun damageTheComplaintDoesNotConfirmIsOnlyCalledVisible() {
+        listOf(ComplaintMatch.NO, ComplaintMatch.UNCLEAR).forEach { match ->
+            val h = of(VerdictLevel.NO_ISSUES, AiReview("broken", match, "seen", "m", damage = ComplaintMatch.YES))
+            assertEquals("Damage visible", h.title)
+            assertEquals("Save it. A person will confirm your complaint.", h.line)
+        }
+    }
+
     @Test fun realItemWithNoVisibleDamageAsksForAPerson() {
         assertEquals("We couldn't see damage", of(VerdictLevel.NO_ISSUES, damage(ComplaintMatch.NO)).title)
         assertEquals("Damage isn't clear", of(VerdictLevel.NO_ISSUES, damage(ComplaintMatch.UNCLEAR)).title)
@@ -28,7 +36,7 @@ class HeadlineTest {
     }
 
     @Test fun withoutAPhotoReadingItNeverSaysWhetherThereIsDamage() {
-        assertEquals("Real item captured", of(VerdictLevel.NO_ISSUES, null).title)
+        assertEquals("Live capture complete", of(VerdictLevel.NO_ISSUES, null).title)
     }
 
     @Test fun captureProblemsComeBeforeDamage() {

@@ -304,7 +304,7 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
                 // A new capture or an edited request makes this answer stale.
                 if (now.attempts.lastOrNull() !== attempt || now.complaint != state.complaint || now.item != state.item || now.claimKind != state.claimKind) now.copy(aiBusy = false)
                 else answer.fold(
-                    { now.copy(aiBusy = false, review = AiPrompts.parse(complaint, it)) },
+                    { now.copy(aiBusy = false, review = AiPrompts.parse(complaint, it, state.claimKind)) },
                     { now.copy(aiBusy = false, aiMessage = "We couldn't read the photo on this phone. You can still save it.") },
                 )
             }

@@ -27,10 +27,12 @@ object Headlines {
             ComplaintMatch.UNCLEAR -> Headline(HeadlineTone.WARN, "Couldn't compare with your order", "A person will check it.")
         }
         review?.damage != null -> when (review.damage) {
-            ComplaintMatch.YES -> Headline(HeadlineTone.GOOD, "Damage found", "Save it and share it with the seller.")
+            ComplaintMatch.YES ->
+                if (review.match == ComplaintMatch.YES) Headline(HeadlineTone.GOOD, "Damage found", "Save it and share it with the seller.")
+                else Headline(HeadlineTone.GOOD, "Damage visible", "Save it. A person will confirm your complaint.")
             ComplaintMatch.NO -> Headline(HeadlineTone.WARN, "We couldn't see damage", "Take a closer photo, or save it for a person to check.")
             ComplaintMatch.UNCLEAR -> Headline(HeadlineTone.WARN, "Damage isn't clear", "Take a closer photo, or save it for a person to check.")
         }
-        else -> Headline(HeadlineTone.GOOD, "Real item captured", "A person will check the damage.")
+        else -> Headline(HeadlineTone.GOOD, "Live capture complete", "A person will check the damage.")
     }
 }

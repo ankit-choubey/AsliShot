@@ -76,25 +76,44 @@ object AiPrompts {
         }
     }
 
-    fun parse(complaint: String, answer: String): AiReview {
-        fun field(name: String) = answer.lineSequence().map { it.replace("*", "").trim() }
-            .firstOrNull { it.startsWith("$name:", ignoreCase = true) }?.substringAfter(':')?.trim()
-        fun answerOf(text: String?) = when (text?.trimEnd('.', '!')?.uppercase()) {
+    /**
+     * Reads the answer to the question that was asked. A needed line that is missing or repeated, a line that
+     * answers the other question, or two answers that contradict each other all count as unclear.
+     */
+    fun parse(complaint: String, answer: String, kind: ClaimKind = ClaimKind.DAMAGE): AiReview {
+        val lines = answer.lineSequence().map { it.replace("*", "").trim() }.toList()
+        fun fields(name: String) = lines.filter { it.startsWith("$name:", ignoreCase = true) }.map { it.substringAfter(':').trim() }
+        fun answerOf(name: String) = when (fields(name).singleOrNull()?.trimEnd('.', '!')?.uppercase()) {
             "YES" -> ComplaintMatch.YES
             "NO" -> ComplaintMatch.NO
             else -> ComplaintMatch.UNCLEAR
         }
-        val same = field("SAME")?.let(::answerOf)
-        // A different item is what supports a "wrong item" complaint.
-        val match = when (same) {
-            ComplaintMatch.NO -> ComplaintMatch.YES
-            ComplaintMatch.YES -> ComplaintMatch.NO
-            ComplaintMatch.UNCLEAR -> ComplaintMatch.UNCLEAR
-            null -> answerOf(field("MATCH"))
+        val seen = (fields("SEEN").firstOrNull() ?: answer.trim()).take(400).ifEmpty { "The model gave no description." }
+        val described = fields("SEEN").size == 1
+        return when (kind) {
+            ClaimKind.DAMAGE -> {
+                var damage = answerOf("DAMAGE")
+                var match = answerOf("MATCH")
+                val wellFormed = described && fields("DAMAGE").size == 1 && fields("MATCH").size == 1 && fields("SAME").isEmpty()
+                val contradicts = damage == ComplaintMatch.NO && match == ComplaintMatch.YES
+                if (!wellFormed || contradicts) {
+                    damage = ComplaintMatch.UNCLEAR
+                    match = ComplaintMatch.UNCLEAR
+                }
+                AiReview(complaint, match, seen, MODEL, damage = damage)
+            }
+            ClaimKind.WRONG_ITEM -> {
+                val wellFormed = described && fields("DAMAGE").isEmpty() && fields("MATCH").isEmpty()
+                val same = if (wellFormed) answerOf("SAME") else ComplaintMatch.UNCLEAR
+                // A different item is what supports a "wrong item" complaint.
+                val match = when (same) {
+                    ComplaintMatch.NO -> ComplaintMatch.YES
+                    ComplaintMatch.YES -> ComplaintMatch.NO
+                    ComplaintMatch.UNCLEAR -> ComplaintMatch.UNCLEAR
+                }
+                AiReview(complaint, match, seen, MODEL, same = same)
+            }
         }
-        val damage = field("DAMAGE")?.let(::answerOf)
-        val seen = (field("SEEN") ?: answer.trim()).take(400).ifEmpty { "The model gave no description." }
-        return AiReview(complaint, match, seen, MODEL, damage, same)
     }
 }
 
