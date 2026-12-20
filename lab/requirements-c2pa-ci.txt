@@ -1,0 +1,2 @@
+# Optional hosted Linux x86-64 verifier smoke only.
+c2pa-python==0.39.2 --hash=sha256:b0d9fb91e7629b471af1adace2e6b1ae755a03cdabb53e984b81c24594f6971f

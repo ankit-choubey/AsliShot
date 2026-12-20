@@ -38,3 +38,12 @@ jobs:
         working-directory: lab
         env:
           ASLISHOT_NATIVE_FIXTURE: ../engine-core/opencv-adapter/build/fixture-analysis.json
+      - name: Verify C2PA with upstream reader and real signed fixture
+        run: |
+          python -m pip install --no-deps --require-hashes -r requirements-c2pa-ci.txt
+          curl --fail --silent --show-error --location --max-time 30 --max-filesize 200000 \
+            https://raw.githubusercontent.com/contentauth/c2pa-rs/4851e617f56e32b8b5423767d05cf7d6436af711/sdk/tests/fixtures/CA.jpg \
+            --output "$RUNNER_TEMP/c2pa-fixture.jpg"
+          echo "e71bff58fc57640803e6e65f7534e2fb0c2f99018c85276cc14b30f04427cc76  $RUNNER_TEMP/c2pa-fixture.jpg" | sha256sum --check
+          ASLISHOT_C2PA_FIXTURE="$RUNNER_TEMP/c2pa-fixture.jpg" python -m pytest -q tests/test_v5_content_credentials.py
+        working-directory: lab
