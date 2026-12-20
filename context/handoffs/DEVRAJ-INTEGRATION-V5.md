@@ -188,3 +188,25 @@ This establishes receipt response binding to an expiring merchant challenge. Cam
 The portable entry point `com.aslishot.engine.v5.RawDepth.summarize` and its Python reference accept packed little-endian D_16 millimeters, matching Y8 confidence, and a binary target already mapped onto the native depth raster. The Android adapter must check Depth API capability, close both images, honor plane row and pixel strides while packing, and map the target using the actual camera-to-depth transform. Pass frame, depth and confidence timestamps and the last accepted depth timestamp. The summary accepts only a fresh aligned sample, counts valid pixels above the configured confidence threshold, and emits median distance to the camera plane only when count and coverage pass. [Google ARCore Raw Depth](https://developers.google.com/ar/develop/java/depth/raw-depth)
 
 Verify actual matching timestamp behavior, nontrivial row stride, target mapping in all supported rotations, and the unavailable path on unsupported hardware. Export both original planes, dimensions, strides, timestamps, orientation and transforms along with a measured flat control at independently known distances. Compare against the portable reference. Sensor depth and visual geometry remain scoped measurements. No physical verdict threshold is supplied by this module.
+
+## Copy-paste message for Devraj
+
+```text
+Devraj, please integrate the AsliShot V5 candidate using this handoff.
+
+Handoff: https://github.com/ankit-choubey/AsliShot/blob/feature/ai-engine/context/handoffs/DEVRAJ-INTEGRATION-V5.md
+Pinned AI revision: https://github.com/ankit-choubey/AsliShot/commit/d0292834b1509cb75ecc98e9c7dee6114d2e3c3e
+
+Build the candidate on your integration branch and keep the main-based control APK at `ed89c7d` separate. Integrate the portable engine, exact config, pinned offline models, and existing V4 export/signing flow. Close the parser and headline cases from the review of `7482ae7`, especially visible damage with complaint mismatch, contradictory or malformed fields, and stale or missing model output. Enable optional R1–R3 modules only after their corresponding review and device checks.
+
+Test both APKs offline on matched intact, damaged, wrong-item and same-item cases. Use identical originals for saved-image tests and label live tests separately. Check Flagged/Suspicious/Retake, model load and failure, stale-result discard, original image linkage, and valid versus tampered signed ZIPs. Follow the handoff commands for session probe, replay, parity and receipt verification. Mark each case passed, failed or unavailable with its reason.
+
+Please send me privately:
+- Both APKs or private build links, Android and AI commit SHAs, APK SHA-256s, exact config/model hashes, device/OS and runtime versions.
+- `case-pairs.json` in the handoff format, actual `damage/same/match` values, displayed headlines or screenshots, measured timings and relevant filtered logs.
+- Each tested attempt's original `session.json`, original image, all referenced frames, masks and sensor CSVs, exact `config_snapshot.json`, `native-run.json`, and model manifest where applicable. Preserve relative paths and bytes. Include failed and inconclusive attempts.
+- An actual signed evidence ZIP for each APK, expected claim IDs, and the public signer PEM for each build through a separate trusted channel. Keep private signing keys and credentials on your side.
+- If an optional feature was enabled, its specific evidence from the handoff. For ARCore include the raw depth/confidence planes, strides, timestamps, transforms and known-distance controls. For merchant/provider tests include sanitized results, statuses and timings.
+
+Send the private export link and any blockers once the candidate tests finish so I can run the independent AI-side comparison.
+```
