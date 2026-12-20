@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -25,11 +26,19 @@ def sha(raw):
 
 
 def get(url, limit=2500000):
-    with urllib.request.urlopen(url, timeout=25) as response:
-        raw = response.read(limit + 1)
-    if len(raw) > limit:
-        raise ValueError("Download exceeds fixed limit")
-    return raw
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=25) as response:
+                raw = response.read(limit + 1)
+            if len(raw) > limit:
+                raise ValueError("Download exceeds fixed limit")
+            return raw
+        except (urllib.error.URLError, TimeoutError, ConnectionResetError) as error:
+            if isinstance(error, urllib.error.HTTPError) and error.code not in {429, 500, 502, 503, 504}:
+                raise
+            if attempt == 2:
+                raise
+            time.sleep(attempt + 1)
 
 
 def image_from(base, path, *, mode="RGB"):

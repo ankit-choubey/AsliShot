@@ -125,3 +125,20 @@ Each side's result contains `session_id`, `damage`, `same`, `match`, `physical_l
 Ankit runs `python -m scripts.compare_v5_device /private/case-pairs.json` from `lab/` to count correct, incorrect, unavailable, blanket clearance and timings per mode. Damage scenarios use `damage`; wrong-item scenarios use `same`. Legacy missing fields remain unavailable. Pair coverage, receipts, native/reference parity, systematic misses and any recommendation to enable a feature are reviewed after this report. This script evaluates the labeled device test data and cannot establish the accuracy of unrepresented categories.
 
 The portable `Reuse.candidates` filters caller-authorized history to the specified tenant and returns exact and dHash candidates without issuing a fraud decision. Confirm the tenant boundary at the storage query, keep the existing dHash preprocessing, and manually review near matches. This library does not provision a history backend.
+
+## Public benchmark disposition and next evidence
+
+The [V5 public benchmark](../../reports/V5_PUBLIC_BENCHMARK.md) records actual pinned ONNX and pretrained ResNet results by category. The regional implementation is an advisory candidate. Same-case controlled inserts showed higher regional AUROC than the V4-style center input, but the whole-image detector had frequent false positives at the diagnostic threshold. Use the listed metrics as development evidence. Keep the APK verdict/display wiring subject to real labeled device acceptance.
+
+| Devraj supplies privately | Ankit-side follow-up |
+|---|---|
+| Two build identifiers and a paired case JSON for the same pre-labeled scenarios, including damaged/intact and same/wrong-item cases | Run the paired scorecard and compare correct, incorrect and unavailable outcomes, false reassurance and measured latency separately for live and saved cases |
+| Exact config, raw session folders, native-run JSON and original images for both APKs | Probe and replay each export against its own config, compare native parity, isolate capture or engine discrepancies and provide verified AI-side fixes |
+| Actual signed ZIP per APK, independently trusted public key, and matching claim identifier | Verify hashes, signatures, claim bindings and changed-payload rejection |
+| Exact Gemma file digest, runtime/backend, field-level outputs, display text and recorded timings for success and failure scenarios | Verify artifact identity, assess advisory scope and stale-output behavior, and report each observed regression without inferring missing fields |
+| For multi-view experiments, calibrated camera intrinsics, distortion, timestamps, matched tracks and poses from distinct views, plus independent scale evidence when available | Validate track and pose conventions, run reprojection and geometry diagnostics, then measure accuracy/abstention on held-out sessions |
+| For optional online mode, approved provider capability and actual response/status samples with sensitive fields removed | Check request/response contract and error behavior. Use a separately authorized environment for any live request |
+
+Real device comparisons should begin where event permission and available fixtures permit. For wider physical claims keep the G0/G1 commissioning and group-disjoint G2/G3 validation from the physical QA protocol. Model anomalies and regional forensics need relevant product images, material variation, real localized edits and disjoint generator/source groups. Production C2PA trust, SDK, ARCore and deployed tenant infrastructure still require implementation and qualification.
+
+The Python `estimate_relative_pose` diagnostic now proposes camera-from-camera rotation and unit translation from undistorted paired tracks and a supplied calibration matrix. It rejects insufficient, planar/rotational, cheirality and low-parallax solutions. The proposal is relative scale. For on-device qualification, use a third measured view and independently check reprojection and rotation against the recorded device geometry. Kotlin motion/capture and release policy remain on their established path pending this qualification.
