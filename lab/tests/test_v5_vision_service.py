@@ -8,11 +8,13 @@ from aslishot_lab.v5.vision import Capabilities, VisionProvider
 from aslishot_lab.v5.vision_service import create_app
 
 
-def invoke(app, body=b"", *, token="fixture-token", method="POST", path="/v5/inspection", length=None):
+def invoke(app, body=b"", *, token="fixture-token", method="POST", path="/v5/inspection", length=None, key=None):
     environ = {}
     setup_testing_defaults(environ)
     environ.update(REQUEST_METHOD=method, PATH_INFO=path, HTTP_AUTHORIZATION="Bearer " + token,
                    CONTENT_TYPE="application/json", CONTENT_LENGTH=str(len(body) if length is None else length))
+    if key is not None:
+        environ["HTTP_IDEMPOTENCY_KEY"] = key
     environ["wsgi.input"] = io.BytesIO(body)
     statuses = []
 
@@ -64,4 +66,66 @@ def test_auth_consent_hash_and_limits_checked_before_provider():
     assert invoke(app, json.dumps(data).encode())[1] == 400
     assert not calls
     assert invoke(app, request()) == ({"status": "RATE_LIMITED"}, 429)
+    assert len(calls) == 1
+
+
+def test_tenant_retry_replay_persistence_and_conflict(tmp_path):
+    from aslishot_lab.v5.inspection_store import InspectionStore
+    from aslishot_lab.v5.vision_service import TenantAccess
+
+    path = tmp_path / "private.sqlite"
+    calls = []
+    now = [100]
+    provider = VisionProvider(
+        Capabilities(frozenset({"image/jpeg"}), 1, 100, True), "model-1",
+        lambda req: calls.append(req) or (429, b""),
+    )
+
+    def make():
+        return create_app(
+            lambda token: TenantAccess(token, provider, 1) if token in {"a", "b"} else None,
+            store=InspectionStore(path, window_seconds=10, retention_seconds=40), clock=lambda: now[0],
+        )
+
+    app = make()
+    assert invoke(app, request(), token="a")[1] == 400
+    assert invoke(app, request(), token="a", key="key") == ({"status": "RATE_LIMITED"}, 429)
+    assert invoke(make(), request(), token="a", key="key")[1] == 429
+    assert invoke(app, request(complaint="Different"), token="a", key="key") == ({"status": "CONFLICT"}, 409)
+    assert invoke(app, request(), token="a", key="next")[1] == 429
+    assert len(calls) == 1
+    assert invoke(app, request(), token="b", key="key")[1] == 429
+    assert len(calls) == 2
+    now[0] += 11
+    assert invoke(app, request(), token="a", key="next")[1] == 429
+    assert len(calls) == 3
+
+
+def test_concurrent_retry_calls_provider_once(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    import threading
+
+    from aslishot_lab.v5.inspection_store import InspectionStore
+    from aslishot_lab.v5.vision_service import TenantAccess
+
+    entered, release = threading.Event(), threading.Event()
+    calls = []
+
+    def exchange(req):
+        calls.append(req)
+        entered.set()
+        assert release.wait(3)
+        return 429, b""
+
+    provider = VisionProvider(Capabilities(frozenset({"image/jpeg"}), 1, 100, True), "model-1", exchange)
+    app = create_app(lambda _: TenantAccess("tenant", provider, 1), store=InspectionStore(tmp_path/"private.sqlite"))
+    with ThreadPoolExecutor() as pool:
+        future = pool.submit(invoke, app, request(), key="key")
+        try:
+            assert entered.wait(3)
+            assert invoke(app, request(), key="key") == ({"status": "IN_PROGRESS"}, 409)
+            assert invoke(app, request(), key="different")[1] == 429
+        finally:
+            release.set()
+        assert future.result(timeout=3)[1] == 429
     assert len(calls) == 1

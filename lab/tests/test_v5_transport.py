@@ -21,6 +21,7 @@ def test_encoded_request_cap_and_consent(monkeypatch):
         assert timeout == 5
         assert request.get_method() == "POST"
         assert request.get_header("Authorization") == "Bearer synthetic"
+        assert request.get_header("Idempotency-key") == "same-attempt"
         body = json.loads(request.data)
         assert body["remote_consent"] is True
         assert body["views"][0]["image_base64"] == "ZGF0YQ=="
@@ -33,7 +34,7 @@ def test_encoded_request_cap_and_consent(monkeypatch):
     with pytest.raises(OSError, match="consent"):
         exchange(REQUEST)
     assert not calls
-    status, body = exchange(replace(REQUEST, remote_consent=True))
+    status, body = exchange(replace(REQUEST, remote_consent=True, idempotency_key="same-attempt"))
     assert status == 200 and len(body) == MAX_RESPONSE_BYTES + 1
 
 

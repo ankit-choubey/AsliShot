@@ -12,6 +12,7 @@ from ..schema import strict_json, validate
 MAX_RESPONSE_BYTES = 32 * 1024
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
+IDEMPOTENCY_KEY = re.compile(r"[A-Za-z0-9._:-]{1,128}")
 
 
 class Status(str, Enum):
@@ -73,6 +74,7 @@ class Request:
     views: tuple[View, ...]
     remote_consent: bool = False
     reference_sha256: str | None = None
+    idempotency_key: str | None = None
 
 
 @dataclass(frozen=True)
@@ -135,6 +137,7 @@ class VisionProvider:
             or any(not ID.fullmatch(view_id) for view_id in ids) or len(ids) != len(set(ids))
             or not 1 <= len(ids) <= 8
             or (request.reference_sha256 is not None and not DIGEST.fullmatch(request.reference_sha256))
+            or (request.idempotency_key is not None and not IDEMPOTENCY_KEY.fullmatch(request.idempotency_key))
         ):
             return Result(Status.INVALID_OUTPUT)
         if (

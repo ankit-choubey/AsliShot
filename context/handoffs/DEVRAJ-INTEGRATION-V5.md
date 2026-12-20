@@ -156,3 +156,9 @@ The updated Android source arrived at `7482ae7fa2d7a0f65c36ee251ba4a13becce8fbd`
 | No vision result, legacy result or weak physical checks | Primary display can say “Real item captured”; the physical display path can say “Real object check passed”. | Describe measured physical observations and uncertainty. The signed V4 outcome and original evidence must remain intact. |
 
 Devraj owns the Android parser, display and build fixes. Include exact phone outputs for these cases, actual model asset digest, and APK and source SHA with the candidate export. Use the paired scorecard and verifier commands above afterward. The baseline APK `ed89c7d` remains the comparison control.
+
+### Tenant-mode retry and quotas
+
+The optional WSGI host accepts `create_app(authorize, store=InspectionStore(private_sqlite_path))`. The host resolves each authenticated credential to `TenantAccess(tenant_id, provider, quota)`. Requests use `Idempotency-Key`, and clients retain the same key and exact encoded request on retry. Completed retries replay the stored response, simultaneous retries receive 409 IN_PROGRESS, changed bodies receive 409 CONFLICT, and new attempts over the tenant quota receive 429. Tenant identity comes from host authorization. The existing unconfigured mock path remains available for local acceptance tests.
+
+Use a private database on one host, keep the retention period longer than the upstream request deadline, and schedule removal of expired rows if the service is idle. Responses may contain advisory descriptions and require protected storage. This configuration needs a real authentication issuer, TLS termination, server timeouts, quota policy and retention approval before deployment. Devraj only wires this optional path when approved, with user consent and a host-managed credential. Retest repeat/collision/over-quota behavior against the actual deployment. The portable offline engine uses its current runtime path.

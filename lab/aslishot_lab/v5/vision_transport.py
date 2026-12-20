@@ -6,7 +6,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
-from .vision import MAX_RESPONSE_BYTES, Request
+from .vision import IDEMPOTENCY_KEY, MAX_RESPONSE_BYTES, Request
 
 
 class _RejectRedirects(urllib.request.HTTPRedirectHandler):
@@ -48,10 +48,15 @@ class HttpsVisionExchange:
                 "image_base64": base64.b64encode(view.image).decode("ascii"),
             } for view in request.views],
         }).encode("utf-8")
+        headers = {"Authorization": f"Bearer {self._token}", "Content-Type": "application/json", "Accept": "application/json"}
+        if request.idempotency_key is not None:
+            if not IDEMPOTENCY_KEY.fullmatch(request.idempotency_key):
+                raise OSError("Invalid idempotency key")
+            headers["Idempotency-Key"] = request.idempotency_key
         req = urllib.request.Request(
             self._endpoint,
             data=data,
-            headers={"Authorization": f"Bearer {self._token}", "Content-Type": "application/json", "Accept": "application/json"},
+            headers=headers,
             method="POST",
         )
         try:
