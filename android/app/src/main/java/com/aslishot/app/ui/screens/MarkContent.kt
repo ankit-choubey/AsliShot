@@ -79,7 +79,7 @@ fun MarkContent(vm: InspectionViewModel, onExit: () -> Unit) {
     Page(title = "Mark the photo", onBack = { if (mark.step == MarkStep.ITEM) onExit() else vm.backMarkStep() }, bottomBar = {
         mark.message?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
         when (mark.step) {
-            MarkStep.ITEM, MarkStep.DAMAGE -> PrimaryButton("Next", vm::nextMarkStep, icon = Icons.AutoMirrored.Rounded.ArrowForward, enabled = !mark.busy)
+            MarkStep.ITEM, MarkStep.DAMAGE -> PrimaryButton(if (mark.detailWarned) "Continue anyway" else "Next", vm::nextMarkStep, icon = Icons.AutoMirrored.Rounded.ArrowForward, enabled = !mark.busy)
             MarkStep.CLEAN -> PrimaryButton(if (mark.clean == null) "Analyse without clean area" else "Analyse", vm::analyze, icon = Icons.Rounded.Analytics)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -9,12 +9,13 @@ import android.os.Handler
 import android.os.HandlerThread
 import com.aslishot.engine.SensorSample
 
-/** Records gyroscope (rad/s) and linear acceleration (m/s²) at ~100 Hz with their own timestamps. */
+/** Records gyroscope (rad/s), linear acceleration and gravity (m/s²) at ~100 Hz with their own timestamps. */
 class SensorRecorder(context: Context) {
     private val manager = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
     private var thread: HandlerThread? = null
     private val gyro = ArrayList<SensorSample>()
     private val accel = ArrayList<SensorSample>()
+    private val gravity = ArrayList<SensorSample>()
     private val lock = Any()
 
     private val listener = object : SensorEventListener {
@@ -22,6 +23,7 @@ class SensorRecorder(context: Context) {
             val (list, name) = when (event.sensor.type) {
                 Sensor.TYPE_GYROSCOPE -> gyro to "GYROSCOPE"
                 Sensor.TYPE_LINEAR_ACCELERATION -> accel to "LINEAR_ACCELERATION"
+                Sensor.TYPE_GRAVITY -> gravity to "GRAVITY"
                 else -> return
             }
             val x = event.values[0].toDouble(); val y = event.values[1].toDouble(); val z = event.values[2].toDouble()
@@ -38,12 +40,13 @@ class SensorRecorder(context: Context) {
 
     fun start() {
         stop()
-        synchronized(lock) { gyro.clear(); accel.clear() }
+        synchronized(lock) { gyro.clear(); accel.clear(); gravity.clear() }
         val handlerThread = HandlerThread("aslishot-sensors").apply { start() }
         thread = handlerThread
         val handler = Handler(handlerThread.looper)
         manager.getDefaultSensor(Sensor.TYPE_GYROSCOPE)?.let { manager.registerListener(listener, it, 10_000, handler) }
         manager.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION)?.let { manager.registerListener(listener, it, 10_000, handler) }
+        manager.getDefaultSensor(Sensor.TYPE_GRAVITY)?.let { manager.registerListener(listener, it, 10_000, handler) }
     }
 
     fun stop() {
@@ -53,4 +56,6 @@ class SensorRecorder(context: Context) {
     }
 
     fun snapshot(): Pair<List<SensorSample>, List<SensorSample>> = synchronized(lock) { gyro.toList() to accel.toList() }
+
+    fun gravitySnapshot(): List<SensorSample> = synchronized(lock) { gravity.toList() }
 }

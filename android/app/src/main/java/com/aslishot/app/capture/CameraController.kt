@@ -39,9 +39,14 @@ class MetadataStore {
     private val byTimestamp = ConcurrentHashMap<Long, FrameMeta>()
     private val order = ConcurrentLinkedQueue<Long>()
 
+    /** Lens focus distance of the newest capture result, used to freeze focus for one capture. */
+    @Volatile var latestFocus: Float? = null
+        private set
+
     val callback = object : CameraCaptureSession.CaptureCallback() {
         override fun onCaptureCompleted(session: CameraCaptureSession, request: CaptureRequest, result: TotalCaptureResult) {
             val timestamp = result.get(CaptureResult.SENSOR_TIMESTAMP) ?: return
+            result.get(CaptureResult.LENS_FOCUS_DISTANCE)?.let { latestFocus = it }
             byTimestamp[timestamp] = FrameMeta(
                 exposureNs = result.get(CaptureResult.SENSOR_EXPOSURE_TIME),
                 iso = result.get(CaptureResult.SENSOR_SENSITIVITY),
@@ -131,6 +136,21 @@ class CameraController(private val context: Context) {
         } else {
             control.clearCaptureRequestOptions().await()
         }
+    }
+
+    /**
+     * Freezes the lens where autofocus left it, so brightness changes between torch steps are not mixed
+     * with focus changes. Cleared together with the exposure lock. False when no distance is known.
+     */
+    suspend fun lockFocus(): Boolean {
+        val distance = metadata.latestFocus ?: return false
+        Camera2CameraControl.from(requireNotNull(camera).cameraControl).addCaptureRequestOptions(
+            CaptureRequestOptions.Builder()
+                .setCaptureRequestOption(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_OFF)
+                .setCaptureRequestOption(CaptureRequest.LENS_FOCUS_DISTANCE, distance)
+                .build(),
+        ).await()
+        return true
     }
 
     /** Real camera and sensor facts; unknown values stay null (V4 §6.1). */

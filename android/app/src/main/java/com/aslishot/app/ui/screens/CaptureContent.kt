@@ -139,7 +139,7 @@ fun CaptureContent(container: AppContainer, vm: InspectionViewModel, onExit: () 
                     modifier = Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth().padding(12.dp),
                 ) {
                     Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        StepPanel(step)
+                        StepPanel(step, container.config.maxRotationDeg.toDouble())
                         ui.error?.let {
                             Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
                         }
@@ -155,17 +155,17 @@ fun CaptureContent(container: AppContainer, vm: InspectionViewModel, onExit: () 
 }
 
 @Composable
-private fun StepPanel(step: CaptureStep) {
+private fun StepPanel(step: CaptureStep, turnLimitDeg: Double) {
     val title: String
     val detail: String
     var progress: Float? = null
     when (step) {
-        CaptureStep.Ready -> { title = "Frame the damaged item"; detail = "Hold the phone 20–40 cm away with the damage in the middle. Use a surface with some texture around it." }
-        CaptureStep.Steady -> { title = "Hold still"; detail = "Getting the camera ready…" }
+        CaptureStep.Ready -> { title = "Frame the damaged item"; detail = "Move close until the item fills the box, damage in the middle. Use good light and rest your elbows." }
+        CaptureStep.Steady -> { title = "Hold still"; detail = "Waiting for the phone to be still…" }
         is CaptureStep.Light -> { title = "Hold still — light test"; detail = "The torch is blinking a random pattern (${step.slot} of ${step.total})."; progress = step.slot / step.total.toFloat() }
         is CaptureStep.Move -> {
             title = if (step.direction == MotionDirection.LEFT) "Slide the phone LEFT" else "Slide the phone RIGHT"
-            detail = "Move slowly about a hand's width. Keep the item in view and don't turn the phone."
+            detail = "Move the whole phone about 15 cm and stay there. Don't follow the item: let it drift across the screen."
             progress = step.progress
         }
         CaptureStep.Finishing -> { title = "Done"; detail = "Saving the frames…" }
@@ -173,6 +173,19 @@ private fun StepPanel(step: CaptureStep) {
     Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
     Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     progress?.let { LinearProgressIndicator(progress = { it }, modifier = Modifier.fillMaxWidth().height(6.dp)) }
+    (step as? CaptureStep.Light)?.movedDeg?.let { moved ->
+        Text("Moved %.1f° — stay still".format(moved), style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary)
+    }
+    (step as? CaptureStep.Move)?.turnDeg?.let { turned ->
+        val over = turned > turnLimitDeg
+        Text(
+            if (over) "Turned %.0f° — too much. Slide straight, don't turn the phone.".format(turned)
+            else "Turned %.0f° of %.0f° allowed".format(turned, turnLimitDeg),
+            style = MaterialTheme.typography.titleSmall,
+            color = if (over) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+        )
+    }
 }
 
 @Composable

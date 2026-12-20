@@ -30,14 +30,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.aslishot.app.AppContainer
+import com.aslishot.app.capture.CaptureLog
 import com.aslishot.app.ui.IconBadge
 import com.aslishot.app.ui.InfoCard
 import com.aslishot.app.ui.InspectionViewModel
+import com.aslishot.app.ui.KeyValue
 import com.aslishot.app.ui.Page
 import com.aslishot.app.ui.PrimaryButton
 import com.aslishot.app.ui.QuietButton
@@ -46,6 +49,9 @@ import com.aslishot.app.ui.Stage
 import com.aslishot.app.ui.StatusChip
 import com.aslishot.app.ui.Texts
 import com.aslishot.app.ui.Tone
+import com.aslishot.app.verdict.Verdict
+import com.aslishot.app.verdict.VerdictLevel
+import com.aslishot.app.verdict.VerdictRules
 import com.aslishot.engine.Observation
 
 /** Hosts one inspection: consent → capture → mark → analyse → result → saved. */
@@ -59,7 +65,7 @@ fun InspectScreen(container: AppContainer, vm: InspectionViewModel, onExit: () -
         Stage.CAPTURE -> CaptureContent(container, vm, exit)
         Stage.MARK -> MarkContent(vm, exit)
         Stage.ANALYZING -> BusyContent("Analysing", "Measuring light response, movement and image quality on this phone. Nothing is uploaded.")
-        Stage.RESULT -> ResultContent(vm, exit)
+        Stage.RESULT -> ResultContent(vm, container.config.maxRotationDeg.toDouble(), exit)
         Stage.SAVING -> BusyContent("Signing evidence", "Creating the evidence package and signing it with this phone's secure key.")
         Stage.SAVED -> SavedContent(ui.savedClaimId, onView = { id -> vm.reset(); onOpenReceipt(id) }, onNew = { vm.reset(); vm.acceptConsent() }, onHome = exit)
     }
@@ -118,7 +124,7 @@ private fun BusyContent(title: String, detail: String) {
 }
 
 @Composable
-private fun ResultContent(vm: InspectionViewModel, onExit: () -> Unit) {
+private fun ResultContent(vm: InspectionViewModel, turnLimitDeg: Double, onExit: () -> Unit) {
     val ui by vm.ui.collectAsState()
     val attempt = ui.attempts.lastOrNull() ?: return
     val observations = attempt.result.observations
@@ -138,11 +144,10 @@ private fun ResultContent(vm: InspectionViewModel, onExit: () -> Unit) {
                 }
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.15f))
-            Text("Result: additional review recommended", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
-            Text(attempt.result.reasonCodes.joinToString(" ") { Texts.reason(it) } + " The measurements below are saved for a reviewer.",
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
             if (ui.attempts.size > 1) Text("Includes ${ui.attempts.size} captures.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
         }
+
+        VerdictCard(remember(attempt) { VerdictRules.decide(observations) })
 
         ui.recovery?.let { action ->
             InfoCard(container = MaterialTheme.colorScheme.tertiaryContainer) {
@@ -152,9 +157,32 @@ private fun ResultContent(vm: InspectionViewModel, onExit: () -> Unit) {
             }
         }
 
+        Text("How this capture was taken", style = MaterialTheme.typography.titleMedium)
+        CaptureLogCard(remember(attempt) { CaptureLog.of(attempt.recording, turnLimitDeg) })
+
         Text("What was measured", style = MaterialTheme.typography.titleMedium)
         ObservationList(observations)
     }
+}
+
+@Composable
+fun VerdictCard(verdict: Verdict) {
+    val colours = MaterialTheme.colorScheme
+    val (background, text) = when (verdict.level) {
+        VerdictLevel.FLAGGED -> colours.errorContainer to colours.onErrorContainer
+        VerdictLevel.SUSPICIOUS, VerdictLevel.RETAKE -> colours.tertiaryContainer to colours.onTertiaryContainer
+        VerdictLevel.NO_ISSUES -> colours.primaryContainer to colours.onPrimaryContainer
+    }
+    InfoCard(container = background) {
+        Text(verdict.title, style = MaterialTheme.typography.titleLarge, color = text)
+        verdict.reasons.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, color = text) }
+        Text(Verdict.NOTE, style = MaterialTheme.typography.bodySmall, color = text)
+    }
+}
+
+@Composable
+fun CaptureLogCard(log: CaptureLog) {
+    InfoCard { log.rows().forEach { (label, value) -> KeyValue(label, value) } }
 }
 
 @Composable

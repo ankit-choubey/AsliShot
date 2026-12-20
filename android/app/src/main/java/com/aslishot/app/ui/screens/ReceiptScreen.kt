@@ -41,6 +41,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.aslishot.app.AppContainer
+import com.aslishot.app.capture.CaptureLog
+import com.aslishot.app.verdict.Verdict
 import com.aslishot.app.evidence.EvidenceVerifier
 import com.aslishot.app.evidence.IntegrityCheck
 import com.aslishot.app.ui.InfoCard
@@ -61,7 +63,7 @@ import java.io.File
 import java.text.DateFormat
 import java.util.Date
 
-private class Loaded(val receipt: Receipt, val images: List<Pair<String, ImageBitmap>>, val integrity: IntegrityCheck, val keyId: String?)
+private class Loaded(val receipt: Receipt, val images: List<Pair<String, ImageBitmap>>, val integrity: IntegrityCheck, val keyId: String?, val log: CaptureLog?, val verdict: Verdict?)
 
 /** Reviewer view of one saved package: real images, integrity under this phone's key, and every observation. */
 @Composable
@@ -79,7 +81,10 @@ fun ReceiptScreen(container: AppContainer, claimId: String, onBack: () -> Unit) 
                 val integrity = if (signer != null) EvidenceVerifier.verify(zip, signer.publicKeyDer) else IntegrityCheck(false, "NO_TRUSTED_KEY")
                 val names = listOf("main.jpg") + entries.keys.filter { it.startsWith("views/") }.sorted()
                 val images = names.mapNotNull { n -> entries[n]?.let { b -> BitmapFactory.decodeByteArray(b, 0, b.size)?.let { n to it.asImageBitmap() } } }
-                Loaded(receipt, images, integrity, signer?.keyId)
+                // Packages saved before the capture log existed simply have none.
+                val log = entries["capture_log.json"]?.let { runCatching { CaptureLog.parse(it).lastOrNull() }.getOrNull() }
+                val verdict = entries["verdict.json"]?.let { runCatching { Verdict.parse(it) }.getOrNull() }
+                Loaded(receipt, images, integrity, signer?.keyId, log, verdict)
             }.getOrNull()
         }
     }
@@ -118,6 +123,8 @@ fun ReceiptScreen(container: AppContainer, claimId: String, onBack: () -> Unit) 
             Text("Swipe to see the real extra views recorded during the move.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
+        data.verdict?.let { VerdictCard(it) }
+
         val valid = data.integrity.valid
         InfoCard(container = if (valid) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.errorContainer) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -136,7 +143,7 @@ fun ReceiptScreen(container: AppContainer, claimId: String, onBack: () -> Unit) 
             summary?.let { KeyValue("Captured", DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(it.createdAtMs))) }
             KeyValue("Claim", data.receipt.claimId)
             KeyValue("Captures", data.receipt.sessionIds.size.toString())
-            KeyValue("Outcome", "Additional review recommended")
+            KeyValue("Outcome", data.verdict?.title ?: "Additional review recommended")
             KeyValue("Signer key", data.keyId?.take(16)?.plus("…") ?: "Unavailable")
             summary?.let { KeyValue("Key storage", it.signerLevel) }
             KeyValue("Config", data.receipt.configVersion)
@@ -144,6 +151,11 @@ fun ReceiptScreen(container: AppContainer, claimId: String, onBack: () -> Unit) 
                 StatusChip("Offline capture", Tone.NEUTRAL)
                 StatusChip("Demo signer", Tone.NEUTRAL)
             }
+        }
+
+        data.log?.let {
+            Text("How this capture was taken", style = MaterialTheme.typography.titleMedium)
+            CaptureLogCard(it)
         }
 
         Text("Measurements", style = MaterialTheme.typography.titleMedium)

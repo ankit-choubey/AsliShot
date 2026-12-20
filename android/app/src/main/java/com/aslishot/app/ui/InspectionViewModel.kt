@@ -8,7 +8,9 @@ import androidx.lifecycle.viewModelScope
 import com.aslishot.app.AsliShotApp
 import com.aslishot.app.capture.AssembledSession
 import com.aslishot.app.capture.CaptureFailed
+import com.aslishot.app.capture.CaptureLog
 import com.aslishot.app.capture.CaptureRecording
+import com.aslishot.app.capture.DetailCheck
 import com.aslishot.app.capture.PixelRect
 import com.aslishot.app.capture.Regions
 import com.aslishot.app.capture.SessionAssembler
@@ -16,6 +18,7 @@ import com.aslishot.app.capture.YuvTools
 import com.aslishot.app.evidence.ClaimSummary
 import com.aslishot.app.evidence.EvidencePackager
 import com.aslishot.app.lab.LabExporter
+import com.aslishot.app.verdict.VerdictRules
 import com.aslishot.engine.AnalysisResult
 import com.aslishot.engine.GrayImage
 import com.aslishot.engine.Policy
@@ -23,6 +26,8 @@ import com.aslishot.engine.RgbImage
 import com.aslishot.engine.Segmentation
 import com.aslishot.engine.Size
 import com.aslishot.engine.State
+import com.aslishot.engine.Tracking
+import com.aslishot.engine.opencv.OpenCvBackend
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,6 +57,8 @@ data class MarkState(
     val manualObject: Boolean = false,
     val busy: Boolean = false,
     val message: String? = null,
+    /** The low-detail warning was shown for the current step; the next press goes on anyway. */
+    val detailWarned: Boolean = false,
 )
 
 data class InspectionUi(
@@ -106,10 +113,12 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
                         mark = MarkState(manualObject = !canTap), error = null)
                 }
             } catch (e: CaptureFailed) {
+                runner.reset()
                 _ui.update { it.copy(error = "The capture did not complete (${Texts.reason(e.reason)}). Please try again.") }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
+                runner.reset()
                 _ui.update { it.copy(error = "The camera stopped unexpectedly. Please try again.") }
             }
         }
@@ -137,13 +146,13 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
                 if (mask == null || Regions.count(mask) < Regions.MIN_PIXELS) {
                     state.copy(mark = state.mark.copy(busy = false, message = Texts.reason(selection.reason ?: "TAP_NOT_IN_FOREGROUND")))
                 } else {
-                    state.copy(mark = state.mark.copy(busy = false, objectMask = mask, objectMethod = "SEGMENTER", objectRect = null, message = null))
+                    state.copy(mark = state.mark.copy(busy = false, objectMask = mask, objectMethod = "SEGMENTER", objectRect = null, message = null, detailWarned = false))
                 }
             }
         }
     }
 
-    fun switchToManualItem() = _ui.update { it.copy(mark = it.mark.copy(manualObject = true, objectMask = null, message = null)) }
+    fun switchToManualItem() = _ui.update { it.copy(mark = it.mark.copy(manualObject = true, objectMask = null, message = null, detailWarned = false)) }
 
     fun setRect(rect: PixelRect) {
         val size = _ui.value.frameSize ?: return
@@ -152,8 +161,8 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
         _ui.update { state ->
             val m = state.mark
             when (m.step) {
-                MarkStep.ITEM -> state.copy(mark = m.copy(objectRect = r, objectMask = Regions.rectMask(size, r), objectMethod = "MANUAL_ROI", message = null))
-                MarkStep.DAMAGE -> state.copy(mark = m.copy(damage = r, message = null))
+                MarkStep.ITEM -> state.copy(mark = m.copy(objectRect = r, objectMask = Regions.rectMask(size, r), objectMethod = "MANUAL_ROI", message = null, detailWarned = false))
+                MarkStep.DAMAGE -> state.copy(mark = m.copy(damage = r, message = null, detailWarned = false))
                 MarkStep.CLEAN -> state.copy(mark = m.copy(clean = r, message = null))
             }
         }
@@ -168,18 +177,48 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
         })
     }
 
-    fun nextMarkStep() = _ui.update { state ->
-        val m = state.mark
+    fun nextMarkStep() {
+        val m = _ui.value.mark
         when (m.step) {
-            MarkStep.ITEM -> if (m.objectMask == null) state.copy(mark = m.copy(message = "Tap the item, or draw a box around it.")) else state.copy(mark = m.copy(step = MarkStep.DAMAGE, message = null))
-            MarkStep.DAMAGE -> if (m.damage == null) state.copy(mark = m.copy(message = "Draw a box over the damaged part.")) else state.copy(mark = m.copy(step = MarkStep.CLEAN, message = null))
-            MarkStep.CLEAN -> state
+            MarkStep.ITEM -> {
+                val mask = m.objectMask
+                if (mask == null) return showMessage("Tap the item, or draw a box around it.")
+                advanceUnlessLowDetail(MarkStep.DAMAGE) { detailWarning("item", mask, container.config.minObjectCorners) }
+            }
+            MarkStep.DAMAGE -> {
+                if (m.damage == null) return showMessage("Draw a box over the damaged part.")
+                val built = Regions.build(m.objectMask ?: return, m.objectMethod, m.damage, null)
+                if (built is Regions.Built.Problem) return showMessage(built.message)
+                val claim = (built as Regions.Built.Ok).masks.claimMask
+                advanceUnlessLowDetail(MarkStep.CLEAN) { detailWarning("damaged area", claim, container.config.minClaimCorners) }
+            }
+            MarkStep.CLEAN -> Unit
         }
+    }
+
+    private fun showMessage(text: String) = _ui.update { it.copy(mark = it.mark.copy(message = text)) }
+
+    private fun advanceUnlessLowDetail(next: MarkStep, check: () -> String?) {
+        val warning = if (_ui.value.mark.detailWarned) null else check()
+        _ui.update {
+            it.copy(mark = if (warning != null) it.mark.copy(message = warning, detailWarned = true)
+            else it.mark.copy(step = next, message = null, detailWarned = false))
+        }
+    }
+
+    /** Counts points exactly as the engine will; null when there is enough or it cannot be counted. */
+    private fun detailWarning(what: String, mask: GrayImage, needed: Int): String? {
+        val rec = recording ?: return null
+        if (!container.openCvReady) return null
+        return runCatching {
+            val points = OpenCvBackend().corners(rec.anchorGray, mask, 400)
+            DetailCheck.warning(what, points.size, Tracking.spread(points), needed)
+        }.getOrNull()
     }
 
     fun backMarkStep() = _ui.update { state ->
         val m = state.mark
-        state.copy(mark = m.copy(step = when (m.step) { MarkStep.ITEM -> MarkStep.ITEM; MarkStep.DAMAGE -> MarkStep.ITEM; MarkStep.CLEAN -> MarkStep.DAMAGE }, message = null))
+        state.copy(mark = m.copy(step = when (m.step) { MarkStep.ITEM -> MarkStep.ITEM; MarkStep.DAMAGE -> MarkStep.ITEM; MarkStep.CLEAN -> MarkStep.DAMAGE }, message = null, detailWarned = false))
     }
 
     fun recapture() {
@@ -253,6 +292,8 @@ class InspectionViewModel(app: Application) : AndroidViewModel(app) {
             extra["views/view_%02d.jpg".format(i + 1)] = jpeg(toBitmap(frame.argb!!, last.recording.width, last.recording.height))
         }
         attempts.forEach { extra["sessions/${it.assembled.session.sessionId}.json"] = it.assembled.sessionJson }
+        extra["verdict.json"] = VerdictRules.decide(last.result.observations).toBytes()
+        extra.putAll(CaptureLog.packageFiles(attempts.map { it.recording }, container.config.maxRotationDeg.toDouble()))
         val receiptId = "receipt-" + claimId.removePrefix("claim-")
         val pkg = EvidencePackager.build(
             claimId = claimId, receiptId = receiptId,

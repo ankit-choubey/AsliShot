@@ -13,8 +13,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 sealed interface CaptureStep {
     data object Ready : CaptureStep
     data object Steady : CaptureStep
-    data class Light(val slot: Int, val total: Int) : CaptureStep
-    data class Move(val direction: MotionDirection, val progress: Float) : CaptureStep
+    data class Light(val slot: Int, val total: Int, val movedDeg: Double? = null) : CaptureStep
+    data class Move(val direction: MotionDirection, val progress: Float, val turnDeg: Double? = null) : CaptureStep
     data object Finishing : CaptureStep
 }
 
@@ -82,6 +82,19 @@ class CaptureRunner(
         } ?: throw CaptureFailed("CAMERA_STALLED")
     }
 
+    private fun newestGyroNs() = sensors.snapshot().first.lastOrNull()?.timestampNs
+
+    /** Waits briefly for a still moment so the first photo matches what follows; never stops the capture. */
+    private suspend fun awaitStill() {
+        withTimeoutOrNull(STILL_TIMEOUT_MS) {
+            while (true) {
+                val gyro = sensors.snapshot().first
+                if (gyro.isNotEmpty() && Stillness.isStill(gyro, gyro.last().timestampNs)) break
+                delay(50)
+            }
+        }
+    }
+
     suspend fun run(useTorch: Boolean): CaptureRecording {
         synchronized(lock) { frames.clear(); size = null; errors.clear(); lastKeptNs = 0 }
         val torch = mutableListOf<TorchCommand>()
@@ -94,16 +107,24 @@ class CaptureRunner(
             _step.value = CaptureStep.Steady
             sensors.start()
             camera.frameListener = ::onFrame
+            if (device.hasGyroscope) awaitStill()
             if (device.aeLockAvailable != false) {
                 locked = runCatching { camera.lockExposure(true) }.isSuccess
             }
             delay(SETTLE_MS)
+            if (runCatching { camera.lockFocus() }.getOrDefault(false)) {
+                locked = true
+                delay(FOCUS_SETTLE_MS)
+            }
+
+            if (device.hasGyroscope) awaitStill()
 
             // Anchor: the first recorded frame. Its colour copy becomes main.jpg (identical timestamp).
             wantColour = true
             tag = FrameTag.MAIN
             awaitFrames(1)
             tag = FrameTag.OTHER
+            val anchorGyroNs = newestGyroNs()
 
             if (torchUsable) {
                 val pattern = TorchPattern.random()
@@ -121,7 +142,12 @@ class CaptureRunner(
                         reportedOn = reported,
                         status = when { completed == null -> "TIMEOUT"; reported == null -> "UNKNOWN"; else -> "OBSERVED" },
                     )
-                    delay(SLOT_MS)
+                    val slotEnds = SystemClock.elapsedRealtime() + SLOT_MS
+                    do {
+                        val moved = anchorGyroNs?.let { Stillness.netTurnDegrees(sensors.snapshot().first, it) }
+                        _step.value = CaptureStep.Light(slot + 1, pattern.size, moved)
+                        delay(50)
+                    } while (SystemClock.elapsedRealtime() < slotEnds)
                 }
                 tag = FrameTag.OTHER
                 runCatching { camera.setTorch(false) }
@@ -136,7 +162,7 @@ class CaptureRunner(
             while (true) {
                 val now = SystemClock.elapsedRealtimeNanos()
                 val fraction = ((now - start).toFloat() / (MOTION_MS * 1_000_000f)).coerceIn(0f, 1f)
-                _step.value = CaptureStep.Move(direction, fraction)
+                _step.value = CaptureStep.Move(direction, fraction, CaptureLog.turnDegrees(sensors.snapshot().first, start))
                 if (now >= nextColour) { wantColour = true; nextColour += VIEW_INTERVAL_NS }
                 if (fraction >= 1f) break
                 delay(33)
@@ -154,6 +180,7 @@ class CaptureRunner(
 
         device = camera.deviceInfo()
         val (gyro, accel) = sensors.snapshot()
+        val gravity = sensors.gravitySnapshot()
         val meta = camera.metadata.snapshot()
         val recorded = synchronized(lock) { frames.toList() }
         val frameSize = size ?: throw CaptureFailed("NO_FRAMES")
@@ -171,6 +198,7 @@ class CaptureRunner(
             metaFor = meta::get,
             errors = synchronized(lock) { errors.toList() },
             torchSkipped = !torchUsable,
+            gravity = gravity,
         ).also { _step.value = CaptureStep.Ready }
     }
 
@@ -180,9 +208,11 @@ class CaptureRunner(
         const val MAX_FRAMES = 200
         const val MIN_FRAME_INTERVAL_NS = 60_000_000L // ≈15 fps kept
         const val SETTLE_MS = 600L
+        const val FOCUS_SETTLE_MS = 150L
+        const val STILL_TIMEOUT_MS = 3_000L
         const val SLOT_MS = 450L
         const val REST_MS = 250L
-        const val MOTION_MS = 2_600L
+        const val MOTION_MS = 4_000L
         const val TORCH_TIMEOUT_MS = 1_500L
         const val VIEW_INTERVAL_NS = 550_000_000L
     }

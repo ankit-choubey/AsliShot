@@ -70,6 +70,8 @@ class CaptureRecording(
     val metaFor: (Long) -> FrameMeta?,
     val errors: List<String>,
     val torchSkipped: Boolean,
+    /** Gravity samples (m/s²), used only to report how the phone was tilted. */
+    val gravity: List<SensorSample> = emptyList(),
 ) {
     val anchor: RecordedFrame get() = frames.first()
     val anchorGray: GrayImage get() = GrayImage(com.aslishot.engine.Size(width, height), anchor.luma)
