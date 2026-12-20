@@ -104,4 +104,8 @@ From `lab/` run `python -m scripts.evaluate_v5_anomaly /private/descriptors/mani
 | R1 reference | Digest-bound Python SKU and expected part comparison | Merchant reference provenance, readable OCR/barcodes and aligned attachment photos |
 | R2/R3 geometry | Known-pose triangulation and sparse source-linked map prototypes | Actual calibrated pose/IMU/tracks, robust pose estimation, device parity and held-out gates |
 | R2 anomaly | Normal reference cosine scorer, corpus audit and frozen threshold evaluator | Measured descriptors, rights-cleared labeled benchmark, mobile profiling and thresholds |
-| R2/R3 digital and production | Existing V4 integrity and pinned model checks | Regional detector benchmark, passive recapture/localization, ARCore, tenant history, C2PA, SDK and trusted deployed backend remain roadmap work |
+| R2/R3 digital and production | Existing V4 integrity and pinned model checks | Regional detector benchmark, passive recapture/localization, ARCore, tenant history, C2PA, SDK and production backend deployment remain roadmap work |
+
+### Backend prototype
+
+`aslishot_lab.v5.vision_service.create_app(authorize)` provides `GET /health` and `POST /v5/inspection`. The host-supplied authorization function resolves the bearer credential to a tenant-scoped `VisionProvider` and owns tenant quotas. The route validates consent, content size, exact image digest and provider status. Run `python -m pytest -q tests/test_v5_vision_service.py tests/test_v5_transport.py tests/test_v5_vision.py` from `lab/` for the credential-free mock acceptance suite. The production host still needs enrollment, TLS termination, tenant quotas, request deduplication and infrastructure validation. Devraj verifies the actual optional endpoint and device behavior using authorized test inputs, with no external call required for the offline path.

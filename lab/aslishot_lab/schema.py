@@ -31,8 +31,8 @@ def _finite_float(value: str) -> float:
     return number
 
 
-def strict_json(raw: bytes) -> Any:
-    if len(raw) > MAX_JSON_BYTES:
+def strict_json(raw: bytes, *, max_bytes: int = MAX_JSON_BYTES) -> Any:
+    if len(raw) > max_bytes:
         raise ValueError("JSON exceeds size limit")
     try:
         return json.loads(raw.decode("utf-8"),object_pairs_hook=_unique_object,parse_constant=_reject_constant,parse_float=_finite_float)
