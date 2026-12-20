@@ -1,0 +1,18 @@
+{
+  "gemma-e2b": {
+    "asset_id": "gemma-e2b",
+    "filename": "gemma-4-E2B-it.litertlm",
+    "revision": "0cf3bf1bda4b23e529296ca85ea8ba97807e027c",
+    "source_url": "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/0cf3bf1bda4b23e529296ca85ea8ba97807e027c/gemma-4-E2B-it.litertlm",
+    "bytes": 2588147712,
+    "sha256": "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c"
+  },
+  "imdet-pe-small": {
+    "asset_id": "imdet-pe-small",
+    "filename": "imdet_pe_small.onnx",
+    "revision": "17e493fd263f9195999d01dde1eee78ea8956638",
+    "source_url": "https://huggingface.co/Deckard618/imdet/resolve/17e493fd263f9195999d01dde1eee78ea8956638/pe_small/model.onnx",
+    "bytes": 47477440,
+    "sha256": "7c65b8ec821821c298e995db8e2efffe31b4b2293fc72f7be2c7af2432ce9d91"
+  }
+}

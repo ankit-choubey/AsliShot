@@ -2,9 +2,9 @@ name: AI engine
 on:
   push:
     branches: [feature/ai-engine]
-    paths: ['engine-core/**', 'contracts/**', 'config/**', 'fixtures/**', 'lab/**', '.github/workflows/ai-engine.yml']
+    paths: ['engine-core/**', 'contracts/**', 'config/**', 'fixtures/**', 'lab/**', 'models/vision-identities.json', '.github/workflows/ai-engine.yml']
   pull_request:
-    paths: ['engine-core/**', 'contracts/**', 'config/**', 'fixtures/**', 'lab/**', '.github/workflows/ai-engine.yml']
+    paths: ['engine-core/**', 'contracts/**', 'config/**', 'fixtures/**', 'lab/**', 'models/vision-identities.json', '.github/workflows/ai-engine.yml']
 permissions:
   contents: read
 concurrency:

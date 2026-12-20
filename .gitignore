@@ -54,11 +54,13 @@ local.properties
 /exports/
 /models/*
 !/models/manifest.json
+!/models/vision-identities.json
 !/models/README.md
 !/models/LICENSE-MAGICTOUCH.txt
 *.tflite
 *.task
 *.onnx
+*.litertlm
 *.pt
 *.pth
 *.safetensors

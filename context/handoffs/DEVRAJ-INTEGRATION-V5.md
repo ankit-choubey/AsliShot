@@ -1,0 +1,32 @@
+# V5 R0 Android review handoff
+
+The approved R0 scope is the existing offline Gemma inspection and separate physical findings. Devraj owns the app changes and candidate APK. The [V4 integration handoff](DEVRAJ-INTEGRATION.md) still supplies the portable engine and evidence interfaces.
+
+## Review baseline
+
+| Remote ref | Audited SHA |
+|---|---|
+| main APK source | `ed89c7d75b891e66b2063dd1da98e5872f2abfaa` |
+| feature/android-app | `e5beb9819e04c6184a74a827b07f448b3de0f58b` |
+| feature/ai-engine before R0 | `d3cd973c8cfc05a7b7d966adf223e79d9a8cc1b8` |
+
+The Android ref still has `SEEN` and `MATCH` only, takes the anchor JPEG and has a `NO_ISSUES` display path. It checks the active attempt, complaint and item before applying an asynchronous result. Review the successor commit for all three structured fields, their parser polarity and identity of the inspected view. The new parser, headline and enlarged capture are awaiting that SHA.
+
+The baseline contains Kotlin 2.2.21 and a distinct V4 config under the same `4.0.0-dev` label. Rotation changed from 5° to 30° and nonplanar residual from 1.5 to 1.0 px. Use exact config digests and the matching receipt fixture for each build. Keep the main APK as a separate control and agree the integration base before syncing.
+
+## Model checks
+
+Run the [offline file verification commands](../../models/README.md) on the exact staged Gemma and imdet files before packaging or installing them. The [identity manifest](../../models/vision-identities.json) is separate from the V4 MagicTouch manifest. Check that a missing or invalid artifact makes the corresponding model unavailable. Record actual file identity, runtime version, selected CPU or GPU backend and offline load outcome.
+
+## Candidate acceptance
+
+| Case | Required observation |
+|---|---|
+| Visible damage, complaint mismatch or uncertainty | `damage=YES` acknowledges visible damage indicators. The specific complaint remains unestablished. |
+| No visible damage or contradictory model fields | Scope the negative assessment to the inspected view. Route contradiction to uncertainty or review. |
+| Wrong product | `same` governs product association. Treat missing or uncertain results as uncertain. |
+| Missing model, malformed/legacy output or stale result | Show advisory unavailable or uncertain as appropriate. Preserve legacy receipt parsing and discard results tied to a different view, item or complaint. |
+| Flagged, Suspicious and Retake | Preserve scoped physical findings independently of the model. The former positive title should describe the measured findings without a blanket clearance. |
+| Genuine intact and broken controls, wrong item, receipt round trip | Test the same labeled cases on both APKs, distinguish saved from live capture, record sample counts, and verify signed receipt bytes and outcomes. |
+
+After pushing the revised Android commit, provide its SHA, test evidence, build settings, model and config digests, and actual device outcomes. Use the [device evidence intake checklist](../../ml-handoff/ASLISHOT_AI_ENGINE_CONTINUATION.md) for private exports. Baseline and candidate must be separately identified. Candidate review, device validation and promotion are separate gates.

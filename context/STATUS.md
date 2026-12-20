@@ -73,3 +73,7 @@ V3 verified source 58de5cce56ce6928e4896cdc86ddc017c110a9fc (CI 50355194569 SUCC
 ## Future device-evidence handoff
 
 The continuation guide section 9 now gives Devraj's exact private session/build/sensor/native-result/signature/QA export checklist, storage paths and a ready-to-paste agent prompt for end-to-end diagnosis, fixes, parity, calibration and release. No new physical evidence or source change in this documentation iteration.
+
+## V5 R0 preflight
+
+Fetched and audited the three remote refs. The Android ref still contains the older match-only review and positive physical headline. The reported three-field implementation needs its pushed Android SHA before review and an agreed base before integration. This independent increment permits the pretrained offline vision LLM, adds an offline identity verifier for pinned Gemma and imdet files, and supplies the V5 acceptance handoff. Local Python suite passed 51 tests with synthetic artifact checks. See [V5 integration](handoffs/DEVRAJ-INTEGRATION-V5.md) and [audit record](iterations/0031-v5-r0-preflight.md).
