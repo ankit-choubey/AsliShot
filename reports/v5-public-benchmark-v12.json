@@ -1,0 +1,2076 @@
+{
+  "revision": "c529d737333ca3443dd26b087f3a52d9c0a29e0c",
+  "visa": [
+    {
+      "category": "candle",
+      "reference": [
+        {
+          "path": "candle/Data/Images/Normal/0713.JPG",
+          "sha256": "dc870ff1594445bc4c32c42a070a1cfdc717c1c7ccf9013313e951adab83cedc",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0908.JPG",
+          "sha256": "24ad4f3de15b6752e2322d40c9157bd0d46fe5bae128d9caaf4fdb787c29cc44",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0992.JPG",
+          "sha256": "5bd3fe2570aac997e36cdae74ebda5cb1dc26c3d0ebeee8792b73c410d04086a",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0184.JPG",
+          "sha256": "4bb73ce3ffa3752a54e072bd5265b97f2ee8e891309e06937a684e3957c13607",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0314.JPG",
+          "sha256": "766ae4ec56113e59fc000bf1ad98fc71861d572ce9e26b5e1e5666bb32a76770",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0253.JPG",
+          "sha256": "91485c51303226c2238b7f90af319b91df92871bc4cd66dce665f365f8eaa5e0",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0948.JPG",
+          "sha256": "529a84d4acf7b99e2400c0781d92a6c18995b4cdae006f589c30ea7a0014f6fd",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0361.JPG",
+          "sha256": "e9fb4d2b561ce93f251fbf795612d5bce9160f479b889db22109385027e2305b",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0583.JPG",
+          "sha256": "922276d7d5591caef834073256e4505feb9b1fd0cbc696009ea4774c74d018da",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0931.JPG",
+          "sha256": "6efa9a4e9a7e08cd3837470d1b067076395d5247986e58d228f9b67ee41d23cf",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0295.JPG",
+          "sha256": "526f78f57792c508556472bac9105040bbcd57e58879bc0e33c34b794289d232",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0038.JPG",
+          "sha256": "0f64c7c5e2ecf471d9c8ea1a19ed8cb78494f6821488f8179c7e47ecf605468c",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0287.JPG",
+          "sha256": "58633c806c202ed41131abb5f6098695ab6b8c8010b89791b8d755530eb0b55c",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0899.JPG",
+          "sha256": "e44f6309fa30233ea889026a6dea611657f5fe362d7a94f2f17725c594e9e356",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0634.JPG",
+          "sha256": "7145100142fb20a2fd95f5a00bf9788bf605a5246b5bd73126d9c8d1ca67e280",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0912.JPG",
+          "sha256": "df2ab5ce1ecbfd57625af047b0ad53598126381cbe1f6f8ddf90a54257990e4e",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0568.JPG",
+          "sha256": "7cf287b2c7fc6145975fe825ff5dc97ad26b9e6dd4289eccc95b6bd2cdf3c829",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0806.JPG",
+          "sha256": "bfa3387161dddb1106d2611f0c047084c84be6b7457e8ccd5ade9942bc042ee3",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0147.JPG",
+          "sha256": "8cb1908d2faee1fc282b866182b1e63a9dd55ec3a5fdd816bc26febb1247e938",
+          "label": "normal"
+        },
+        {
+          "path": "candle/Data/Images/Normal/0160.JPG",
+          "sha256": "2d96452d83714816d2472ab2f97f524edc4cb6001879040345c1e14d4c4abb78",
+          "label": "normal"
+        }
+      ],
+      "heldout": [
+        {
+          "path": "candle/Data/Images/Normal/0923.JPG",
+          "sha256": "ca95ee8ac1408da1d161f0f5dca37d7a736dea33a83489745600f148fc103fe3",
+          "label": "normal",
+          "global_score": 7.748603820800781e-06,
+          "patch_score": 0.0009018182754516602
+        },
+        {
+          "path": "candle/Data/Images/Normal/0871.JPG",
+          "sha256": "47f831dfc0c289cad4efb35e7f4bff5eb28fd1dcd7b6b0fceb99c16c05fd4562",
+          "label": "normal",
+          "global_score": 4.5299530029296875e-05,
+          "patch_score": 0.0019359588623046875
+        },
+        {
+          "path": "candle/Data/Images/Normal/0994.JPG",
+          "sha256": "de2e5f4eaaed3c1db69ba69564f9f378465d5276d7a5b9c9b01326dbfa6ba9df",
+          "label": "normal",
+          "global_score": 2.962350845336914e-05,
+          "patch_score": 0.0018975138664245605
+        },
+        {
+          "path": "candle/Data/Images/Normal/0525.JPG",
+          "sha256": "93e0d2a0379c35ff893a1b0df6a399fb3496d59789b9a5c177e26aff75bde2ff",
+          "label": "normal",
+          "global_score": 3.0040740966796875e-05,
+          "patch_score": 0.002514362335205078
+        },
+        {
+          "path": "candle/Data/Images/Normal/0174.JPG",
+          "sha256": "1f19af9d1e8c384682dbc05f42af48106dcdc3b5efb49b50e9e60d9b1349ffd9",
+          "label": "normal",
+          "global_score": 1.52587890625e-05,
+          "patch_score": 0.007227480411529541
+        },
+        {
+          "path": "candle/Data/Images/Normal/0417.JPG",
+          "sha256": "c9de9768d4cd79255dbcd72bae5bb5d0000f9c9ee69b7562a1868b738874a8a4",
+          "label": "normal",
+          "global_score": 3.933906555175781e-06,
+          "patch_score": 0.0016216635704040527
+        },
+        {
+          "path": "candle/Data/Images/Normal/0629.JPG",
+          "sha256": "bb4f5511b31bc99829d1f296777cb2e5c2f6e424e0aaf1e0411ca857d2c436d5",
+          "label": "normal",
+          "global_score": 6.771087646484375e-05,
+          "patch_score": 0.0046749114990234375
+        },
+        {
+          "path": "candle/Data/Images/Normal/0694.JPG",
+          "sha256": "31eb7aa27f0ce9229875fa24c1b522b82e8e0be1ee657e01149d693601edaa70",
+          "label": "normal",
+          "global_score": 3.528594970703125e-05,
+          "patch_score": 0.008803725242614746
+        },
+        {
+          "path": "candle/Data/Images/Normal/0705.JPG",
+          "sha256": "cd2cfe3132d7a4456146bb77954930fc5a1dbc641e5516b60b587dc90ace6fda",
+          "label": "normal",
+          "global_score": 4.5418739318847656e-05,
+          "patch_score": 0.007811367511749268
+        },
+        {
+          "path": "candle/Data/Images/Normal/0935.JPG",
+          "sha256": "77332b09babc588e08550d5765bb071020f50482afa3f2112b05ab383b8fef39",
+          "label": "normal",
+          "global_score": 5.9604644775390625e-06,
+          "patch_score": 0.00282895565032959
+        },
+        {
+          "path": "candle/Data/Images/Normal/0892.JPG",
+          "sha256": "ebac59ac8d71c89ea4075886d3bffbd6c509315b8271bc5f86ceef887c5906ac",
+          "label": "normal",
+          "global_score": 4.3511390686035156e-05,
+          "patch_score": 0.001310110092163086
+        },
+        {
+          "path": "candle/Data/Images/Normal/0735.JPG",
+          "sha256": "f7162ce1da930d98fbd6cc4aad48d5db213e324b88155e5dd4883d23d63360af",
+          "label": "normal",
+          "global_score": 7.289648056030273e-05,
+          "patch_score": 0.002035379409790039
+        },
+        {
+          "path": "candle/Data/Images/Normal/0674.JPG",
+          "sha256": "980fba20e3d8d66e9d7c1643cda88ee87b91cee0c053ab3a80504cc82fecda01",
+          "label": "normal",
+          "global_score": 9.1552734375e-05,
+          "patch_score": 0.002619445323944092
+        },
+        {
+          "path": "candle/Data/Images/Normal/0196.JPG",
+          "sha256": "e292c57e7288272d6bc44f5b0354ab3bc9e7168b26cb32f27b6b567c60d92a50",
+          "label": "normal",
+          "global_score": 2.276897430419922e-05,
+          "patch_score": 0.002429187297821045
+        },
+        {
+          "path": "candle/Data/Images/Normal/0400.JPG",
+          "sha256": "74a031a7c9cfd62d82fe279a7eb0757ba1ecc2e2b03b0a484a4e72989d48be46",
+          "label": "normal",
+          "global_score": 7.3909759521484375e-06,
+          "patch_score": 0.0016821622848510742
+        },
+        {
+          "path": "candle/Data/Images/Normal/0483.JPG",
+          "sha256": "5bf94dc8271e3eeab7eb3535ccdba962101d088558f56f06723757997f623319",
+          "label": "normal",
+          "global_score": 6.67572021484375e-06,
+          "patch_score": 0.001502692699432373
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/009.JPG",
+          "sha256": "a015ce85aa10281bccc26b963c9400aef6882ad92dec2db5d934e79c1a1e44d8",
+          "label": "anomaly",
+          "global_score": 1.2099742889404297e-05,
+          "patch_score": 0.003201007843017578,
+          "mask_sha256": "7fb327dfb2f87a461e5954a6505e398910765c746ee9c03431a6496e75347603",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/097.JPG",
+          "sha256": "640406cfdf1a3de228aaeac43d063e17091457a2b08845a88b634148ca2c69c5",
+          "label": "anomaly",
+          "global_score": 8.165836334228516e-06,
+          "patch_score": 0.0030531883239746094,
+          "mask_sha256": "0007af88494663c29147ead05d3a0aa84369f60a0a5b5ad58e769c82f71548bd",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/051.JPG",
+          "sha256": "e5dc32a1a73252810c91140e444fb6757ff4173a4c6a10c34c85219de52fe6b6",
+          "label": "anomaly",
+          "global_score": 1.436471939086914e-05,
+          "patch_score": 0.0008882284164428711,
+          "mask_sha256": "328996f8189241adeec863b72a8bad9bae692b3823a565d3b27d56c94258c18c",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/037.JPG",
+          "sha256": "2bfbfcfee08cda4d6cba1381101de93ed918128c55a5ee2da3c2214e2be1bffe",
+          "label": "anomaly",
+          "global_score": 1.2278556823730469e-05,
+          "patch_score": 0.0031589865684509277,
+          "mask_sha256": "e6093ee052038fc045441694c68f37e258ed71596545d21d2c85f31b638345f3",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/095.JPG",
+          "sha256": "a6042c62da5de123b2bf39193d671d8af9decd6d8baf520431df36052d8e66a5",
+          "label": "anomaly",
+          "global_score": 6.526708602905273e-05,
+          "patch_score": 0.0012761354446411133,
+          "mask_sha256": "91a2437ca9ed0a6643b33a24ec43b4c0c295d74b4849715107ca8efba5c47ca2",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/002.JPG",
+          "sha256": "2f85fe439bcfe6cd120d84cc1fea37933d827a508549b0cf3f60ee595c87367a",
+          "label": "anomaly",
+          "global_score": 3.2007694244384766e-05,
+          "patch_score": 0.0018715858459472656,
+          "mask_sha256": "7dfc14c64e2c0e4a21676626f728477f9ae7e8fb0df61e84fc52fb05e8b57285",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/019.JPG",
+          "sha256": "26e8994377df592315f6fe95dddf1f4bf7fa11e1844dabf8b10183b70c803ff2",
+          "label": "anomaly",
+          "global_score": 1.4543533325195312e-05,
+          "patch_score": 0.00199204683303833,
+          "mask_sha256": "f6ed363664faffcc63299caffe780578b89e52216e52918a819c48c0fffc3b80",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/005.JPG",
+          "sha256": "db4d13adb2b47930feb10e0f6cd88ded671dca71987ab35cff50785081bc31fc",
+          "label": "anomaly",
+          "global_score": 4.5299530029296875e-06,
+          "patch_score": 0.0038279294967651367,
+          "mask_sha256": "36c307c6c84fd1e4b2df8d71ee15d45e690c09be69794a3eea3b98648b568c84",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/026.JPG",
+          "sha256": "4565500ee90130b187b6077c93db383ec825c2c19010f3b499586aa4796c3434",
+          "label": "anomaly",
+          "global_score": 8.445978164672852e-05,
+          "patch_score": 0.0021437406539916992,
+          "mask_sha256": "3a4f92f444e8dffda0722d68b231c52d2b21c469463c69ac0fc555903d563156",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/043.JPG",
+          "sha256": "757787523515151bac3eafaf0e5e544b3e2507c05c620ce9307c2c9fbf677401",
+          "label": "anomaly",
+          "global_score": 8.225440979003906e-06,
+          "patch_score": 0.0005775690078735352,
+          "mask_sha256": "8ef9e4fc87756cbe848ff5281708fba269b6fae0751293c405642308dc2b1d01",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/071.JPG",
+          "sha256": "2d2082119d5a00f6764aa3c2086a7ebaa746fc6ff2c873998ed40a65c9eb815f",
+          "label": "anomaly",
+          "global_score": 7.915496826171875e-05,
+          "patch_score": 0.003949522972106934,
+          "mask_sha256": "068108a3f4e874a7f4593e218a193c43af3421eef2c7381f17134a9bc9975627",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/075.JPG",
+          "sha256": "56b47a88e7611dce61fc642342e5dd846e69b40f094516d95458d0430f34e159",
+          "label": "anomaly",
+          "global_score": 9.47713851928711e-06,
+          "patch_score": 0.00373077392578125,
+          "mask_sha256": "d70eb334c556edbdec9e6993fcb865e48d2ee6ff905d0d601662e3a49f96eafb",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/022.JPG",
+          "sha256": "a84a9a364bf527803e035d51ce8fcd8c9550aba41a38f9a5c7586f14bf56afb5",
+          "label": "anomaly",
+          "global_score": 5.4001808166503906e-05,
+          "patch_score": 0.0009815692901611328,
+          "mask_sha256": "b0df09c843370ae7674b851551beccf9aa4bf880553d126a71586a46808eeffb",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/030.JPG",
+          "sha256": "7ad582c6d170757fc1596fccbcdb12faa72547ec4cf76fc76911aa8da128de2d",
+          "label": "anomaly",
+          "global_score": 1.8656253814697266e-05,
+          "patch_score": 0.0025267601013183594,
+          "mask_sha256": "73cafae3cf5035ab1e17137c41e47dbf735f55426f5c2d7f7ad5d64001c728f4",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/021.JPG",
+          "sha256": "003a9bd61bd32b9afd4fe17aa6459479aa8ae7860a891ab6a4f93d67c2cfcc46",
+          "label": "anomaly",
+          "global_score": 4.565715789794922e-05,
+          "patch_score": 0.0010378360748291016,
+          "mask_sha256": "6a4abf67de7d5854411a8c118f9b98d0602c2808ee47bee10d126b62d2c0152b",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "candle/Data/Images/Anomaly/065.JPG",
+          "sha256": "713c8a64eece26d6096eab201d817daa1c3088f3906fbdd8d5e51e73640b6482",
+          "label": "anomaly",
+          "global_score": 3.421306610107422e-05,
+          "patch_score": 0.0035137534141540527,
+          "mask_sha256": "6d65933b8623c0d4f73baf6d6041328d80031b0ca2f049a8031a54dd926d1fd8",
+          "top_patch_hits_annotation": false
+        }
+      ],
+      "errors": [],
+      "global_auc": 0.50390625,
+      "patch_auc": 0.45703125
+    },
+    {
+      "category": "capsules",
+      "reference": [
+        {
+          "path": "capsules/Data/Images/Normal/021.JPG",
+          "sha256": "c18b7433e96998ba2d2a454d85d385eae4bc89a9e96ba1dec4c6bfc82bf89430",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/399.JPG",
+          "sha256": "d8c81908f1cb4a2327d17851bceae8684c6990c35509ac7a9c8841d71eebb678",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/468.JPG",
+          "sha256": "48e42dcd14eb79d6a4f61a74efc2fd48a3b7509a8cb83fc97eb6c0c25cc6c4ce",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/153.JPG",
+          "sha256": "dd5553bf3cffe5176e76bccb58a82a43eace4a40ef817c27b2efa6c72aac4ea0",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/585.JPG",
+          "sha256": "a0cda59ea7205d1996d522dff0abfbe884f5ec37afce6ce742ea446ae5113941",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/349.JPG",
+          "sha256": "db1a3a3cab013ec28352595cb63dfbae3b0efc10c0afc3f1cdfc2b0dea60f90c",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/065.JPG",
+          "sha256": "ea0ff9a05750cb3e1886c2ce14924370c19dd95ce8ca4367a5fd8e21e4b094fd",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/502.JPG",
+          "sha256": "a166a0a17a575611e763e1c74aec0f9ed5f3892a961f76b5c9d94679caef91fd",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/119.JPG",
+          "sha256": "35e860ee8738d414e58e1226c8f358fc25683a9ac78c4be2e1fff22fb2369605",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/544.JPG",
+          "sha256": "033668490071eed2708f32893cd10dc4cdd7b003a9b408c4e2531fb9c9d211e1",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/001.JPG",
+          "sha256": "ba77cac2241a9841e7f594f0123a2ce0dcce4a6b7801ec0ba506eeee38378b11",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/075.JPG",
+          "sha256": "19a560a680868f762f2a3879a420288e7251d9545cad9d61c58c992121c91172",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/465.JPG",
+          "sha256": "82db2252d28f877b098b9dbe2bdf89c330c10d346af3302ffd055320092ec9c8",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/555.JPG",
+          "sha256": "a90743b60ef3230e23bc4b4b455aa31226854229d769d2c1e0ec71ad59be6d8a",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/124.JPG",
+          "sha256": "c1c316045b3d6d6ec34942f01149e297245c1d119095852c994764446b7110a8",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/045.JPG",
+          "sha256": "874220b2018210625a98e012931da860f8028ef1be5316eef3be0b93125cdfaa",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/203.JPG",
+          "sha256": "d315129494707c0ba2233e320a4a61cd8cf21be1420fdd48d1a82e5ed748f8e0",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/205.JPG",
+          "sha256": "90841cc0e62566b0637d101ea47484975a781dacbac11b4991efd8fce77fc391",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/129.JPG",
+          "sha256": "a2d0cc434a15bfa6a68fce267a329f4fb2e0357bc3954f02485e8b79b654abea",
+          "label": "normal"
+        },
+        {
+          "path": "capsules/Data/Images/Normal/173.JPG",
+          "sha256": "3ab3534521e2eb55cb07fa23af2b89dd44dfd68e1475acc7681155e8bbebc145",
+          "label": "normal"
+        }
+      ],
+      "heldout": [
+        {
+          "path": "capsules/Data/Images/Normal/457.JPG",
+          "sha256": "7886014e60447f10dbdbbb2f4b7c3e9bee4a21fc61ec73f00e574221eac9adc1",
+          "label": "normal",
+          "global_score": 3.445148468017578e-05,
+          "patch_score": 0.0016689300537109375
+        },
+        {
+          "path": "capsules/Data/Images/Normal/552.JPG",
+          "sha256": "7d306ca5c9ba6a8ebfe528b3f06496ab3c40c7047804ced444ac69d8338c41ed",
+          "label": "normal",
+          "global_score": 3.3974647521972656e-05,
+          "patch_score": 0.0013965964317321777
+        },
+        {
+          "path": "capsules/Data/Images/Normal/423.JPG",
+          "sha256": "47432e92d9c7a4c6e0196fbb91118b2a6f4c4582573a09298950783f3b69d09a",
+          "label": "normal",
+          "global_score": 5.1140785217285156e-05,
+          "patch_score": 0.0008480548858642578
+        },
+        {
+          "path": "capsules/Data/Images/Normal/490.JPG",
+          "sha256": "4f99fb08067e9b26930057d507b0e0ac0852a5fcdb35e041ad4d6503e3137204",
+          "label": "normal",
+          "global_score": 2.6702880859375e-05,
+          "patch_score": 0.0008192062377929688
+        },
+        {
+          "path": "capsules/Data/Images/Normal/488.JPG",
+          "sha256": "aee1c269ac0ccca27bead78bc466eca75eb7e9d515b738df24c2bc6c421afc6d",
+          "label": "normal",
+          "global_score": 2.8192996978759766e-05,
+          "patch_score": 0.001128077507019043
+        },
+        {
+          "path": "capsules/Data/Images/Normal/179.JPG",
+          "sha256": "f7ede2371eea009e6428ffb2a3b41ccc0b2500a46926826dc7a9b0c87fd06ccc",
+          "label": "normal",
+          "global_score": 2.3245811462402344e-05,
+          "patch_score": 0.0009769201278686523
+        },
+        {
+          "path": "capsules/Data/Images/Normal/394.JPG",
+          "sha256": "da4a388004bd44e953b429b3cb522967f5915c40af2c346bbf870dfa94dcb5e5",
+          "label": "normal",
+          "global_score": 2.0265579223632812e-05,
+          "patch_score": 0.0009720325469970703
+        },
+        {
+          "path": "capsules/Data/Images/Normal/208.JPG",
+          "sha256": "e2d40db957d6df882a1ca8261a00d6c731181b56e19092347e839f153b03818a",
+          "label": "normal",
+          "global_score": 0.00013267993927001953,
+          "patch_score": 0.002444624900817871
+        },
+        {
+          "path": "capsules/Data/Images/Normal/178.JPG",
+          "sha256": "d86eeb6a5f962e9306e42513b50e0d2120884219a7eb58eb5c59924c9bf171f9",
+          "label": "normal",
+          "global_score": 1.9311904907226562e-05,
+          "patch_score": 0.0007302165031433105
+        },
+        {
+          "path": "capsules/Data/Images/Normal/240.JPG",
+          "sha256": "3842ae719968508bcdcc6354d67c77fb0b85ed47964f5cf9e8ec291addab36fa",
+          "label": "normal",
+          "global_score": 2.4616718292236328e-05,
+          "patch_score": 0.0020341873168945312
+        },
+        {
+          "path": "capsules/Data/Images/Normal/261.JPG",
+          "sha256": "a815c0425a61085a2b3bc90ba7f88cf7cf5885ffb86d378cf182a7fc77f606ab",
+          "label": "normal",
+          "global_score": 4.285573959350586e-05,
+          "patch_score": 0.0010243058204650879
+        },
+        {
+          "path": "capsules/Data/Images/Normal/484.JPG",
+          "sha256": "90f77b8f1b21032c2169e9a4bcc3d4f3c5f45a3f7558e0a493dfb326413a6638",
+          "label": "normal",
+          "global_score": 2.6345252990722656e-05,
+          "patch_score": 0.0008399486541748047
+        },
+        {
+          "path": "capsules/Data/Images/Normal/525.JPG",
+          "sha256": "d75088d42ca70d2f73234b3ab6b46bc872a897d8b3db8f642f5fe26ed47a1f21",
+          "label": "normal",
+          "global_score": 4.4226646423339844e-05,
+          "patch_score": 0.0015916824340820312
+        },
+        {
+          "path": "capsules/Data/Images/Normal/174.JPG",
+          "sha256": "e7aa4f1fd5ce326ae06fc9944050ee58e2bc4d31a56dfac39f757b75282034e6",
+          "label": "normal",
+          "global_score": 0.00012063980102539062,
+          "patch_score": 0.0008846521377563477
+        },
+        {
+          "path": "capsules/Data/Images/Normal/024.JPG",
+          "sha256": "1b3651720330967edb1c43c81504162f3bf38d63c2afc8fb0aa3934df1a12652",
+          "label": "normal",
+          "global_score": 1.8715858459472656e-05,
+          "patch_score": 0.0012868642807006836
+        },
+        {
+          "path": "capsules/Data/Images/Normal/172.JPG",
+          "sha256": "e4782290d3911d15fcb8f06180ce98b9e63b2ec60deebd9a40fc50270292f9b5",
+          "label": "normal",
+          "global_score": 2.7060508728027344e-05,
+          "patch_score": 0.001963019371032715
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/038.JPG",
+          "sha256": "23110f3f90c401597b6d7e359a7752838384329020e749a3477e0f4c19674a25",
+          "label": "anomaly",
+          "global_score": 8.249282836914062e-05,
+          "patch_score": 0.002014756202697754,
+          "mask_sha256": "40cbcdb3e7c95fe8213e17c6c58923322aa764e04b1ad8a922ca95c00679bc93",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/011.JPG",
+          "sha256": "f39b09d8462fd721cb696b8a9456ac220c140d0245c8036e58e8a56f90cc46ae",
+          "label": "anomaly",
+          "global_score": 1.7881393432617188e-05,
+          "patch_score": 0.0008271336555480957,
+          "mask_sha256": "40384e872296ea78c84f5dadf079b619ab7262bc24df09dc0d9d9a948e2ea022",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/080.JPG",
+          "sha256": "f036a5bda334fa194f7d1d5d111d2e35891c2af1949bd1deff40b55fa10aa0c4",
+          "label": "anomaly",
+          "global_score": 0.00016045570373535156,
+          "patch_score": 0.004750370979309082,
+          "mask_sha256": "3f01f2334ba4e17cf82f4eb37a7d063dda11240cea5816cd8af5deba3f933cdd",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/025.JPG",
+          "sha256": "00bba28d1061cdd0d886838edb2a0ea5035311406172cb0f4bad63d5d09b5248",
+          "label": "anomaly",
+          "global_score": 0.00035893917083740234,
+          "patch_score": 0.002980172634124756,
+          "mask_sha256": "f6a21a479c9346ae68113e542b2357cbd06d8de5ee3f3d7a00a7ee8b1ad719f0",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/092.JPG",
+          "sha256": "cdeed72e5f7ea009261a76799c72c3840a88e2570a3d4a7a0698c08fe58fae67",
+          "label": "anomaly",
+          "global_score": 2.86102294921875e-05,
+          "patch_score": 0.0011398792266845703,
+          "mask_sha256": "231b71ffed9987880d94c6fec8bb82cca1cf36494d1aa83559661706e9a4b53e",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/004.JPG",
+          "sha256": "ef6c0b8b14447ca8e1ae5b1b51ff1543d406a8c80549f432c4b08a5dece865c2",
+          "label": "anomaly",
+          "global_score": 4.1365623474121094e-05,
+          "patch_score": 0.0011410117149353027,
+          "mask_sha256": "80980eaf9947b745d9097e57ba45e379a0399cf34560acf23009539cbcdda549",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/072.JPG",
+          "sha256": "6bea7a677e3c5e56d56036157a8b3ba41f6b2efbcc15ce93f684189132e4d3fc",
+          "label": "anomaly",
+          "global_score": 7.092952728271484e-05,
+          "patch_score": 0.001208662986755371,
+          "mask_sha256": "c12a162b79f45857f49e5eb256e3b43400e4396db8d4699106b93492a06eb1cc",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/089.JPG",
+          "sha256": "1cb3d5f9e42bc6f5bf131a32f5ea83938d4ac59d981f336da03b70b7dfd52c9e",
+          "label": "anomaly",
+          "global_score": 0.00019788742065429688,
+          "patch_score": 0.004225194454193115,
+          "mask_sha256": "b0f1236982e548ec6307484f3e506415cf3cdd5b9241fb45419721d4db1fe879",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/056.JPG",
+          "sha256": "b04a27e2687de5cc064b577c418b5b120a4c8bc008a1f458a28aa5d3d9fe459e",
+          "label": "anomaly",
+          "global_score": 1.609325408935547e-05,
+          "patch_score": 0.0010685920715332031,
+          "mask_sha256": "3dc4ee5eca48a6dceec300ec604af05a9367707b4640285269c07d85e174a853",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/007.JPG",
+          "sha256": "6f1a7111cd50319b49acb816e003510d874ed635d985c06f6a7e4dfb15634c3f",
+          "label": "anomaly",
+          "global_score": 2.6702880859375e-05,
+          "patch_score": 0.0014771223068237305,
+          "mask_sha256": "095a3a9e737c258c2a8477c5e5fba88409ecf22fbb86b1636a826c24b1636400",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/031.JPG",
+          "sha256": "ef710c089e5b07763e0f90bee9c7fb04d8b49b5c575e0077ad8d5737b6e67fd5",
+          "label": "anomaly",
+          "global_score": 6.091594696044922e-05,
+          "patch_score": 0.0008108615875244141,
+          "mask_sha256": "e59963cb77ffa30c1ab0e4be40f010def7ba91eb9720a9b3396237d489e884d7",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/027.JPG",
+          "sha256": "14e6beb9c3affbe2b282ec00eb1a0c01c98585b2581bc7d21bf8a693116c92e0",
+          "label": "anomaly",
+          "global_score": 6.413459777832031e-05,
+          "patch_score": 0.003194868564605713,
+          "mask_sha256": "e351dff695272b76d57129a9d51091fcbb3a2d9e2882c227412229e38a8c0211",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/069.JPG",
+          "sha256": "6ab09dd08c87a5ff2eee97b1076b2a957f5d9b65582eb6805979f8a598dd9c13",
+          "label": "anomaly",
+          "global_score": 5.91278076171875e-05,
+          "patch_score": 0.0018492937088012695,
+          "mask_sha256": "be2a009ebf57329f49d694021ae05f364d522064a21f8de655562c4d650dae8c",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/051.JPG",
+          "sha256": "4b5bc576fa6609ec503eb65e290426669eb09a5dcf41f0ca24118057b6fda38c",
+          "label": "anomaly",
+          "global_score": 8.0108642578125e-05,
+          "patch_score": 0.0011020302772521973,
+          "mask_sha256": "f43507e195a4fbb460f2078e756ee6ab36f2cf493661c0209ca43570fba24a93",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/079.JPG",
+          "sha256": "93e28352764cb141dc3334e329545159679327e7ac0bd2747fe7f4e01163ba74",
+          "label": "anomaly",
+          "global_score": 3.445148468017578e-05,
+          "patch_score": 0.0010007023811340332,
+          "mask_sha256": "ad76364f473271620ebaf32c47ae22ae32f933cdcf62aa2c0e427dc01793f325",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "capsules/Data/Images/Anomaly/037.JPG",
+          "sha256": "477326dc4d161a22010c257bccf3354ce4ae63e6165c436708f2374821eabc6e",
+          "label": "anomaly",
+          "global_score": 8.505582809448242e-05,
+          "patch_score": 0.0022623538970947266,
+          "mask_sha256": "cd7687ae5f16fbb368ee84046ee2d201e3e28bccdc5047d1404f76eab10defed",
+          "top_patch_hits_annotation": false
+        }
+      ],
+      "errors": [],
+      "global_auc": 0.71484375,
+      "patch_auc": 0.6640625
+    },
+    {
+      "category": "pcb1",
+      "reference": [
+        {
+          "path": "pcb1/Data/Images/Normal/0146.JPG",
+          "sha256": "14e2213758fa8daa7b3a2831c86157698bde0cfacbec858a7eb90e72c7e7e4c4",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0498.JPG",
+          "sha256": "eb438c9d146c57dce65aacb54bdb78de819407f961b790815d65680bd8d74797",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0955.JPG",
+          "sha256": "48338feb14776873cd290fc7d19e7dd3d670e0f7b1f0e180396483b4251e018c",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0880.JPG",
+          "sha256": "8ba0a1a4a1a3b5d03387b07819ebe8fd4758696eb1ece8931e0e3e2dd267ac5b",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0412.JPG",
+          "sha256": "036365146262a213743e560f0ae7fcc79e8cfe6eed76a7a490115af7dc022a91",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0636.JPG",
+          "sha256": "035412e9b5095986c4d7355e618cc9549e784617a12687d2b6509e3f216e4bf2",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0387.JPG",
+          "sha256": "0573fc9fd40b9470a5ba0a8a1abc400c2dc6c198ae7e54a3f5d982f80c2a6189",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0616.JPG",
+          "sha256": "9de4f5b6dc0140d9ab6902463e22b7a658e1081eefcf074987fdb9220f23be17",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0410.JPG",
+          "sha256": "ae9249765c4037e805558abd9602e252dacb27f5136bfe74283669c7d3df70fb",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0653.JPG",
+          "sha256": "308af1e3dab547dbff058f61a15f854534cc8a904dd2771db712f698cdd5b698",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0998.JPG",
+          "sha256": "99ddcf10def929bc18d33e0a1125534cfd18492dd2deb2a0ef127d0a0d74c175",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0687.JPG",
+          "sha256": "d9a478b1ca8c6e5d402a58b2f4581bf17ed8f06efc46cd3fd306a6f036cec574",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0997.JPG",
+          "sha256": "759bda27d23b99f34b5ae76ecef2610eb7eb13c62018e10eefe9eda47437f6e5",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0251.JPG",
+          "sha256": "9ab357cadb50eb0513de47f59c123deafcf6b8bf239331860cafcbba35e63741",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0399.JPG",
+          "sha256": "67e3578afcd14d838f44dc5ed54a9076a8e7ba659d434c6dd3b73bf839666ce4",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0978.JPG",
+          "sha256": "dd7e26aa8a1d59474d0ecb1a48ad31df667aecf33e10a64c97a9e986ff02f9da",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0894.JPG",
+          "sha256": "16d0b214bfd97966d9eb9eef96043fa5afda7734033a8f255a736516c4f4a900",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0003.JPG",
+          "sha256": "46718ee7f5b8057dfb2f8ef5e35e285a3f14e99752ce38b818071eb571b6180f",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0470.JPG",
+          "sha256": "118ed904651cda4fd22fc4ae8b867b84a87adac07bd0ea798202fb8ab70c716a",
+          "label": "normal"
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0473.JPG",
+          "sha256": "76926652285872abd866fe42ff32d42d5535276f8a8db03c619aafb2b7f01d58",
+          "label": "normal"
+        }
+      ],
+      "heldout": [
+        {
+          "path": "pcb1/Data/Images/Normal/0514.JPG",
+          "sha256": "53f7a0724bd467bbd58f9616e1e4f8f0d21c601b1c75abd3fe96530d8d895736",
+          "label": "normal",
+          "global_score": 6.079673767089844e-06,
+          "patch_score": 0.0009834766387939453
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0208.JPG",
+          "sha256": "c1a9dbc7442f0b52d6400cbabe28f21a380fac8c452b65dd3e5c9d8d910895f5",
+          "label": "normal",
+          "global_score": 3.159046173095703e-05,
+          "patch_score": 0.002089262008666992
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0735.JPG",
+          "sha256": "c198d31240cd23d469ced09c55a8ddac9cf555bb869e5acefaf9ab2483a9e51e",
+          "label": "normal",
+          "global_score": 8.881092071533203e-06,
+          "patch_score": 0.0007503032684326172
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0172.JPG",
+          "sha256": "4ac49a07beb199de519ea24ff45283bf60301808f76bc8ad6d491fefc4ee9a32",
+          "label": "normal",
+          "global_score": 4.887580871582031e-06,
+          "patch_score": 0.0016219615936279297
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0621.JPG",
+          "sha256": "2b921c6fdca28b7170e30e05e217ba74cf7cf6f743f8448cdb9c2048b4b4e9a1",
+          "label": "normal",
+          "global_score": 8.463859558105469e-06,
+          "patch_score": 0.0007541179656982422
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0674.JPG",
+          "sha256": "efcdfed11141ed54759884ed0fce8f3aab8e7cb16cb8b3be9f428b80a0a341f0",
+          "label": "normal",
+          "global_score": 1.049041748046875e-05,
+          "patch_score": 0.0007027387619018555
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0725.JPG",
+          "sha256": "9a86c52d1f27298cc199874430e96cde30c275184880099163b50176a9d23698",
+          "label": "normal",
+          "global_score": 1.1205673217773438e-05,
+          "patch_score": 0.0004068613052368164
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0377.JPG",
+          "sha256": "23543934da28485f68e78c30b295a4f485d8d2c62956dd382ef0aae2eebc452c",
+          "label": "normal",
+          "global_score": 3.337860107421875e-06,
+          "patch_score": 0.00038743019104003906
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0952.JPG",
+          "sha256": "a17f22633c42047d80eb9694e756a29a47a7a8ab1dc3060f7024787577b7f794",
+          "label": "normal",
+          "global_score": 8.58306884765625e-06,
+          "patch_score": 0.0003343820571899414
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0174.JPG",
+          "sha256": "feae6b86a1ca9b17e8141619f0993c376935a0297564a87f6749cef47d12aec9",
+          "label": "normal",
+          "global_score": 1.9431114196777344e-05,
+          "patch_score": 0.002470076084136963
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0170.JPG",
+          "sha256": "16ccb02058c725dbcb56198bf4bdc5c8e6bc787588e401e58f7a96c9cd205022",
+          "label": "normal",
+          "global_score": 9.059906005859375e-06,
+          "patch_score": 0.0007805824279785156
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0705.JPG",
+          "sha256": "72207fb8941a9b099cfa1e163d12900e11743696fb2e0eb45e256374af9345ea",
+          "label": "normal",
+          "global_score": 8.58306884765625e-06,
+          "patch_score": 0.0005692839622497559
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0552.JPG",
+          "sha256": "7d6296f85ab9be88ecb31d1e9511f583d9e0f95e1c9f39b26972807049bdcc72",
+          "label": "normal",
+          "global_score": 1.811981201171875e-05,
+          "patch_score": 0.0007683038711547852
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0294.JPG",
+          "sha256": "d82a692188ecfc99b2e9a2bc31de1906d73239915f2fc5ce32925427ae34796d",
+          "label": "normal",
+          "global_score": 6.9141387939453125e-06,
+          "patch_score": 0.0010792016983032227
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0935.JPG",
+          "sha256": "941184de522c6c977bc2c721f1c550338b5eb9a3132de2f2cafd10bcb9ceb763",
+          "label": "normal",
+          "global_score": 1.245737075805664e-05,
+          "patch_score": 0.0005093812942504883
+        },
+        {
+          "path": "pcb1/Data/Images/Normal/0159.JPG",
+          "sha256": "0cdd28b289d8e03dfaa05b904ed26dc2c33cc57da555d29f660d0f3478c3d92f",
+          "label": "normal",
+          "global_score": 8.821487426757812e-06,
+          "patch_score": 0.0009100437164306641
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/013.JPG",
+          "sha256": "a6af4b64c782a392aa0d3cd033ca64ab9a56b3ab5b907bd164fc8751a633855a",
+          "label": "anomaly",
+          "global_score": 1.800060272216797e-05,
+          "patch_score": 0.002086341381072998,
+          "mask_sha256": "a737cd331cd3d5c707693f3696cb3f0a1a8c47c9f8caea03b6a4ef119ad744f1",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/012.JPG",
+          "sha256": "a03687541d90e7e9f62b884fb049bd8eaacdefb82e868d9bff22654203220047",
+          "label": "anomaly",
+          "global_score": 3.2782554626464844e-06,
+          "patch_score": 0.00040280818939208984,
+          "mask_sha256": "c1fbd62a02f4763abcd386c788200a832c0b150f65a3cc2349ae4cc6e8950b60",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/073.JPG",
+          "sha256": "f2c672946729be8bc2ab5aeb0e9c3a0f5e126b7dac16a5f54c0a37e736282bf0",
+          "label": "anomaly",
+          "global_score": 1.2576580047607422e-05,
+          "patch_score": 0.0006467103958129883,
+          "mask_sha256": "78d36eace685a622f870c7e7311fbf160c823efddad620feaa738a8093233a24",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/002.JPG",
+          "sha256": "9f297d7f791bcf17ec97f3275ff3bd2a1ab9988dc5d57fc3767eaf2741b92a98",
+          "label": "anomaly",
+          "global_score": 7.975101470947266e-05,
+          "patch_score": 0.0025535225868225098,
+          "mask_sha256": "a097ca7f9205043e8808c3479869dcf11760899c9ec6d7b131e195aac8df50d3",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/075.JPG",
+          "sha256": "0a85ad297d464dc303892f0c682e75ffb5f77e1d3df10fcf43787a35fcda8efb",
+          "label": "anomaly",
+          "global_score": 2.7179718017578125e-05,
+          "patch_score": 0.0008175373077392578,
+          "mask_sha256": "d4f9ee23d0ac39861719bd9efa10a562e6f988dc10cc2a0443ad9b700def82df",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/004.JPG",
+          "sha256": "cf562b8b172b50417487d0640885c1d89b930492b4524b68c9fd4cc003dee643",
+          "label": "anomaly",
+          "global_score": 0.00012803077697753906,
+          "patch_score": 0.002901732921600342,
+          "mask_sha256": "c1f1bd039b539ed56697bbeafef4f2701687372a2dabd6355503c8af1f4f2299",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/028.JPG",
+          "sha256": "edba03ade1f2b6b7e4c070bfefbfa033fd47e95e948ff7bc68e83f2128214619",
+          "label": "anomaly",
+          "global_score": 2.2172927856445312e-05,
+          "patch_score": 0.0014848709106445312,
+          "mask_sha256": "842a710ff0176c094b8ae40bb2d0f3c77e21228cb167d583717900b7042b68e4",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/035.JPG",
+          "sha256": "ba73510acb40187812128974425c765fc35eac2816f2c51e173795bd4c5e4df1",
+          "label": "anomaly",
+          "global_score": 1.049041748046875e-05,
+          "patch_score": 0.0005661249160766602,
+          "mask_sha256": "d650e94e8a482f935b613f870efb829e63fbf76ac3da085646578d8c352218aa",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/077.JPG",
+          "sha256": "fb351afdcdf521a408aca539c10ea1822e70fe6301efd34664c6b91530cd8b26",
+          "label": "anomaly",
+          "global_score": 9.059906005859375e-06,
+          "patch_score": 0.0005537271499633789,
+          "mask_sha256": "6298f54e8a1f6c6daf94aab7350493ebbd1453abd969c2d07aad9a94c1d1a7b4",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/046.JPG",
+          "sha256": "903f3e5f6ec4f5fbcd4f2472f688356ac6709bd2dd7e91237ce8c8ee32b528a7",
+          "label": "anomaly",
+          "global_score": 3.594160079956055e-05,
+          "patch_score": 0.005206108093261719,
+          "mask_sha256": "46d677ee5d349df1b429b190e35af61e1c575936b3de25b89ddca1a05ee3d4ba",
+          "top_patch_hits_annotation": true
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/086.JPG",
+          "sha256": "ba17adea64c5aff07f0d87a5eb41c01938cd13780ab4d5c5152f622a44933a24",
+          "label": "anomaly",
+          "global_score": 5.1856040954589844e-05,
+          "patch_score": 0.001122593879699707,
+          "mask_sha256": "7ffa048f5b2dbd88335d9109608a138b3600823556c8d7f81077b8c89dc7b211",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/007.JPG",
+          "sha256": "404172cb52c7abd585973ed4b30cfe01aaf33ce83c7971327153346a0f79dcb7",
+          "label": "anomaly",
+          "global_score": 7.82012939453125e-05,
+          "patch_score": 0.000807344913482666,
+          "mask_sha256": "34d3fa35753f44857aca156d57d92027c8f96fd96103146ba9c1c68d9b4b70cc",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/065.JPG",
+          "sha256": "34e36bacabeda8ad3877a7ef206eb9370e6c4e0594e1ee8f9c2803cf93b46988",
+          "label": "anomaly",
+          "global_score": 1.7344951629638672e-05,
+          "patch_score": 0.0007312297821044922,
+          "mask_sha256": "1a98a1141391d98d00e728798b5203dfc1cfd458a1bf341f560a9786f4987f26",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/018.JPG",
+          "sha256": "4a547d79fee844759b73d4b5dceaecec31899a0771ff6e3f2c4c48dde175c7d9",
+          "label": "anomaly",
+          "global_score": 3.9696693420410156e-05,
+          "patch_score": 0.0010180473327636719,
+          "mask_sha256": "4883a72a79bea9e707bff9c9711d9fbd2f7c7ef8a60c035bb7a9f171d6851146",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/024.JPG",
+          "sha256": "2b2f19d8bfbb2761a5f2b3afba2d73f04435eb68d5f10a590a2d9de74a3475c5",
+          "label": "anomaly",
+          "global_score": 1.1444091796875e-05,
+          "patch_score": 0.0012007951736450195,
+          "mask_sha256": "97e1f772ee42acbb1e6d8122d17e68f9d4c34ac87a3d08d9721534d63c63d277",
+          "top_patch_hits_annotation": false
+        },
+        {
+          "path": "pcb1/Data/Images/Anomaly/096.JPG",
+          "sha256": "2647a328727d167a88450ae842b959cbd07ac5ce148eb7069ec9cd4415c2416f",
+          "label": "anomaly",
+          "global_score": 1.609325408935547e-05,
+          "patch_score": 0.00043833255767822266,
+          "mask_sha256": "35fe2bdfc1a70b29837fd45e9eea3aa7ac138b34e7b8417920b0cbf366861dfe",
+          "top_patch_hits_annotation": false
+        }
+      ],
+      "errors": [],
+      "global_auc": 0.8203125,
+      "patch_auc": 0.61328125
+    }
+  ],
+  "forensics": {
+    "model_sha256": "7c65b8ec821821c298e995db8e2efffe31b4b2293fc72f7be2c7af2432ce9d91",
+    "cases": [
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0176.jpg",
+        "sha256": "af45d86f2a75fd1a469b659c6ece8b0d0a56bf4c237250c4e0deb35e43885175",
+        "center_score": 0.3612412276206603,
+        "regional_max": 0.3612412276206603
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0347 (6).jpg",
+        "sha256": "f37b60a9813a8f5dee8de0c4e104b3c541f79fc0f4d97ae113d9d8929f4935ca",
+        "center_score": 0.7828808870911187,
+        "regional_max": 0.7828808870911187
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0561 (6).jpg",
+        "sha256": "7ea8d6b7da452ae2f7408e9d3daaf85d0a7f8ed0ec5a75ba9d1870bea71e8c2e",
+        "center_score": 0.9342260187124036,
+        "regional_max": 0.9342260187124036
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0125 (6).jpg",
+        "sha256": "e86dcd0d5d243992970ce62e2f598be862fa83847307c5726c8a4da48475dccc",
+        "center_score": 0.742553904099568,
+        "regional_max": 0.742553904099568
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0611 (9).jpg",
+        "sha256": "7615977227d3c74963a22ac4cc68bdd87343aae24353599ae3b898f2cf7fd9aa",
+        "center_score": 0.4517614667634975,
+        "regional_max": 0.4517614667634975
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0892 (9).jpg",
+        "sha256": "db3bf58dd641c22b8e2c633a7bb7b57d59bd67178bd9d07b6286855f0c34c722",
+        "center_score": 0.6613778281945353,
+        "regional_max": 0.6613778281945353
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0961 (9).jpg",
+        "sha256": "74c85b3de78c6074ccc12604abce1cb2675d9fb9050742d5fb43df754268bce7",
+        "center_score": 0.8263998675072433,
+        "regional_max": 0.8263998675072433
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0867 (2).jpg",
+        "sha256": "62af2ae7d00841bf4b45b4ee0a003b4870e8001047e793a826913cfb646fd4f7",
+        "center_score": 0.8958880776774335,
+        "regional_max": 0.8958880776774335
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0857 (9).jpg",
+        "sha256": "435da6af982ac3eac9e62822aa21188d9646e34c5aafc7c8cd838866e7c6712a",
+        "center_score": 0.6958392512028124,
+        "regional_max": 0.6958392512028124
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0505 (9).jpg",
+        "sha256": "4a788259a7d492f7e06da5827217147b23708a202bcb358571ecb722fac27725",
+        "center_score": 0.6950629676126664,
+        "regional_max": 0.6950629676126664
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0754 (4).jpg",
+        "sha256": "60a7baa414f8e433335d48c06fed1115f7b6305fdffe9d8830c8c916e26e14d9",
+        "center_score": 0.5023180527309158,
+        "regional_max": 0.5023180527309158
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0015 (5).jpg",
+        "sha256": "f45598a6d5fdfe2b9993dc7f01b6215b3c0030865a53dd176685f4e7eb624d16",
+        "center_score": 0.7235015776755784,
+        "regional_max": 0.7235015776755784
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0372 (5).jpg",
+        "sha256": "9a843b69abf85d63ee5d7afa05e955a3dd85fc9a5f93cf8ba5b142e3a7c9d008",
+        "center_score": 0.7086614047791032,
+        "regional_max": 0.7086614047791032
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0368 (3).jpg",
+        "sha256": "cb191b08643858332779b119f6e076452ab91bb9fc5723b77c99cb6a3a20916b",
+        "center_score": 0.8043022070331672,
+        "regional_max": 0.8043022070331672
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0928 (6).jpg",
+        "sha256": "e4824547cc568fa5c71c7c07b00b71d98a89071ca19bab19bfc2f7c504680163",
+        "center_score": 0.5529377179992963,
+        "regional_max": 0.5529377179992963
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0360 (4).jpg",
+        "sha256": "c244bbd0de720c105e5ff435b1e3092ce8d70218e5a50a7a69c40c08d04dfec2",
+        "center_score": 0.7375574099515095,
+        "regional_max": 0.7375574099515095
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0175 (7).jpg",
+        "sha256": "fa2e1a7f0c2eb55bdd76163ddce486f01ade027e96998dae52a5365cca0781b8",
+        "center_score": 0.8918930547120129,
+        "regional_max": 0.8918930547120129
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0255 (2).jpg",
+        "sha256": "b2f59e955b7e39a0893e0ada0a648488922ccd456cfb0a2a7568f81c9ecbd433",
+        "center_score": 0.4900994502869545,
+        "regional_max": 0.4900994502869545
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0465 (9).jpg",
+        "sha256": "ee1684377516f756c457e7d59315fe48744c4cdf5cd2b508ad9833b78f370bd1",
+        "center_score": 0.8875189488483316,
+        "regional_max": 0.8875189488483316
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0480 (9).jpg",
+        "sha256": "6875113fbcc109938d5f57a2b178906b5fb61a6fcc4ae2268c7582db2b48e070",
+        "center_score": 0.4162375149034145,
+        "regional_max": 0.4162375149034145
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0710 (8).jpg",
+        "sha256": "4223a2236ae469dcf9d25e27e69a37e19374d083e7fe66643ba3c91ee6f87267",
+        "center_score": 0.857457021272941,
+        "regional_max": 0.857457021272941
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0839 (10).jpg",
+        "sha256": "5a031fdac6fe898db472013da9dfeff5ad720bbd3945111f65161b52a6390fd8",
+        "center_score": 0.6138420833919128,
+        "regional_max": 0.6138420833919128
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0744 (6).jpg",
+        "sha256": "a2c74516ee19b5a135857e348726819bcc00c4167b133c06c7323443f2983489",
+        "center_score": 0.8325001510692522,
+        "regional_max": 0.8325001510692522
+      },
+      {
+        "label": "REAL",
+        "path": "CIFAKE/test/REAL/0944 (7).jpg",
+        "sha256": "af83510cf66920995e2bfa67073f6834ab479275031934271b093d1487d1b650",
+        "center_score": 0.5501456790473713,
+        "regional_max": 0.5501456790473713
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/795 (9).jpg",
+        "sha256": "4f58c3e7c37d5af290fc695fbfb007ac0ae76088bf11137f819c56f9beaad773",
+        "center_score": 0.7388896801350883,
+        "regional_max": 0.7388896801350883
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/901 (8).jpg",
+        "sha256": "ad2bdc587e7b9347e34facebeb130bd3819e49e76ee2b4cdc6e7d176d68d3b73",
+        "center_score": 0.9137515754671967,
+        "regional_max": 0.9137515754671967
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/104.jpg",
+        "sha256": "61681d8ba4a8ef3d285c12e2a6a5b0d11dcb08fe02c8d80fe3ae3c7355852705",
+        "center_score": 0.7505681115269708,
+        "regional_max": 0.7505681115269708
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/350 (2).jpg",
+        "sha256": "e4a763ad57b36a8c7d8539d3fd0db317cd95df7fbc5103faa7185fd24d791d45",
+        "center_score": 0.7159266897792923,
+        "regional_max": 0.7159266897792923
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/447 (8).jpg",
+        "sha256": "62aaeaae0a383f30aec45d17ff4de6cd1d6361172e056a0f6c81aa38d39a43f8",
+        "center_score": 0.9457686505653091,
+        "regional_max": 0.9457686505653091
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/269 (9).jpg",
+        "sha256": "76ca786405e1e2bebf9642be576bb0c6f8ca9870c705455e610f6c3360237bd4",
+        "center_score": 0.38110695034905445,
+        "regional_max": 0.38110695034905445
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/96 (9).jpg",
+        "sha256": "cb029ebe86f1959c0193973e9ba01022da1ccdad128731d9378f2e54af702ccf",
+        "center_score": 0.8669548854043134,
+        "regional_max": 0.8669548854043134
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/356 (3).jpg",
+        "sha256": "7435ba655af3e9eaa0b7989eb825990b324a208f022b9d275197007ae68ce875",
+        "center_score": 0.5416888118750074,
+        "regional_max": 0.5416888118750074
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/643.jpg",
+        "sha256": "4dad2a01937d7a93e9962787c0ad70cd85126aaba30e39903a160c61b1ea5dc0",
+        "center_score": 0.6193656156949526,
+        "regional_max": 0.6193656156949526
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/820 (10).jpg",
+        "sha256": "59532717e2279b86f69c806704c016c028e8952d9f6da14b7dbbd2a6c0c329ef",
+        "center_score": 0.760173558061435,
+        "regional_max": 0.760173558061435
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/246.jpg",
+        "sha256": "46dd3fcc29b2ebe4413c5b864aff587e916e561532d2e791c6e1b0178f7799c0",
+        "center_score": 0.7094290836953494,
+        "regional_max": 0.7094290836953494
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/160 (4).jpg",
+        "sha256": "d5c3af68a209e1125ca63fa4d1a1d9dcd4eb37f90000b0dd5918f6e7569a3277",
+        "center_score": 0.9082070641102197,
+        "regional_max": 0.9082070641102197
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/535 (10).jpg",
+        "sha256": "147dfe1707a0ab1828dc5a2dd94bc88d235383f24142b8603a4694e843a0fc20",
+        "center_score": 0.664639084337502,
+        "regional_max": 0.664639084337502
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/248 (2).jpg",
+        "sha256": "e681d00c6f95eb7177c21a493951cb4b42ba6d4e07ceee5508b0d63bc69ab7aa",
+        "center_score": 0.919144408456413,
+        "regional_max": 0.919144408456413
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/470 (5).jpg",
+        "sha256": "2f8402f6b4d5ad80da8a252754abf7c14ce949d28c18befb9697823a9579be1c",
+        "center_score": 0.7857653691847158,
+        "regional_max": 0.7857653691847158
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/34 (6).jpg",
+        "sha256": "68d3007e168abc94f0f792e06d88b3bc817531e4050fc1544c40283a05bac8fb",
+        "center_score": 0.9584694973710953,
+        "regional_max": 0.9584694973710953
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/150 (5).jpg",
+        "sha256": "9983d5d771bdcea08c3df79b56b656afac55079c93c4dce98a4a58a87296b7d2",
+        "center_score": 0.9220662323239412,
+        "regional_max": 0.9220662323239412
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/632.jpg",
+        "sha256": "59d71c07e2d4dfab66ae7dfa2bb8d5f4a83bc02bc557565eb4bdb4ba22668acd",
+        "center_score": 0.7162229826725673,
+        "regional_max": 0.7162229826725673
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/391 (3).jpg",
+        "sha256": "cf96867ab87de1045010b53cbc57d89fec61967ae3132e48bc3ecab0c72088ce",
+        "center_score": 0.5924051339996607,
+        "regional_max": 0.5924051339996607
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/726 (6).jpg",
+        "sha256": "22e4d01e47e17698a92d2e05fc8c605ea9e004e3957f48d66d02e36464bd1711",
+        "center_score": 0.9105792310331255,
+        "regional_max": 0.9105792310331255
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/7 (6).jpg",
+        "sha256": "db6318f0b680093c9064e2e0883ded28353d497d85c01dfd2e4c120b9eb5b442",
+        "center_score": 0.9292844309425304,
+        "regional_max": 0.9292844309425304
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/399 (9).jpg",
+        "sha256": "27e30947fb86c5f24111334ae8c44bf0532b382dbc4a0192ecb50645a2a126d8",
+        "center_score": 0.7835429891682808,
+        "regional_max": 0.7835429891682808
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/332 (9).jpg",
+        "sha256": "092c1307fe9d123d6724d166b6e53f4e8e9157e6bb70b1eefcb4b313067c9300",
+        "center_score": 0.2367794085348093,
+        "regional_max": 0.2367794085348093
+      },
+      {
+        "label": "FAKE",
+        "path": "CIFAKE/test/FAKE/518.jpg",
+        "sha256": "9a96bd7acfd800dda44d299b276109b888d051644c62331d05124f772234f885",
+        "center_score": 0.36922516267776745,
+        "regional_max": 0.36922516267776745
+      }
+    ],
+    "errors": [],
+    "whole_image_auc": 0.6059027777777778,
+    "synthetic_region_pairs": [
+      {
+        "real": "CIFAKE/test/REAL/0176.jpg",
+        "generated": "CIFAKE/test/FAKE/795 (9).jpg",
+        "control": {
+          "center_score": 0.31334159723984895,
+          "regional_max": 0.7029902170580896,
+          "regions": [
+            0.31334159723984895,
+            0.7029902170580896,
+            0.30608927958544824,
+            0.49853553296677044,
+            0.51504349276503
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.28620918232552883,
+          "regional_max": 0.6233761431930588,
+          "regions": [
+            0.28620918232552883,
+            0.6233761431930588,
+            0.30608927958544824,
+            0.49853553296677044,
+            0.51504349276503
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0347 (6).jpg",
+        "generated": "CIFAKE/test/FAKE/901 (8).jpg",
+        "control": {
+          "center_score": 0.6365974481041824,
+          "regional_max": 0.6365974481041824,
+          "regions": [
+            0.6365974481041824,
+            0.4398636090224138,
+            0.4431995674098385,
+            0.3362302688080445,
+            0.4804407232425057
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.762634504971018,
+          "regional_max": 0.9156318435194611,
+          "regions": [
+            0.762634504971018,
+            0.9156318435194611,
+            0.4431995674098385,
+            0.3362302688080445,
+            0.4804407232425057
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0561 (6).jpg",
+        "generated": "CIFAKE/test/FAKE/104.jpg",
+        "control": {
+          "center_score": 0.9108358896387547,
+          "regional_max": 0.9108358896387547,
+          "regions": [
+            0.9108358896387547,
+            0.4784166836183047,
+            0.36328922763868965,
+            0.4437688966757896,
+            0.2908500225037749
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.7137378698378524,
+          "regional_max": 0.7137378698378524,
+          "regions": [
+            0.7137378698378524,
+            0.7014272560583825,
+            0.36328922763868965,
+            0.4437688966757896,
+            0.2908500225037749
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0125 (6).jpg",
+        "generated": "CIFAKE/test/FAKE/350 (2).jpg",
+        "control": {
+          "center_score": 0.681509053083497,
+          "regional_max": 0.681509053083497,
+          "regions": [
+            0.681509053083497,
+            0.5308390653221416,
+            0.46732931281172735,
+            0.5797024636347873,
+            0.5721240924024789
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.6584703825663457,
+          "regional_max": 0.7108406613467221,
+          "regions": [
+            0.6584703825663457,
+            0.7108406613467221,
+            0.46732931281172735,
+            0.5797024636347873,
+            0.5721240924024789
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0611 (9).jpg",
+        "generated": "CIFAKE/test/FAKE/447 (8).jpg",
+        "control": {
+          "center_score": 0.2760928238240036,
+          "regional_max": 0.49704191559719024,
+          "regions": [
+            0.2760928238240036,
+            0.17815778005445068,
+            0.42600715445838083,
+            0.36757109457076165,
+            0.49704191559719024
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.6819776966344997,
+          "regional_max": 0.9196059990667274,
+          "regions": [
+            0.6819776966344997,
+            0.9196059990667274,
+            0.42600715445838083,
+            0.36757109457076165,
+            0.49704191559719024
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0892 (9).jpg",
+        "generated": "CIFAKE/test/FAKE/269 (9).jpg",
+        "control": {
+          "center_score": 0.5807973292125733,
+          "regional_max": 0.5807973292125733,
+          "regions": [
+            0.5807973292125733,
+            0.36019843751582215,
+            0.2529153099719566,
+            0.33007363207344875,
+            0.3868289163147435
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.3400716932650038,
+          "regional_max": 0.3886452033722166,
+          "regions": [
+            0.3400716932650038,
+            0.3886452033722166,
+            0.2529153099719566,
+            0.33007363207344875,
+            0.3868289163147435
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0961 (9).jpg",
+        "generated": "CIFAKE/test/FAKE/96 (9).jpg",
+        "control": {
+          "center_score": 0.8060306307774715,
+          "regional_max": 0.8060306307774715,
+          "regions": [
+            0.8060306307774715,
+            0.47270550913696613,
+            0.5716510523243126,
+            0.35578974778957423,
+            0.5191493649065219
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.7684017598567414,
+          "regional_max": 0.7684017598567414,
+          "regions": [
+            0.7684017598567414,
+            0.6553322469040556,
+            0.5716510523243126,
+            0.35578974778957423,
+            0.5191493649065219
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0867 (2).jpg",
+        "generated": "CIFAKE/test/FAKE/356 (3).jpg",
+        "control": {
+          "center_score": 0.8243119862850247,
+          "regional_max": 0.8243119862850247,
+          "regions": [
+            0.8243119862850247,
+            0.3117470534148679,
+            0.5715949804544153,
+            0.33059471052969086,
+            0.29647605293381135
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.6419499520017091,
+          "regional_max": 0.6419499520017091,
+          "regions": [
+            0.6419499520017091,
+            0.5091365984246817,
+            0.5715949804544153,
+            0.33059471052969086,
+            0.29647605293381135
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0857 (9).jpg",
+        "generated": "CIFAKE/test/FAKE/643.jpg",
+        "control": {
+          "center_score": 0.6941960265191086,
+          "regional_max": 0.6941960265191086,
+          "regions": [
+            0.6941960265191086,
+            0.4265305427390519,
+            0.49612698999829197,
+            0.3552885949637287,
+            0.18514554504390235
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.6733732793488506,
+          "regional_max": 0.6733732793488506,
+          "regions": [
+            0.6733732793488506,
+            0.5192744540146661,
+            0.49612698999829197,
+            0.3552885949637287,
+            0.18514554504390235
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0505 (9).jpg",
+        "generated": "CIFAKE/test/FAKE/820 (10).jpg",
+        "control": {
+          "center_score": 0.5637007593496497,
+          "regional_max": 0.5637007593496497,
+          "regions": [
+            0.5637007593496497,
+            0.4222536391526628,
+            0.392509548054319,
+            0.41982646032466786,
+            0.2940808598511911
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.23893073259419098,
+          "regional_max": 0.47417391534765113,
+          "regions": [
+            0.23893073259419098,
+            0.47417391534765113,
+            0.392509548054319,
+            0.41982646032466786,
+            0.2940808598511911
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0754 (4).jpg",
+        "generated": "CIFAKE/test/FAKE/246.jpg",
+        "control": {
+          "center_score": 0.3877163860632247,
+          "regional_max": 0.5809751130913725,
+          "regions": [
+            0.3877163860632247,
+            0.49763369836793336,
+            0.4384132915382341,
+            0.5809751130913725,
+            0.42038138445484285
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.39098608464009865,
+          "regional_max": 0.7148011303273066,
+          "regions": [
+            0.39098608464009865,
+            0.7148011303273066,
+            0.4384132915382341,
+            0.5809751130913725,
+            0.42038138445484285
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0015 (5).jpg",
+        "generated": "CIFAKE/test/FAKE/160 (4).jpg",
+        "control": {
+          "center_score": 0.6114153590012695,
+          "regional_max": 0.6114153590012695,
+          "regions": [
+            0.6114153590012695,
+            0.4659987693367941,
+            0.4074304596929427,
+            0.3245336773798673,
+            0.20125428774512003
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.6023912458020761,
+          "regional_max": 0.8616716538382768,
+          "regions": [
+            0.6023912458020761,
+            0.8616716538382768,
+            0.4074304596929427,
+            0.3245336773798673,
+            0.20125428774512003
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0372 (5).jpg",
+        "generated": "CIFAKE/test/FAKE/535 (10).jpg",
+        "control": {
+          "center_score": 0.7104366353563728,
+          "regional_max": 0.7104366353563728,
+          "regions": [
+            0.7104366353563728,
+            0.3838741489346749,
+            0.4480140856236165,
+            0.3835275569410882,
+            0.4051023631891881
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.3607004154414722,
+          "regional_max": 0.4480140856236165,
+          "regions": [
+            0.3607004154414722,
+            0.4409081893148401,
+            0.4480140856236165,
+            0.3835275569410882,
+            0.4051023631891881
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0368 (3).jpg",
+        "generated": "CIFAKE/test/FAKE/248 (2).jpg",
+        "control": {
+          "center_score": 0.7053724249218709,
+          "regional_max": 0.7053724249218709,
+          "regions": [
+            0.7053724249218709,
+            0.32436469771149645,
+            0.4656623114838535,
+            0.3992479260753174,
+            0.3775574917282694
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.5356470639973501,
+          "regional_max": 0.8787678870646479,
+          "regions": [
+            0.5356470639973501,
+            0.8787678870646479,
+            0.4656623114838535,
+            0.3992479260753174,
+            0.3775574917282694
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0928 (6).jpg",
+        "generated": "CIFAKE/test/FAKE/470 (5).jpg",
+        "control": {
+          "center_score": 0.4727336182065197,
+          "regional_max": 0.5349394420992056,
+          "regions": [
+            0.4727336182065197,
+            0.5349394420992056,
+            0.5310829303847443,
+            0.4905006843306702,
+            0.4945525894321218
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.5950979754760753,
+          "regional_max": 0.7024802112128382,
+          "regions": [
+            0.5950979754760753,
+            0.7024802112128382,
+            0.5310829303847443,
+            0.4905006843306702,
+            0.4945525894321218
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0360 (4).jpg",
+        "generated": "CIFAKE/test/FAKE/34 (6).jpg",
+        "control": {
+          "center_score": 0.6452063591527452,
+          "regional_max": 0.6452063591527452,
+          "regions": [
+            0.6452063591527452,
+            0.2805873708970823,
+            0.26590944450513837,
+            0.5113226335410689,
+            0.3406065547876403
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.9389455190209153,
+          "regional_max": 0.9510045358309077,
+          "regions": [
+            0.9389455190209153,
+            0.9510045358309077,
+            0.26590944450513837,
+            0.5113226335410689,
+            0.3406065547876403
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0175 (7).jpg",
+        "generated": "CIFAKE/test/FAKE/150 (5).jpg",
+        "control": {
+          "center_score": 0.8723696216556635,
+          "regional_max": 0.8723696216556635,
+          "regions": [
+            0.8723696216556635,
+            0.31471743078330766,
+            0.4902293902655708,
+            0.3579459302048961,
+            0.27882454886619257
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.7748033268049256,
+          "regional_max": 0.8751230779894461,
+          "regions": [
+            0.7748033268049256,
+            0.8751230779894461,
+            0.4902293902655708,
+            0.3579459302048961,
+            0.27882454886619257
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0255 (2).jpg",
+        "generated": "CIFAKE/test/FAKE/632.jpg",
+        "control": {
+          "center_score": 0.4193932260389402,
+          "regional_max": 0.6104612218569028,
+          "regions": [
+            0.4193932260389402,
+            0.37840599889914617,
+            0.3145717252513758,
+            0.6104612218569028,
+            0.418856939165836
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.36409166837526036,
+          "regional_max": 0.6104612218569028,
+          "regions": [
+            0.36409166837526036,
+            0.5385663941719881,
+            0.3145717252513758,
+            0.6104612218569028,
+            0.418856939165836
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0465 (9).jpg",
+        "generated": "CIFAKE/test/FAKE/391 (3).jpg",
+        "control": {
+          "center_score": 0.8369183984015057,
+          "regional_max": 0.8369183984015057,
+          "regions": [
+            0.8369183984015057,
+            0.49595990629177095,
+            0.399873391384945,
+            0.7762328134758281,
+            0.29083035430044946
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.7122197966312076,
+          "regional_max": 0.7762328134758281,
+          "regions": [
+            0.7122197966312076,
+            0.4643099944357226,
+            0.399873391384945,
+            0.7762328134758281,
+            0.29083035430044946
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0480 (9).jpg",
+        "generated": "CIFAKE/test/FAKE/726 (6).jpg",
+        "control": {
+          "center_score": 0.37038285274405497,
+          "regional_max": 0.45336486267316983,
+          "regions": [
+            0.37038285274405497,
+            0.4263519142260162,
+            0.2598495489418091,
+            0.2075744176681788,
+            0.45336486267316983
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.3311174393231598,
+          "regional_max": 0.8224207222284241,
+          "regions": [
+            0.3311174393231598,
+            0.8224207222284241,
+            0.2598495489418091,
+            0.2075744176681788,
+            0.45336486267316983
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0710 (8).jpg",
+        "generated": "CIFAKE/test/FAKE/7 (6).jpg",
+        "control": {
+          "center_score": 0.7079588250236855,
+          "regional_max": 0.7079588250236855,
+          "regions": [
+            0.7079588250236855,
+            0.32221832083296953,
+            0.35982090424685076,
+            0.5572150356690253,
+            0.5155031367914988
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.8629868085783223,
+          "regional_max": 0.8762927942261575,
+          "regions": [
+            0.8629868085783223,
+            0.8762927942261575,
+            0.35982090424685076,
+            0.5572150356690253,
+            0.5155031367914988
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0839 (10).jpg",
+        "generated": "CIFAKE/test/FAKE/399 (9).jpg",
+        "control": {
+          "center_score": 0.5102441799829704,
+          "regional_max": 0.5102441799829704,
+          "regions": [
+            0.5102441799829704,
+            0.41092528054848204,
+            0.275458555165348,
+            0.3070874230260454,
+            0.31015531045688755
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.20255631658013246,
+          "regional_max": 0.6826397230683792,
+          "regions": [
+            0.20255631658013246,
+            0.6826397230683792,
+            0.275458555165348,
+            0.3070874230260454,
+            0.31015531045688755
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0744 (6).jpg",
+        "generated": "CIFAKE/test/FAKE/332 (9).jpg",
+        "control": {
+          "center_score": 0.7660848766484819,
+          "regional_max": 0.7660848766484819,
+          "regions": [
+            0.7660848766484819,
+            0.6215017527678363,
+            0.6050390606676593,
+            0.5665511266969546,
+            0.6231656694856894
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.39372089645961533,
+          "regional_max": 0.6231656694856894,
+          "regions": [
+            0.39372089645961533,
+            0.26680503480797435,
+            0.6050390606676593,
+            0.5665511266969546,
+            0.6231656694856894
+          ]
+        }
+      },
+      {
+        "real": "CIFAKE/test/REAL/0944 (7).jpg",
+        "generated": "CIFAKE/test/FAKE/518.jpg",
+        "control": {
+          "center_score": 0.4757236761301635,
+          "regional_max": 0.562433244071026,
+          "regions": [
+            0.4757236761301635,
+            0.562433244071026,
+            0.4227040056620892,
+            0.3166189654015626,
+            0.4520241191679648
+          ]
+        },
+        "regional_insert": {
+          "center_score": 0.5974582275383661,
+          "regional_max": 0.5974582275383661,
+          "regions": [
+            0.5974582275383661,
+            0.4227362087158743,
+            0.4227040056620892,
+            0.3166189654015626,
+            0.4520241191679648
+          ]
+        }
+      }
+    ],
+    "synthetic_region_center_score_auc": 0.4253472222222222,
+    "synthetic_region_regional_max_auc": 0.6293402777777778
+  },
+  "errors": {},
+  "elapsed_s": 169.45492078899997
+}

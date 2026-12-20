@@ -61,11 +61,11 @@ def patch_vectors(image):
     return np.column_stack([local, np.full(len(local), .1)])
 
 
-def visa(report, cache):
+def visa(report, cache, *, categories=("candle", "capsules", "pcb1"), pretrained=None):
     from aslishot_lab.v5.anomaly import nearest_normal_distance
 
     rows = list(csv.DictReader(get(VISA + "split_csv/1cls.csv", 4000000).decode().splitlines()))
-    for category in ("candle", "capsules", "pcb1"):
+    for category in categories:
         data = [row for row in rows if row["object"] == category]
         normal = select([r for r in data if r["split"] == "train" and r["label"] == "normal"], 20, lambda r: r["image"])
         heldout = [r for label in ("normal", "anomaly") for r in select(
@@ -74,6 +74,7 @@ def visa(report, cache):
         case = {"category": category, "reference": [], "heldout": [], "errors": []}
         report.append(case)
         banks = []
+        pretrained_banks = []
         for row in normal + heldout:
             try:
                 image, digest = image_from(VISA, row["image"])
@@ -83,17 +84,25 @@ def visa(report, cache):
                 item = {"path": row["image"], "sha256": digest, "label": row["label"]}
                 is_ref = row in normal
                 vectors = patch_vectors(image)
+                learned = pretrained(image) if pretrained is not None else None
                 if is_ref:
                     case["reference"].append(item)
                     banks.append(vectors)
+                    if learned is not None:
+                        pretrained_banks.append(learned)
                 elif banks:
                     item["global_score"] = float(nearest_normal_distance(np.asarray(banks).mean(axis=1), vectors.mean(axis=0)[None])[0])
                     distances = nearest_normal_distance(np.concatenate(banks), vectors)
                     item["patch_score"] = float(distances.max())
+                    if learned is not None:
+                        learned_distances = nearest_normal_distance(np.concatenate(pretrained_banks), learned)
+                        item["pretrained_score"] = float(learned_distances.max())
                     if row["mask"]:
                         mask, mask_hash = image_from(VISA, row["mask"], mode="L")
                         grid = np.asarray(mask.resize((112,112), Image.Resampling.NEAREST)) > 0
                         occupied = grid.reshape(7,16,7,16).any(axis=(1,3)).reshape(-1)
+                        if learned is not None:
+                            item["pretrained_top_patch_hits_annotation"] = bool(occupied[learned_distances.argmax()])
                         item["mask_sha256"] = mask_hash
                         item["top_patch_hits_annotation"] = bool(occupied[distances.argmax()])
                     case["heldout"].append(item)
@@ -104,7 +113,39 @@ def visa(report, cache):
         if any(labels) and not all(labels):
             case["global_auc"] = auc([item["global_score"] for item in measured], labels)
             case["patch_auc"] = auc([item["patch_score"] for item in measured], labels)
+            if pretrained is not None:
+                case["pretrained_auc"] = auc([item["pretrained_score"] for item in measured], labels)
 
+
+
+def pretrained_visa(report):
+    import torch
+    import torchvision
+    from torchvision.models import ResNet18_Weights, resnet18
+
+    torch.set_num_threads(2)
+    weights = ResNet18_Weights.IMAGENET1K_V1
+    raw = get(weights.url, 50_000_000)
+    digest = sha(raw)
+    if not digest.startswith("f37072fd"):
+        raise ValueError("Unexpected resnet18 checkpoint")
+    model = resnet18(weights=None)
+    model.load_state_dict(torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True))
+    features = torch.nn.Sequential(*list(model.children())[:7]).eval()
+    mean = torch.tensor([.485,.456,.406]).view(1,3,1,1)
+    std = torch.tensor([.229,.224,.225]).view(1,3,1,1)
+    def encode(image):
+        square = np.asarray(image.resize((112,112), Image.Resampling.BILINEAR), dtype=np.float32)
+        tensor = torch.from_numpy(square.transpose(2,0,1)[None] / 255)
+        with torch.inference_mode():
+            grid = features((tensor - mean) / std)[0]
+            if tuple(grid.shape[1:]) != (7,7):
+                raise ValueError("Unexpected feature grid")
+            return grid.permute(1,2,0).reshape(49,-1).numpy()
+    report["resnet18"] = {"source": weights.url, "sha256": digest, "weights_bytes": len(raw),
+                          "torch": torch.__version__, "torchvision": torchvision.__version__,
+                          "extractor": "112x112 RGB resized, ImageNet normalized, layer3, 7x7"}
+    visa(report["visa"], set(), categories=("fryum", "macaroni1", "pcb2"), pretrained=encode)
 
 def forensics(report):
     import onnxruntime as ort
@@ -117,6 +158,7 @@ def forensics(report):
     options.intra_op_num_threads = 2
     session = ort.InferenceSession(model, sess_options=options, providers=["CPUExecutionProvider"])
     report["model_sha256"] = sha(model)
+    report["onnxruntime"] = ort.__version__
     paths = json.loads(get("https://huggingface.co/api/datasets/batgre/CIFAKE/revision/f7c10159fb15f0deb2a4e302c7916a0f9cae4a4d", 30000000))
     paths = [item["rfilename"] for item in paths["siblings"] if item["rfilename"].startswith("CIFAKE/test/")]
     real = select([p for p in paths if "/REAL/" in p], 24, str)
@@ -168,7 +210,13 @@ def forensics(report):
 def main():
     started = time.monotonic()
     report = {"revision": os.getenv("ASLISHOT_SOURCE_REVISION"), "visa": [], "forensics": {}, "errors": {}}
-    for name, task in (("visa", lambda: visa(report["visa"], set())), ("forensics", lambda: forensics(report["forensics"]))):
+    mode = os.getenv("ASLISHOT_BENCHMARK_MODE", "initial")
+    report["mode"] = mode
+    report["numpy"] = np.__version__
+    tasks = (("pretrained_visa", lambda: pretrained_visa(report)),) if mode == "pretrained" else (
+        ("visa", lambda: visa(report["visa"], set())), ("forensics", lambda: forensics(report["forensics"])),
+    )
+    for name, task in tasks:
         try:
             task()
         except Exception as error:
