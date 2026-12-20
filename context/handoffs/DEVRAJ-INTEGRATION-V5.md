@@ -56,3 +56,9 @@ python -m aslishot_lab.cli parity --android /private/export/native-run.json --py
 ```
 
 Keep the output for each APK. Compare the native engine outcome with the replay outcome and assess the visible Android headline using the candidate acceptance table. Bound parity rejects a native outcome that differs from replay even when source-specific policy reasons differ. The replay assesses engine behavior on exported bytes. Actual on-device accuracy and presentation require the labeled device cases.
+
+## R1 semantic targets and original-resolution crops
+
+The additive portable entry point is `com.aslishot.engine.v5.SemanticCrop.originalBox`. Pass an `InspectionTarget` with a typed surface, boundary, expected component or context kind and half-open upright analysis pixel edges. Supply analysis dimensions, original stored pixel dimensions and the clockwise rotation needed to make those pixels upright. The function clips to the frame, rounds outward against the original resolution, and returns a half-open rectangle in stored pixel coordinates. Use it for a full-frame aspect-preserving analysis transform. Capture paths with letterbox, zoom, mirror or a different crop need their actual transform before integration.
+
+For the candidate, Devraj should compare the output against the original at 0°, 90°, 180° and 270°, including a clipped edge and a missing-part region containing background. Crop original pixels, then rotate the result upright. Record both rectangles, dimensions, rotation, original digest and session/view identity alongside the real diagnostic output. Existing V4 binary masks and capture path remain independent of this API. Python reference `aslishot_lab.v5.semantic_crop.upright_crop` and shared `fixtures/v5/semantic-crop.json` cover the exact pixel convention. Treat the API as an integration proposal until reviewed on both sides.
