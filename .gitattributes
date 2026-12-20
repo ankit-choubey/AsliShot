@@ -1,0 +1,7 @@
+# Fingerprints of these files are recorded in fixtures and receipts, so checkout must not change their line endings.
+config/** text=auto eol=lf
+contracts/** text=auto eol=lf
+fixtures/** text=auto eol=lf
+models/** text=auto eol=lf
+gradlew text eol=lf
+*.sh text eol=lf

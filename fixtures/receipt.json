@@ -36,7 +36,7 @@
     "Synthetic fixture; no physical capture"
   ],
   "config_version": "4.0.0-dev",
-  "config_sha256": "09cd1051c27cbe101cb3ba35d95eb95aab9c30e22a1f0beaa27123a381e76d90",
+  "config_sha256": "9c65d2892a748ca21a5c51069f232a89bbf634e62c0766698bd0d50b1a2b7e99",
   "policy_version": "policy-v1",
   "model_manifest_sha256": null,
   "signer_key_id": null,
