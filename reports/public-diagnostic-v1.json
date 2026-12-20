@@ -1,0 +1,878 @@
+{
+  "source_revision": "ac1fb7a5e8afc7f627bc859fdf0dc09954ee9b12",
+  "coco_revision": "9e50abcdc1361852f34841af4939cbcd2d37c92f",
+  "level": "PUBLIC_DIAGNOSTIC_NOT_LIVE",
+  "checks": {
+    "middlebury_illumination": [
+      {
+        "scene": "Cloth1",
+        "exposure_ms": [
+          "500",
+          "500"
+        ],
+        "metrics": {
+          "coverage": 1.0,
+          "correlation": 1.0,
+          "delta_code": 28.0,
+          "relative_change": 0.49122807017543857,
+          "pixel_relative_median": 0.5,
+          "noise_code": 0.0,
+          "snr_proxy": 28.0,
+          "valid_pixels": 38480,
+          "transition_count": 5,
+          "transition_positive_fraction": 1.0
+        },
+        "reason": null,
+        "repeated_pair_proxy": true
+      },
+      {
+        "scene": "Cloth3",
+        "exposure_ms": [
+          "1000",
+          "800"
+        ],
+        "metrics": {
+          "coverage": 0.9648388773388773,
+          "correlation": 1.0,
+          "delta_code": 58.0,
+          "relative_change": 1.0943396226415094,
+          "pixel_relative_median": 1.0588235294117647,
+          "noise_code": 0.0,
+          "snr_proxy": 58.0,
+          "valid_pixels": 37127,
+          "transition_count": 5,
+          "transition_positive_fraction": 1.0
+        },
+        "reason": null,
+        "repeated_pair_proxy": true
+      },
+      {
+        "scene": "Bowling1",
+        "exposure_ms": [
+          "500",
+          "500"
+        ],
+        "metrics": {
+          "coverage": 1.0,
+          "correlation": -0.9999999999999998,
+          "delta_code": -17.0,
+          "relative_change": -0.2786885245901639,
+          "pixel_relative_median": -0.24528301886792453,
+          "noise_code": 0.0,
+          "snr_proxy": 17.0,
+          "valid_pixels": 38480,
+          "transition_count": 5,
+          "transition_positive_fraction": 0.0
+        },
+        "reason": null,
+        "repeated_pair_proxy": true
+      },
+      {
+        "scene": "Plastic",
+        "exposure_ms": [
+          "500",
+          "500"
+        ],
+        "metrics": {
+          "coverage": 1.0,
+          "correlation": 1.0,
+          "delta_code": 30.0,
+          "relative_change": 0.2608695652173913,
+          "pixel_relative_median": 0.25,
+          "noise_code": 0.0,
+          "snr_proxy": 30.0,
+          "valid_pixels": 39220,
+          "transition_count": 5,
+          "transition_positive_fraction": 1.0
+        },
+        "reason": null,
+        "repeated_pair_proxy": true
+      },
+      {
+        "scene": "Wood1",
+        "exposure_ms": [
+          "1000",
+          "1000"
+        ],
+        "metrics": {
+          "coverage": 1.0,
+          "correlation": 0.9999999999999998,
+          "delta_code": 22.0,
+          "relative_change": 0.5,
+          "pixel_relative_median": 0.40816326530612246,
+          "noise_code": 0.0,
+          "snr_proxy": 22.0,
+          "valid_pixels": 42180,
+          "transition_count": 5,
+          "transition_positive_fraction": 1.0
+        },
+        "reason": null,
+        "repeated_pair_proxy": true
+      }
+    ],
+    "coco_public": [
+      {
+        "image_id": 475678,
+        "annotation_id": 1182773,
+        "category": "suitcase",
+        "license": 4,
+        "source": "http://farm4.staticflickr.com/3572/3337847570_4c8d6dd100_z.jpg",
+        "quality": {
+          "original_laplacian": 5097.622371911521,
+          "blur_laplacian": 4.214272651432925,
+          "dark_fraction": 1.0,
+          "glare_fraction": 1.0
+        },
+        "known_warp": {
+          "points": 166,
+          "retained": 166,
+          "mean_epe_px": 0.09467413276433945,
+          "estimated_homography": true,
+          "inliers": 166
+        },
+        "known_light": {
+          "metrics": {
+            "coverage": 0.9359611260417515,
+            "correlation": 0.9999999999999998,
+            "delta_code": 24.0,
+            "relative_change": 0.17266187050359713,
+            "pixel_relative_median": 0.17266187050359713,
+            "noise_code": 0.0,
+            "snr_proxy": 24.0,
+            "valid_pixels": 34478,
+            "transition_count": 5,
+            "transition_positive_fraction": 1.0
+          },
+          "reason": null,
+          "synthetic_delta_codes": 24
+        },
+        "segmentation": {
+          "iou": 0.9350494330124296,
+          "tap_foreground": true,
+          "pred_pixels": 37734,
+          "gt_pixels": 36837
+        },
+        "status": "OK"
+      },
+      {
+        "image_id": 440507,
+        "annotation_id": 1185940,
+        "category": "suitcase",
+        "license": 4,
+        "source": "http://farm1.staticflickr.com/38/81948760_02d1403c1f_z.jpg",
+        "quality": {
+          "original_laplacian": 609.2696051956775,
+          "blur_laplacian": 1.904439194343005,
+          "dark_fraction": 1.0,
+          "glare_fraction": 1.0
+        },
+        "known_warp": {
+          "points": 101,
+          "retained": 101,
+          "mean_epe_px": 0.07491465657949448,
+          "estimated_homography": true,
+          "inliers": 101
+        },
+        "known_light": {
+          "metrics": {
+            "coverage": 0.9938429964084146,
+            "correlation": 0.9999999999999998,
+            "delta_code": 24.0,
+            "relative_change": 0.21818181818181817,
+            "pixel_relative_median": 0.21818181818181817,
+            "noise_code": 0.0,
+            "snr_proxy": 24.0,
+            "valid_pixels": 36803,
+            "transition_count": 5,
+            "transition_positive_fraction": 1.0
+          },
+          "reason": null,
+          "synthetic_delta_codes": 24
+        },
+        "segmentation": {
+          "iou": 0.9454337781008255,
+          "tap_foreground": true,
+          "pred_pixels": 37911,
+          "gt_pixels": 37031
+        },
+        "status": "OK"
+      },
+      {
+        "image_id": 79651,
+        "annotation_id": 83672,
+        "category": "bottle",
+        "license": 4,
+        "source": "http://farm4.staticflickr.com/3720/9659844494_a70f5d61c0_z.jpg",
+        "quality": {
+          "original_laplacian": 7136.399721758151,
+          "blur_laplacian": 3.129796953619366,
+          "dark_fraction": 1.0,
+          "glare_fraction": 1.0
+        },
+        "known_warp": {
+          "points": 181,
+          "retained": 181,
+          "mean_epe_px": 0.06829635798931122,
+          "estimated_homography": true,
+          "inliers": 181
+        },
+        "known_light": {
+          "metrics": {
+            "coverage": 0.9174656365385212,
+            "correlation": 0.9999999999999998,
+            "delta_code": 24.0,
+            "relative_change": 0.5714285714285714,
+            "pixel_relative_median": 0.5714285714285714,
+            "noise_code": 0.0,
+            "snr_proxy": 24.0,
+            "valid_pixels": 29569,
+            "transition_count": 5,
+            "transition_positive_fraction": 1.0
+          },
+          "reason": null,
+          "synthetic_delta_codes": 24
+        },
+        "segmentation": {
+          "iou": 0.9399194890886529,
+          "tap_foreground": true,
+          "pred_pixels": 31864,
+          "gt_pixels": 32229
+        },
+        "status": "OK"
+      },
+      {
+        "image_id": 146489,
+        "annotation_id": 86514,
+        "category": "bottle",
+        "license": 4,
+        "source": "http://farm4.staticflickr.com/3581/5841328823_0f891d5429_z.jpg",
+        "quality": {
+          "original_laplacian": 2885.5559103556357,
+          "blur_laplacian": 2.987360354668299,
+          "dark_fraction": 1.0,
+          "glare_fraction": 1.0
+        },
+        "known_warp": {
+          "points": 115,
+          "retained": 115,
+          "mean_epe_px": 0.06370813399553299,
+          "estimated_homography": true,
+          "inliers": 115
+        },
+        "known_light": {
+          "metrics": {
+            "coverage": 0.5906658183315244,
+            "correlation": 0.9999999999999998,
+            "delta_code": 24.0,
+            "relative_change": 0.3037974683544304,
+            "pixel_relative_median": 0.3037974683544304,
+            "noise_code": 0.0,
+            "snr_proxy": 24.0,
+            "valid_pixels": 15782,
+            "transition_count": 5,
+            "transition_positive_fraction": 1.0
+          },
+          "reason": null,
+          "synthetic_delta_codes": 24
+        },
+        "segmentation": {
+          "iou": 0.9313354669770149,
+          "tap_foreground": true,
+          "pred_pixels": 26385,
+          "gt_pixels": 26719
+        },
+        "status": "OK"
+      },
+      {
+        "image_id": 562059,
+        "annotation_id": 672051,
+        "category": "cup",
+        "license": 4,
+        "source": "http://farm3.staticflickr.com/2817/9256079385_0d21c6c751_z.jpg",
+        "quality": {
+          "original_laplacian": 176.6573527622553,
+          "blur_laplacian": 2.278246643188698,
+          "dark_fraction": 1.0,
+          "glare_fraction": 1.0
+        },
+        "known_warp": {
+          "points": 64,
+          "retained": 50,
+          "mean_epe_px": 0.17760904133319855,
+          "estimated_homography": true,
+          "inliers": 50
+        },
+        "known_light": {
+          "metrics": {
+            "coverage": 0.9845839583798793,
+            "correlation": 0.9999999999999998,
+            "delta_code": 24.0,
+            "relative_change": 0.21238938053097345,
+            "pixel_relative_median": 0.21238938053097345,
+            "noise_code": 0.0,
+            "snr_proxy": 24.0,
+            "valid_pixels": 30848,
+            "transition_count": 5,
+            "transition_positive_fraction": 1.0
+          },
+          "reason": null,
+          "synthetic_delta_codes": 24
+        },
+        "segmentation": {
+          "iou": 0.9394377905723699,
+          "tap_foreground": true,
+          "pred_pixels": 31660,
+          "gt_pixels": 31331
+        },
+        "status": "OK"
+      },
+      {
+        "image_id": 166277,
+        "annotation_id": 1506565,
+        "category": "cup",
+        "license": 4,
+        "source": "http://farm1.staticflickr.com/247/522239585_3ad698c8a7_z.jpg",
+        "quality": {
+          "original_laplacian": 5528.745705873671,
+          "blur_laplacian": 3.513230882504806,
+          "dark_fraction": 1.0,
+          "glare_fraction": 1.0
+        },
+        "known_warp": {
+          "points": 205,
+          "retained": 205,
+          "mean_epe_px": 0.06960132718086243,
+          "estimated_homography": true,
+          "inliers": 205
+        },
+        "known_light": {
+          "metrics": {
+            "coverage": 0.9518661420330825,
+            "correlation": 0.9999999999999998,
+            "delta_code": 24.0,
+            "relative_change": 0.21052631578947367,
+            "pixel_relative_median": 0.21052631578947367,
+            "noise_code": 0.0,
+            "snr_proxy": 24.0,
+            "valid_pixels": 24917,
+            "transition_count": 5,
+            "transition_positive_fraction": 1.0
+          },
+          "reason": null,
+          "synthetic_delta_codes": 24
+        },
+        "segmentation": {
+          "iou": 0.5545381709969097,
+          "tap_foreground": true,
+          "pred_pixels": 14569,
+          "gt_pixels": 26177
+        },
+        "status": "OK"
+      },
+      {
+        "image_id": 541634,
+        "annotation_id": 673765,
+        "category": "cup",
+        "license": 4,
+        "source": "http://farm6.staticflickr.com/5529/9471702865_6cf3a45fde_z.jpg",
+        "quality": {
+          "original_laplacian": 390.6866092680276,
+          "blur_laplacian": 1.745016232083913,
+          "dark_fraction": 1.0,
+          "glare_fraction": 1.0
+        },
+        "known_warp": {
+          "points": 380,
+          "retained": 322,
+          "mean_epe_px": 0.9715681076049805,
+          "estimated_homography": true,
+          "inliers": 294
+        },
+        "known_light": {
+          "metrics": {
+            "coverage": 0.9991362700152814,
+            "correlation": 0.9999999999999998,
+            "delta_code": 24.0,
+            "relative_change": 0.25806451612903225,
+            "pixel_relative_median": 0.25806451612903225,
+            "noise_code": 0.0,
+            "snr_proxy": 24.0,
+            "valid_pixels": 30076,
+            "transition_count": 5,
+            "transition_positive_fraction": 1.0
+          },
+          "reason": null,
+          "synthetic_delta_codes": 24
+        },
+        "segmentation": {
+          "iou": 0.9678798727128083,
+          "tap_foreground": true,
+          "pred_pixels": 29265,
+          "gt_pixels": 30102
+        },
+        "status": "OK"
+      },
+      {
+        "image_id": 206218,
+        "annotation_id": 1098254,
+        "category": "laptop",
+        "license": 4,
+        "source": "http://farm8.staticflickr.com/7223/7161410855_58ae7f38c2_z.jpg",
+        "quality": {
+          "original_laplacian": 5800.845885211505,
+          "blur_laplacian": 3.977853993025037,
+          "dark_fraction": 1.0,
+          "glare_fraction": 1.0
+        },
+        "known_warp": {
+          "points": 94,
+          "retained": 94,
+          "mean_epe_px": 0.08791887760162354,
+          "estimated_homography": true,
+          "inliers": 94
+        },
+        "known_light": {
+          "metrics": {
+            "coverage": 0.5461088957439871,
+            "correlation": 0.9999999999999998,
+            "delta_code": 24.0,
+            "relative_change": 0.1518987341772152,
+            "pixel_relative_median": 0.1518987341772152,
+            "noise_code": 0.0,
+            "snr_proxy": 24.0,
+            "valid_pixels": 21775,
+            "transition_count": 5,
+            "transition_positive_fraction": 1.0
+          },
+          "reason": null,
+          "synthetic_delta_codes": 24
+        },
+        "segmentation": {
+          "iou": 0.904639620731376,
+          "tap_foreground": true,
+          "pred_pixels": 37263,
+          "gt_pixels": 39873
+        },
+        "status": "OK"
+      },
+      {
+        "image_id": 119233,
+        "annotation_id": 1101115,
+        "category": "laptop",
+        "license": 4,
+        "source": "http://farm3.staticflickr.com/2248/2050977429_aff593ecc2_z.jpg",
+        "quality": {
+          "original_laplacian": 1287.9004268515343,
+          "blur_laplacian": 4.116865679245957,
+          "dark_fraction": 1.0,
+          "glare_fraction": 1.0
+        },
+        "known_warp": {
+          "points": 78,
+          "retained": 75,
+          "mean_epe_px": 0.08433756232261658,
+          "estimated_homography": true,
+          "inliers": 75
+        },
+        "known_light": {
+          "metrics": {
+            "coverage": 0.9576641166339568,
+            "correlation": 0.9999999999999998,
+            "delta_code": 24.0,
+            "relative_change": 0.34782608695652173,
+            "pixel_relative_median": 0.34782608695652173,
+            "noise_code": 0.0,
+            "snr_proxy": 24.0,
+            "valid_pixels": 23910,
+            "transition_count": 5,
+            "transition_positive_fraction": 1.0
+          },
+          "reason": null,
+          "synthetic_delta_codes": 24
+        },
+        "segmentation": {
+          "iou": 0.7447463628666,
+          "tap_foreground": true,
+          "pred_pixels": 20365,
+          "gt_pixels": 24967
+        },
+        "status": "OK"
+      },
+      {
+        "image_id": 343076,
+        "annotation_id": 2231612,
+        "category": "laptop",
+        "license": 4,
+        "source": "http://farm4.staticflickr.com/3528/3940136096_1831da02ea_z.jpg",
+        "quality": {
+          "original_laplacian": 1524.956228265274,
+          "blur_laplacian": 4.078910989785376,
+          "dark_fraction": 1.0,
+          "glare_fraction": 1.0
+        },
+        "known_warp": {
+          "points": 52,
+          "retained": 45,
+          "mean_epe_px": 0.10185348987579346,
+          "estimated_homography": true,
+          "inliers": 45
+        },
+        "known_light": {
+          "metrics": {
+            "coverage": 0.7979644485281125,
+            "correlation": 0.9999999999999998,
+            "delta_code": 24.0,
+            "relative_change": 0.2962962962962963,
+            "pixel_relative_median": 0.2962962962962963,
+            "noise_code": 0.0,
+            "snr_proxy": 24.0,
+            "valid_pixels": 22580,
+            "transition_count": 5,
+            "transition_positive_fraction": 1.0
+          },
+          "reason": null,
+          "synthetic_delta_codes": 24
+        },
+        "segmentation": {
+          "iou": 0.47076266950987905,
+          "tap_foreground": true,
+          "pred_pixels": 15845,
+          "gt_pixels": 28297
+        },
+        "status": "OK"
+      },
+      {
+        "image_id": 554291,
+        "annotation_id": 1901393,
+        "category": "bowl",
+        "license": 4,
+        "source": "http://farm1.staticflickr.com/103/256248429_ebcfe37830_z.jpg",
+        "quality": {
+          "original_laplacian": 424.6957322676709,
+          "blur_laplacian": 1.3117005042051013,
+          "dark_fraction": 1.0,
+          "glare_fraction": 1.0
+        },
+        "known_warp": {
+          "points": 400,
+          "retained": 399,
+          "mean_epe_px": 0.051030296832323074,
+          "estimated_homography": true,
+          "inliers": 399
+        },
+        "known_light": {
+          "metrics": {
+            "coverage": 0.9759327861310864,
+            "correlation": 0.9999999999999998,
+            "delta_code": 24.0,
+            "relative_change": 0.96,
+            "pixel_relative_median": 0.96,
+            "noise_code": 0.0,
+            "snr_proxy": 24.0,
+            "valid_pixels": 40307,
+            "transition_count": 5,
+            "transition_positive_fraction": 1.0
+          },
+          "reason": null,
+          "synthetic_delta_codes": 24
+        },
+        "segmentation": {
+          "iou": 0.44334157771413696,
+          "tap_foreground": true,
+          "pred_pixels": 91752,
+          "gt_pixels": 41301
+        },
+        "status": "OK"
+      },
+      {
+        "image_id": 352618,
+        "annotation_id": 709886,
+        "category": "bowl",
+        "license": 4,
+        "source": "http://farm1.staticflickr.com/183/416853313_572bdfffa2_z.jpg",
+        "quality": {
+          "original_laplacian": 352.3773522866331,
+          "blur_laplacian": 1.8608572636129517,
+          "dark_fraction": 1.0,
+          "glare_fraction": 1.0
+        },
+        "known_warp": {
+          "points": 400,
+          "retained": 384,
+          "mean_epe_px": 0.048207808285951614,
+          "estimated_homography": true,
+          "inliers": 384
+        },
+        "known_light": {
+          "metrics": {
+            "coverage": 0.9876735738838314,
+            "correlation": 0.9999999999999998,
+            "delta_code": 24.0,
+            "relative_change": 0.2891566265060241,
+            "pixel_relative_median": 0.2891566265060241,
+            "noise_code": 0.0,
+            "snr_proxy": 24.0,
+            "valid_pixels": 152000,
+            "transition_count": 5,
+            "transition_positive_fraction": 1.0
+          },
+          "reason": null,
+          "synthetic_delta_codes": 24
+        },
+        "segmentation": {
+          "iou": 0.337075516388815,
+          "tap_foreground": true,
+          "pred_pixels": 52145,
+          "gt_pixels": 153897
+        },
+        "status": "OK"
+      },
+      {
+        "image_id": 62554,
+        "annotation_id": 717956,
+        "category": "bowl",
+        "license": 4,
+        "source": "http://farm6.staticflickr.com/5021/5560942229_40538af5b5_z.jpg",
+        "quality": {
+          "original_laplacian": 1162.3495632514553,
+          "blur_laplacian": 2.8638747887024496,
+          "dark_fraction": 1.0,
+          "glare_fraction": 1.0
+        },
+        "known_warp": {
+          "points": 400,
+          "retained": 364,
+          "mean_epe_px": 0.049521613866090775,
+          "estimated_homography": true,
+          "inliers": 364
+        },
+        "known_light": {
+          "metrics": {
+            "coverage": 0.9198260334753767,
+            "correlation": 0.9999999999999998,
+            "delta_code": 24.0,
+            "relative_change": 0.2727272727272727,
+            "pixel_relative_median": 0.2727272727272727,
+            "noise_code": 0.0,
+            "snr_proxy": 24.0,
+            "valid_pixels": 83752,
+            "transition_count": 5,
+            "transition_positive_fraction": 1.0
+          },
+          "reason": null,
+          "synthetic_delta_codes": 24
+        },
+        "segmentation": {
+          "iou": 0.6776367587314585,
+          "tap_foreground": true,
+          "pred_pixels": 68758,
+          "gt_pixels": 91052
+        },
+        "status": "OK"
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "url": "https://codeload.github.com/ankit-choubey/AsliShot/tar.gz/ac1fb7a5e8afc7f627bc859fdf0dc09954ee9b12",
+      "bytes": 243726,
+      "sha256": "3584db57c6a947331bbd58b60af40e2dffa871719bfd627e1909e97f2baf4bec"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth1/Illum1/Exp1/view1.png",
+      "bytes": 291939,
+      "sha256": "fbb6970ae95331c24537141fac8fa3bc428343271526049a6a9728b41e0b1e6f"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth1/Illum2/Exp1/view1.png",
+      "bytes": 310911,
+      "sha256": "63e7eb01d2066f64f528b1e87689fe5a5e63f582541f067ca09f9a4fad9d8fe6"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth1/Illum1/Exp1/exposure_ms.txt",
+      "bytes": 4,
+      "sha256": "792376c209f338959be4cf00c54dbf82662b90516082e23106faec4c43c69e49"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth1/Illum2/Exp1/exposure_ms.txt",
+      "bytes": 4,
+      "sha256": "792376c209f338959be4cf00c54dbf82662b90516082e23106faec4c43c69e49"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth3/Illum1/Exp1/view1.png",
+      "bytes": 267490,
+      "sha256": "8876bd2c4cb1a79273042fc368f4949f1484fdf19a5cafea1f2a076cb1a1f8b1"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth3/Illum2/Exp1/view1.png",
+      "bytes": 299947,
+      "sha256": "14b58bc3477a51b20e484304b84bd1e5fe17f91df3abb7a25d390bc6b334d8bf"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth3/Illum1/Exp1/exposure_ms.txt",
+      "bytes": 5,
+      "sha256": "83c02ac2d48c863dab2ccf6870455aadfc2cec073b8db269b517c879d76aa6d9"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth3/Illum2/Exp1/exposure_ms.txt",
+      "bytes": 4,
+      "sha256": "80a99ac8d8c70014a1ffce7d0454d1d9b6163a77561746d6f6afc0193669c523"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Bowling1/Illum1/Exp1/view1.png",
+      "bytes": 185339,
+      "sha256": "e5d7dd1da2161f1104b18dfe3bd56a6c4210d7adf167ae86fe50f155f686d911"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Bowling1/Illum2/Exp1/view1.png",
+      "bytes": 185953,
+      "sha256": "442cf63ae93eec7661577f28c9297f3e3b5ab95136b704c0932fdfb5f417c503"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Bowling1/Illum1/Exp1/exposure_ms.txt",
+      "bytes": 4,
+      "sha256": "792376c209f338959be4cf00c54dbf82662b90516082e23106faec4c43c69e49"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Bowling1/Illum2/Exp1/exposure_ms.txt",
+      "bytes": 4,
+      "sha256": "792376c209f338959be4cf00c54dbf82662b90516082e23106faec4c43c69e49"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Plastic/Illum1/Exp1/view1.png",
+      "bytes": 144841,
+      "sha256": "d190b94dd590e9a6a36365c950dd0d0e1da898d0d8598197a01b4df253e22dfe"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Plastic/Illum2/Exp1/view1.png",
+      "bytes": 146314,
+      "sha256": "91f727f6376e6ebfa0864096d7478e56b8c47a00aaee04025ed2fdb68b9016a9"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Plastic/Illum1/Exp1/exposure_ms.txt",
+      "bytes": 4,
+      "sha256": "792376c209f338959be4cf00c54dbf82662b90516082e23106faec4c43c69e49"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Plastic/Illum2/Exp1/exposure_ms.txt",
+      "bytes": 4,
+      "sha256": "792376c209f338959be4cf00c54dbf82662b90516082e23106faec4c43c69e49"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Wood1/Illum1/Exp1/view1.png",
+      "bytes": 195248,
+      "sha256": "93220caa1540ea41d61972f53b3cd6678d35d305c0911ae0002d460aab0a0ba7"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Wood1/Illum2/Exp1/view1.png",
+      "bytes": 211928,
+      "sha256": "c4d91c27c65d4ae7c9996932f75101e58820c5c53c20c4a20d01fd93730eabf7"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Wood1/Illum1/Exp1/exposure_ms.txt",
+      "bytes": 5,
+      "sha256": "83c02ac2d48c863dab2ccf6870455aadfc2cec073b8db269b517c879d76aa6d9"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Wood1/Illum2/Exp1/exposure_ms.txt",
+      "bytes": 5,
+      "sha256": "83c02ac2d48c863dab2ccf6870455aadfc2cec073b8db269b517c879d76aa6d9"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/annotations/instances_val2017.json",
+      "bytes": 19987840,
+      "sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/val2017/000000475678.jpg",
+      "bytes": 152535,
+      "sha256": "90536452d9eab598526aca535f1e7894e1668b05ea51c32738b37d2c260f3753"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/val2017/000000440507.jpg",
+      "bytes": 135349,
+      "sha256": "a92c7e1e6b6da7c415792275882c60ee02fe291458f27539b49250b987880eef"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/val2017/000000079651.jpg",
+      "bytes": 222884,
+      "sha256": "05107da6f72e8e495bbfaa0e8d638433cb5fd9c35d43bf193ff2b12db0c684bb"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/val2017/000000146489.jpg",
+      "bytes": 186809,
+      "sha256": "6b458ff1cc4ae8c4006f460ea0b10b0e60f1e8c5775370717fd1aa5d082c4f80"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/val2017/000000562059.jpg",
+      "bytes": 220687,
+      "sha256": "0d26126da0200cbfb7b59f925b427e5b60d9c9341d4be2b510bd67e61fa153ef"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/val2017/000000166277.jpg",
+      "bytes": 114703,
+      "sha256": "339f27367484fcbe52320570a985448dc0314a584b0b86ac0b25d1462324f8f0"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/val2017/000000541634.jpg",
+      "bytes": 186957,
+      "sha256": "238f614674164a4c3d3d2e57980a2aa32788f03fc269daf80123ca9e2a1ed6d4"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/val2017/000000206218.jpg",
+      "bytes": 164395,
+      "sha256": "74426999cd1b58aac06353d2afac10c9e6a8c3bbfeb05abfd3386801c47c035d"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/val2017/000000119233.jpg",
+      "bytes": 98837,
+      "sha256": "24bfe0c95b1dbd6163fb6d36c61a40958d03f8ff6e1a45a2fc4ae8cbb9c4daf2"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/val2017/000000343076.jpg",
+      "bytes": 141430,
+      "sha256": "b3b75e4a3ad7dd8b211680c4bcf1288f7d3bea2aa360358752b3d1640015e8b0"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/val2017/000000554291.jpg",
+      "bytes": 102865,
+      "sha256": "87cfe902780e460e352a5de8b0ced6a8372dc7317aba136279edf3ff4e0527dc"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/val2017/000000352618.jpg",
+      "bytes": 56224,
+      "sha256": "99deb69d767d3e492002446c25a7f96845771dd097216644c62661c3081e2cd1"
+    },
+    {
+      "url": "https://huggingface.co/datasets/merve/coco/resolve/9e50abcdc1361852f34841af4939cbcd2d37c92f/val2017/000000062554.jpg",
+      "bytes": 140456,
+      "sha256": "2b9444ef969f3b95e53ba3e78ddd329c41c03fbc3c8e7e07034cdd6cb8bc9f41"
+    }
+  ],
+  "errors": {
+    "middlebury_flow": {
+      "type": "HTTPError",
+      "detail": "HTTP Error 404: Not Found"
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.1.3",
+    "opencv": "4.14.0"
+  },
+  "coco_selection": {
+    "requested": 24,
+    "selected": 13,
+    "image_license": "COCO license 4 CC BY 2.0",
+    "exclude_person_annotations": true,
+    "split": "val2017",
+    "selection": "fixed annotation ID hash, 3 per category"
+  },
+  "model_verification": {
+    "asset_id": "magictouch-v2-int8",
+    "bytes": 30525312,
+    "sha256": "38431bc66b883404e8397f74c3579404315b9b52b04a46c6346fe906a7309b03",
+    "status": "VERIFIED"
+  },
+  "elapsed_s": 87.92634712
+}

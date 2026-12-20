@@ -1,0 +1,49 @@
+{
+  "schema_version": 4,
+  "receipt_id": "fixture-receipt",
+  "session_ids": [
+    "7f881aef-5178-4b85-b959-aa65dcc824a1"
+  ],
+  "claim_id": "fixture-demo",
+  "outcome": "INCONCLUSIVE",
+  "observations": [
+    {
+      "id": "obs-anchor",
+      "kind": "DAMAGE_ANCHOR",
+      "proposition": "disputed region continuity",
+      "scope_region_id": "CLAIM",
+      "source_session_id": "7f881aef-5178-4b85-b959-aa65dcc824a1",
+      "capture_ids": [],
+      "state": "INCONCLUSIVE",
+      "metrics": {
+        "track_retention": null
+      },
+      "units": {
+        "track_retention": "fraction"
+      },
+      "reason_codes": [
+        "NOT_MEASURED"
+      ],
+      "depends_on": [],
+      "config_version": "4.0.0-dev",
+      "method_version": "anchor-v1",
+      "limitations": [
+        "Synthetic fixture"
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic fixture; no physical capture"
+  ],
+  "config_version": "4.0.0-dev",
+  "config_sha256": "9c65d2892a748ca21a5c51069f232a89bbf634e62c0766698bd0d50b1a2b7e99",
+  "policy_version": "policy-v1",
+  "model_manifest_sha256": null,
+  "signer_key_id": null,
+  "source_mix": [
+    "REPLAY_LAB"
+  ],
+  "reason_codes": [
+    "NOT_MEASURED"
+  ]
+}

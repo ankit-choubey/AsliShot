@@ -1,5 +1,7 @@
 # 06 — Git workflow: branches, ownership and conflict-free merging
 
+> Historical workflow. For current two-person ownership and branch policy see 09, 10 and AGENTS.md. Ankit approved feature/ai-engine on 18 Dec 2026; main protection setup is deferred. Hosted CI is limited to necessary engine checks.
+
 The team lead reviews and merges every pull request (PR). The goal is that A and B **almost never edit the same file**.
 
 ## 1. Repository setup (lead, once)
@@ -7,7 +9,7 @@ The team lead reviews and merges every pull request (PR). The goal is that A and
 2. Add the V4 blueprint and these `team-docs/` to the repository root.
 3. Add a short `AGENTS.md` that points AI agents to the V4 blueprint and `team-docs/` (V4 §0.2).
 4. `.gitignore`: `datasets/`, `runs/`, `models/*` except `models/manifest.json`, `*.keystore`, `local.properties`, `.gradle/`, `build/`, `.idea/`, `lab/.venv/`, `__pycache__/`, exported sessions.
-5. Protect `main`: PR required, no force-push, the PR must build.
+5. Main protection setup deferred by Ankit. Use reviewed PRs, no direct or force pushes to main.
 6. Add `.editorconfig` (4 spaces Kotlin, 4 spaces Python, LF line endings, final newline) so formatting never causes conflicts.
 
 ## 2. Who owns which folders

@@ -1,0 +1,957 @@
+{
+  "level": "PUBLIC_STEREO_DIAGNOSTIC_NOT_LIVE",
+  "source_revision": "c36fff45362b54cb34698fb22de3ee876c8b5536",
+  "oracle_region_selection": true,
+  "downloads": [
+    {
+      "url": "https://codeload.github.com/ankit-choubey/AsliShot/tar.gz/c36fff45362b54cb34698fb22de3ee876c8b5536",
+      "bytes": 274155,
+      "sha256": "7eda239a0b86d91a40cf5dfd19e7c3f258d65b619a90996f93856771ad3c73f6"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Aloe/Illum1/Exp2/view1.png",
+      "bytes": 331044,
+      "sha256": "1666a8ea258de9bcbe9b8e0274d50fd9bf42ae8b94a35027f08d77c20cc5f024"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Aloe/Illum1/Exp2/view5.png",
+      "bytes": 332415,
+      "sha256": "a960a6749d09cc5725b5166d628b7e01ac41b608fa74987911362f52601d8753"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Aloe/disp1.png",
+      "bytes": 22990,
+      "sha256": "adbd313de7abd8f5edb20e49461f8c84a3be379e264092923d2e2baf55842324"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Aloe/disp5.png",
+      "bytes": 23434,
+      "sha256": "6ad64508be37cf46b8f434d9d8795945fd862715e0230a0b882791e582e9af80"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Aloe/Illum1/Exp2/view2.png",
+      "bytes": 331697,
+      "sha256": "f86e6c76cb13041198f352fb3d5dd52b82a51e67208b23dc948e0564e2e61932"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Aloe/Illum1/Exp2/view3.png",
+      "bytes": 331996,
+      "sha256": "1d6f86b2c9f7e6552517e81117e7dc02ffa90f2464c2ec11460777decd51f3d5"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Aloe/Illum1/Exp2/view4.png",
+      "bytes": 332233,
+      "sha256": "9da03dca4005ecf5b5f264fae9e0cb416f92b9bb744d9a79fc099b8c88909562"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Bowling1/Illum1/Exp2/view1.png",
+      "bytes": 185246,
+      "sha256": "4192be9f0c299cd4102fda19e240580c5a44469fce94b04b96c53bd7cf251cd2"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Bowling1/Illum1/Exp2/view5.png",
+      "bytes": 185568,
+      "sha256": "dc782f5a5b9e0228d14a4709c2795cd36ef849b491c350c358cd2503e062808b"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Bowling1/disp1.png",
+      "bytes": 19658,
+      "sha256": "ff74e426be19c296281ec056c83ee49eba5256ba5d3ba8d9b274f2dd80054ae9"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Bowling1/disp5.png",
+      "bytes": 20161,
+      "sha256": "ccb17f1c8e746d7d0c7d758e5fa7dd76cb63c5d0e98c93406cfc50e12955658d"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Bowling1/Illum1/Exp2/view2.png",
+      "bytes": 185664,
+      "sha256": "0166ba804c90e4e37ec986ea2ef305ab07a8c71cce2d41c6449ba66cf3d4fea6"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Bowling1/Illum1/Exp2/view3.png",
+      "bytes": 185808,
+      "sha256": "5c311d5b39c8d26191eadb823cb5b8586998714022be9bfc117e56cdfe0aaa97"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Bowling1/Illum1/Exp2/view4.png",
+      "bytes": 185281,
+      "sha256": "b8bc0dc0b019cc795887f315603682101265618f9bc5a4f96ad10788da9efa1b"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth1/Illum1/Exp2/view1.png",
+      "bytes": 332568,
+      "sha256": "acb3835b2d9bcc5bad0d091188d8ecc861deb507a369d2a2fc003928b83199a5"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth1/Illum1/Exp2/view5.png",
+      "bytes": 331246,
+      "sha256": "c2aac9256b33f6e554f5b225c5e64a1a7452b83de3d427df0f6c7dfef0283789"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth1/disp1.png",
+      "bytes": 19622,
+      "sha256": "bc21ffc2da30282df2a3497d1f65cd62fa81de04ab8a2889c861bff9c66505cd"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth1/disp5.png",
+      "bytes": 18889,
+      "sha256": "0818aa9e2377679c0cd747ed32f2c652cbed00778e12ec10a66a082329082579"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth1/Illum1/Exp2/view2.png",
+      "bytes": 332396,
+      "sha256": "ae6949af322c28f52c9e7dfa2d1fa035bd31070d523b1fcec6bc914fa9516ce8"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth1/Illum1/Exp2/view3.png",
+      "bytes": 332169,
+      "sha256": "0e47347b867ca15cb8059924725d11a14f3928618fc79d8f3843eb7918d5c66c"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth1/Illum1/Exp2/view4.png",
+      "bytes": 331694,
+      "sha256": "2a8d722e976a94f0bbb2fa1ad0c4546b935a15abf6b45c76f584b4d8c0aca33e"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth3/Illum1/Exp2/view1.png",
+      "bytes": 304683,
+      "sha256": "14c1044f9b1844661fc92202a35a480c064c36ea1012a2d53832dffe101960bf"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth3/Illum1/Exp2/view5.png",
+      "bytes": 305871,
+      "sha256": "d379dae640d1e6a58ae576774f173536a16e81fd471287fa11718294ad42ced6"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth3/disp1.png",
+      "bytes": 23099,
+      "sha256": "6624bcd6a9d8461416770c70114bc7f52c53749d38535ba1287aa1f3b08172c5"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth3/disp5.png",
+      "bytes": 23145,
+      "sha256": "0953b1d75d71217f59cb4f279eab74660e20b6b960ca67d144dbd28bcbeac0af"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth3/Illum1/Exp2/view2.png",
+      "bytes": 305113,
+      "sha256": "b98b1c434daf28fff281c86aeaa76773f1819b9d2ec63ba910376beb07e1df9c"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth3/Illum1/Exp2/view3.png",
+      "bytes": 305317,
+      "sha256": "59c3a526c7b3e84fa87568d9bf68f7538af7f1f36c30f570552c23a24139541c"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Cloth3/Illum1/Exp2/view4.png",
+      "bytes": 305603,
+      "sha256": "b685906445742b14791aeeca3cfa18e2a4e997f1d71685200f3506317136e484"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Monopoly/Illum1/Exp2/view1.png",
+      "bytes": 201980,
+      "sha256": "c15058779bb45912b98c1a4a3196e0480832c4a00db5678ff119a5648b51bb3b"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Monopoly/Illum1/Exp2/view5.png",
+      "bytes": 205689,
+      "sha256": "8c00de4c5e0b2419c2c88eef267e3b1a07e4a885fffbce76e5339d4c99747a98"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Monopoly/disp1.png",
+      "bytes": 16117,
+      "sha256": "a50b7296c2eec22c1d7f4cef7c93d8576fc19ab8d6bf1097a1973c25452c3a8f"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Monopoly/disp5.png",
+      "bytes": 16325,
+      "sha256": "b23515db41b271aa61228fd21e10cb7af5292853cecc3e6b082c04b5a565d69c"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Monopoly/Illum1/Exp2/view2.png",
+      "bytes": 202755,
+      "sha256": "41cbbbdaa91335b2ff58b5cb4d06486a276f54b52fba04c889dc8de748a3d639"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Monopoly/Illum1/Exp2/view3.png",
+      "bytes": 203679,
+      "sha256": "0e4df6ef8dea571866fc4d9c76610bdb3c148602c0845018f138ca3bb622d434"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Monopoly/Illum1/Exp2/view4.png",
+      "bytes": 204895,
+      "sha256": "64e9e0b89ca8f868798aff80552bc810fda47e843c90052c7b83068bd46feb28"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Plastic/Illum1/Exp2/view1.png",
+      "bytes": 148382,
+      "sha256": "211d47a89ab38a98629bcf7cda9e059df99ece2dd37c3e63162fcf2986753ceb"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Plastic/Illum1/Exp2/view5.png",
+      "bytes": 139454,
+      "sha256": "fa00f37813902a509fc1b9210f93e611060bea118075bd8791c64b7b42038753"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Plastic/disp1.png",
+      "bytes": 13463,
+      "sha256": "833ac7453f92623cbf78393615380ae0c1bc3c3d7c7e49c8a0b7919b660c79a4"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Plastic/disp5.png",
+      "bytes": 13693,
+      "sha256": "e284d372f6a1051fb9b9bb7ddf2823e121afc5e73d64167dce55dff131cc58d9"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Plastic/Illum1/Exp2/view2.png",
+      "bytes": 145170,
+      "sha256": "80229177aac3676eed20b0fadc013bb4e3a7cb9a0716f96821d6ae94fad69a3b"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Plastic/Illum1/Exp2/view3.png",
+      "bytes": 143265,
+      "sha256": "5496daeb9d43550cb64a6cca0fde1da017e1b1abc36002867dd1fcdc313c4bd4"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Plastic/Illum1/Exp2/view4.png",
+      "bytes": 141352,
+      "sha256": "a2c075f5cd54d421030fac5f7346cb505c679f65e16f306a62766a816dfac7e2"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Rocks1/Illum1/Exp2/view1.png",
+      "bytes": 281441,
+      "sha256": "f35cfe93ae0dcfe6f6518b1322e290e70a9ee0ec6f9ec2cd00c05971828439cc"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Rocks1/Illum1/Exp2/view5.png",
+      "bytes": 278589,
+      "sha256": "b3d2689897bf39cf080a4ba36e1a1a4b21dd43441294e833e10d6e5ed0a298f7"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Rocks1/disp1.png",
+      "bytes": 23213,
+      "sha256": "1127cd483cf2a3c917b7b011117e229b7733c2e624a03a9c4814a923deda4c6d"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Rocks1/disp5.png",
+      "bytes": 23152,
+      "sha256": "ddcad7f51a47d89605ce6a4c697ae99c56577bd18591b30a5422b5563dadeb18"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Rocks1/Illum1/Exp2/view2.png",
+      "bytes": 280767,
+      "sha256": "c9dede55997ef3727f0ecb01a2df60b90cbd00fe33dd12204eb11c9e0c47b13e"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Rocks1/Illum1/Exp2/view3.png",
+      "bytes": 280546,
+      "sha256": "5a3e24073183e571501c2c9caa7b331fc35c4d7d1dd87c6f6ebb81199111c7a0"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Rocks1/Illum1/Exp2/view4.png",
+      "bytes": 279671,
+      "sha256": "0cf55135a431572479baa1451ae6b2b6f4e014cd698b917cbbcbd48b8573ccbf"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Wood1/Illum1/Exp2/view1.png",
+      "bytes": 230457,
+      "sha256": "eaba474341873fd65f56ea5c0c39d2f55cb22d86d3ea08ef6ef156e056edc04e"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Wood1/Illum1/Exp2/view5.png",
+      "bytes": 226839,
+      "sha256": "65ff99c9cb3153bd9036a2f5213760586d84ff8ab96efef3120ff0a9b3ca2f67"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Wood1/disp1.png",
+      "bytes": 13744,
+      "sha256": "59538ff90cb7195a7719eaa00aac71d435f16afb824deaaf80dfdc1dcc905c83"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Wood1/disp5.png",
+      "bytes": 13470,
+      "sha256": "665cda36e777853497d840c6442c18dc2ed56c0e7cf1f225045494c449a5658b"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Wood1/Illum1/Exp2/view2.png",
+      "bytes": 229809,
+      "sha256": "ec362503743a8f3e78202c968aee1f275f190e5a806a4f6398e663bc734e2223"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Wood1/Illum1/Exp2/view3.png",
+      "bytes": 229168,
+      "sha256": "e9e30c0c53ad2018c26bb6e0794fe04225c29037b69f88ace0c63081a1fa3e18"
+    },
+    {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2006/ThirdSize/Wood1/Illum1/Exp2/view4.png",
+      "bytes": 227977,
+      "sha256": "5a541f013478b62117281275ed99194dbf539a577619f66ce2d8f5900eddf043"
+    }
+  ],
+  "scenes": [
+    {
+      "scene": "Aloe",
+      "eligible_reference_patches": 13,
+      "ground_truth_disparity_difference_px": 4.3333330154418945,
+      "reference": {
+        "corners": 46,
+        "retained": 34,
+        "within_2px": 34,
+        "mean_epe_px": 0.14861547946929932,
+        "sequential": {
+          "retained": 42,
+          "within_2px": 42,
+          "mean_epe_px": 0.16093795001506805
+        }
+      },
+      "claim": {
+        "corners": 43,
+        "retained": 37,
+        "within_2px": 37,
+        "mean_epe_px": 0.11724016815423965,
+        "sequential": {
+          "retained": 43,
+          "within_2px": 43,
+          "mean_epe_px": 0.14126065373420715
+        }
+      },
+      "ground_truth_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 15,
+          "median_residual_px": 0.14898283955320538,
+          "p90_residual_px": 0.2537021795354916,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 15.666667938232422,
+          "normalized_residual": 0.009509542178374289
+        },
+        "claim": {
+          "n": 43,
+          "median_residual_px": 1.4565751107060296,
+          "p90_residual_px": 2.2193138684653024,
+          "within_threshold_fraction": 0.7674418604651163,
+          "median_flow_px": 20.333328247070312,
+          "normalized_residual": 0.07163485942916882
+        },
+        "median_residual_delta_px": 1.3075922711528243,
+        "normalized_delta": 0.06212531725079453
+      },
+      "estimated_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 11,
+          "median_residual_px": 0.06627496087177256,
+          "p90_residual_px": 0.13314511837465512,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 16.034004630729044,
+          "normalized_residual": 0.004133400382382148
+        },
+        "claim": {
+          "n": 37,
+          "median_residual_px": 1.0917265560724498,
+          "p90_residual_px": 1.5241467341925452,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 20.36624269298368,
+          "normalized_residual": 0.053604711115838644
+        },
+        "median_residual_delta_px": 1.0254515952006773,
+        "normalized_delta": 0.049471310733456494
+      },
+      "residual_delta_error_px": 0.282140675952147,
+      "sequential_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 14,
+          "median_residual_px": 0.07978393345217377,
+          "p90_residual_px": 0.3056565155631869,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 15.936729433982272,
+          "normalized_residual": 0.005006292776863525
+        },
+        "claim": {
+          "n": 43,
+          "median_residual_px": 2.442987942062543,
+          "p90_residual_px": 3.4401783955234326,
+          "within_threshold_fraction": 0.20930232558139536,
+          "median_flow_px": 20.295135763198996,
+          "normalized_residual": 0.12037307710414005
+        },
+        "median_residual_delta_px": 2.3632040086103694,
+        "normalized_delta": 0.11536678432727653
+      },
+      "sequential_matched_truth_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 14,
+          "median_residual_px": 0.13192634867131214,
+          "p90_residual_px": 0.31976115749433015,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 15.666667461395264,
+          "normalized_residual": 0.008420830339087498
+        },
+        "claim": {
+          "n": 43,
+          "median_residual_px": 1.0973416596949233,
+          "p90_residual_px": 1.401258657449884,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 20.333328247070312,
+          "normalized_residual": 0.05396763610763189
+        },
+        "median_residual_delta_px": 0.9654153110236111,
+        "normalized_delta": 0.04554680576854439
+      },
+      "sequential_residual_delta_error_px": 1.3977886975867584,
+      "status": "EVALUATED"
+    },
+    {
+      "scene": "Bowling1",
+      "eligible_reference_patches": 7,
+      "ground_truth_disparity_difference_px": 18.0,
+      "reference": {
+        "corners": 38,
+        "retained": 19,
+        "within_2px": 14,
+        "mean_epe_px": 3.3941807746887207,
+        "sequential": {
+          "retained": 36,
+          "within_2px": 31,
+          "mean_epe_px": 1.1985759735107422
+        }
+      },
+      "claim": {
+        "corners": 51,
+        "retained": 40,
+        "within_2px": 12,
+        "mean_epe_px": 3.638399124145508,
+        "sequential": {
+          "retained": 51,
+          "within_2px": 41,
+          "mean_epe_px": 1.5955251455307007
+        }
+      },
+      "ground_truth_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 13,
+          "median_residual_px": 0.34731070201405223,
+          "p90_residual_px": 0.956450126114102,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 52.0,
+          "normalized_residual": 0.006679051961808697
+        },
+        "claim": {
+          "n": 51,
+          "median_residual_px": 7.655491635481514,
+          "p90_residual_px": 12.923214520274113,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 34.0,
+          "normalized_residual": 0.22516151869063278
+        },
+        "median_residual_delta_px": 7.308180933467462,
+        "normalized_delta": 0.21848246672882407
+      },
+      "estimated_geometry": {
+        "state": "INCONCLUSIVE",
+        "reason": "TOO_FEW_HELDOUT_POINTS"
+      },
+      "sequential_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 12,
+          "median_residual_px": 1.0019923713218144,
+          "p90_residual_px": 3.1030242081505257,
+          "within_threshold_fraction": 0.75,
+          "median_flow_px": 51.120615117917126,
+          "normalized_residual": 0.01960055388634455
+        },
+        "claim": {
+          "n": 51,
+          "median_residual_px": 16.97089604482842,
+          "p90_residual_px": 20.572846988319974,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 32.58226951847475,
+          "normalized_residual": 0.5208629200984789
+        },
+        "median_residual_delta_px": 15.968903673506608,
+        "normalized_delta": 0.5012623662121344
+      },
+      "sequential_matched_truth_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 12,
+          "median_residual_px": 0.33037988775432203,
+          "p90_residual_px": 0.905808479767173,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 51.83332824707031,
+          "normalized_residual": 0.006373889135181967
+        },
+        "claim": {
+          "n": 51,
+          "median_residual_px": 9.87824751148014,
+          "p90_residual_px": 16.40095935549498,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 34.0,
+          "normalized_residual": 0.29053669151412176
+        },
+        "median_residual_delta_px": 9.547867623725818,
+        "normalized_delta": 0.2841628023789398
+      },
+      "sequential_residual_delta_error_px": 6.42103604978079,
+      "status": "EVALUATED"
+    },
+    {
+      "scene": "Cloth1",
+      "eligible_reference_patches": 16,
+      "ground_truth_disparity_difference_px": 9.333332061767578,
+      "reference": {
+        "corners": 54,
+        "retained": 51,
+        "within_2px": 0,
+        "mean_epe_px": 31.99649429321289,
+        "sequential": {
+          "retained": 54,
+          "within_2px": 54,
+          "mean_epe_px": 0.10611239075660706
+        }
+      },
+      "claim": {
+        "corners": 49,
+        "retained": 46,
+        "within_2px": 46,
+        "mean_epe_px": 0.16714315116405487,
+        "sequential": {
+          "retained": 49,
+          "within_2px": 48,
+          "mean_epe_px": 0.22291456162929535
+        }
+      },
+      "ground_truth_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 18,
+          "median_residual_px": 0.15328086119656298,
+          "p90_residual_px": 0.24888527184670767,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 35.83332824707031,
+          "normalized_residual": 0.004277606035914206
+        },
+        "claim": {
+          "n": 49,
+          "median_residual_px": 0.6825078056226308,
+          "p90_residual_px": 1.9689093619997842,
+          "within_threshold_fraction": 0.8979591836734694,
+          "median_flow_px": 45.33332824707031,
+          "normalized_residual": 0.015055320930837196
+        },
+        "median_residual_delta_px": 0.5292269444260678,
+        "normalized_delta": 0.01077771489492299
+      },
+      "estimated_geometry": {
+        "state": "INCONCLUSIVE",
+        "reason": "INADEQUATE_GEOMETRY"
+      },
+      "sequential_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 18,
+          "median_residual_px": 0.10257580335348153,
+          "p90_residual_px": 0.17311451706420034,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 35.881673984596645,
+          "normalized_residual": 0.002858724021558065
+        },
+        "claim": {
+          "n": 49,
+          "median_residual_px": 4.518545672047229,
+          "p90_residual_px": 5.494547072317322,
+          "within_threshold_fraction": 0.04081632653061224,
+          "median_flow_px": 45.19977406877201,
+          "normalized_residual": 0.099968324292334
+        },
+        "median_residual_delta_px": 4.415969868693748,
+        "normalized_delta": 0.09710960027077593
+      },
+      "sequential_matched_truth_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 18,
+          "median_residual_px": 0.15328086119656298,
+          "p90_residual_px": 0.24888527184670767,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 35.83332824707031,
+          "normalized_residual": 0.004277606035914206
+        },
+        "claim": {
+          "n": 49,
+          "median_residual_px": 0.6825078056226308,
+          "p90_residual_px": 1.9689093619997842,
+          "within_threshold_fraction": 0.8979591836734694,
+          "median_flow_px": 45.33332824707031,
+          "normalized_residual": 0.015055320930837196
+        },
+        "median_residual_delta_px": 0.5292269444260678,
+        "normalized_delta": 0.01077771489492299
+      },
+      "sequential_residual_delta_error_px": 3.88674292426768,
+      "status": "EVALUATED"
+    },
+    {
+      "scene": "Cloth3",
+      "eligible_reference_patches": 8,
+      "ground_truth_disparity_difference_px": 28.33333396911621,
+      "reference": {
+        "corners": 42,
+        "retained": 39,
+        "within_2px": 39,
+        "mean_epe_px": 0.2541962265968323,
+        "sequential": {
+          "retained": 42,
+          "within_2px": 42,
+          "mean_epe_px": 0.282085657119751
+        }
+      },
+      "claim": {
+        "corners": 48,
+        "retained": 48,
+        "within_2px": 48,
+        "mean_epe_px": 0.13428163528442383,
+        "sequential": {
+          "retained": 48,
+          "within_2px": 48,
+          "mean_epe_px": 0.1428242176771164
+        }
+      },
+      "ground_truth_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 14,
+          "median_residual_px": 0.20543254987090423,
+          "p90_residual_px": 0.4108731225966638,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 25.666656494140625,
+          "normalized_residual": 0.008003868751576658
+        },
+        "claim": {
+          "n": 48,
+          "median_residual_px": 26.443733268957388,
+          "p90_residual_px": 27.92012418389324,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 54.0,
+          "normalized_residual": 0.4896987642399516
+        },
+        "median_residual_delta_px": 26.238300719086485,
+        "normalized_delta": 0.48169489548837496
+      },
+      "estimated_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 13,
+          "median_residual_px": 0.23951373179087035,
+          "p90_residual_px": 0.393812700422024,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 26.1924184837433,
+          "normalized_residual": 0.009144391608569022
+        },
+        "claim": {
+          "n": 48,
+          "median_residual_px": 23.641020825212408,
+          "p90_residual_px": 25.474032844195673,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 53.984671046519054,
+          "normalized_residual": 0.4379209943659884
+        },
+        "median_residual_delta_px": 23.401507093421536,
+        "normalized_delta": 0.4287766027574194
+      },
+      "residual_delta_error_px": 2.8367936256649493,
+      "sequential_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 14,
+          "median_residual_px": 0.18437134890751966,
+          "p90_residual_px": 0.4131025920056786,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 25.8027045530713,
+          "normalized_residual": 0.007145427275978088
+        },
+        "claim": {
+          "n": 48,
+          "median_residual_px": 24.1517634137035,
+          "p90_residual_px": 25.926961073259697,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 53.98285117585233,
+          "normalized_residual": 0.44739695824934667
+        },
+        "median_residual_delta_px": 23.96739206479598,
+        "normalized_delta": 0.44025153097336855
+      },
+      "sequential_matched_truth_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 14,
+          "median_residual_px": 0.20543254987090423,
+          "p90_residual_px": 0.4108731225966638,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 25.666656494140625,
+          "normalized_residual": 0.008003868751576658
+        },
+        "claim": {
+          "n": 48,
+          "median_residual_px": 26.443733268957388,
+          "p90_residual_px": 27.92012418389324,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 54.0,
+          "normalized_residual": 0.4896987642399516
+        },
+        "median_residual_delta_px": 26.238300719086485,
+        "normalized_delta": 0.48169489548837496
+      },
+      "sequential_residual_delta_error_px": 2.270908654290505,
+      "status": "EVALUATED"
+    },
+    {
+      "scene": "Monopoly",
+      "eligible_reference_patches": 0,
+      "status": "NO_COMPARABLE_PATCH_PAIR"
+    },
+    {
+      "scene": "Plastic",
+      "eligible_reference_patches": 1,
+      "status": "NO_COMPARABLE_PATCH_PAIR"
+    },
+    {
+      "scene": "Rocks1",
+      "eligible_reference_patches": 14,
+      "ground_truth_disparity_difference_px": 31.000001907348633,
+      "reference": {
+        "corners": 50,
+        "retained": 48,
+        "within_2px": 47,
+        "mean_epe_px": 0.4018961489200592,
+        "sequential": {
+          "retained": 50,
+          "within_2px": 48,
+          "mean_epe_px": 0.4925197660923004
+        }
+      },
+      "claim": {
+        "corners": 57,
+        "retained": 57,
+        "within_2px": 57,
+        "mean_epe_px": 0.3194167912006378,
+        "sequential": {
+          "retained": 57,
+          "within_2px": 57,
+          "mean_epe_px": 0.31399643421173096
+        }
+      },
+      "ground_truth_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 17,
+          "median_residual_px": 0.11059665909027008,
+          "p90_residual_px": 3.624371202132853,
+          "within_threshold_fraction": 0.8823529411764706,
+          "median_flow_px": 20.666671752929688,
+          "normalized_residual": 0.005351449929260719
+        },
+        "claim": {
+          "n": 57,
+          "median_residual_px": 23.092806967174834,
+          "p90_residual_px": 23.55725826815789,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 51.333343505859375,
+          "normalized_residual": 0.44985978683696953
+        },
+        "median_residual_delta_px": 22.982210308084564,
+        "normalized_delta": 0.4445083369077088
+      },
+      "estimated_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 16,
+          "median_residual_px": 0.10538278734523503,
+          "p90_residual_px": 0.19149473480958967,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 20.732368055544786,
+          "normalized_residual": 0.005083007742429637
+        },
+        "claim": {
+          "n": 57,
+          "median_residual_px": 22.58546043715623,
+          "p90_residual_px": 23.251797858980805,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 51.658332165178635,
+          "normalized_residual": 0.43720847132537555
+        },
+        "median_residual_delta_px": 22.480077649810994,
+        "normalized_delta": 0.4321254635829459
+      },
+      "residual_delta_error_px": 0.5021326582735703,
+      "sequential_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 17,
+          "median_residual_px": 0.1664502742359418,
+          "p90_residual_px": 1.2641835206041938,
+          "within_threshold_fraction": 0.9411764705882353,
+          "median_flow_px": 21.100899595700632,
+          "normalized_residual": 0.007888302272660287
+        },
+        "claim": {
+          "n": 57,
+          "median_residual_px": 30.702711865374802,
+          "p90_residual_px": 33.66844294066971,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 51.67284358699396,
+          "normalized_residual": 0.5941750005239244
+        },
+        "median_residual_delta_px": 30.53626159113886,
+        "normalized_delta": 0.5862866982512641
+      },
+      "sequential_matched_truth_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 17,
+          "median_residual_px": 0.11059665909027008,
+          "p90_residual_px": 3.624371202132853,
+          "within_threshold_fraction": 0.8823529411764706,
+          "median_flow_px": 20.666671752929688,
+          "normalized_residual": 0.005351449929260719
+        },
+        "claim": {
+          "n": 57,
+          "median_residual_px": 23.092806967174834,
+          "p90_residual_px": 23.55725826815789,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 51.333343505859375,
+          "normalized_residual": 0.44985978683696953
+        },
+        "median_residual_delta_px": 22.982210308084564,
+        "normalized_delta": 0.4445083369077088
+      },
+      "sequential_residual_delta_error_px": 7.554051283054296,
+      "status": "EVALUATED"
+    },
+    {
+      "scene": "Wood1",
+      "eligible_reference_patches": 10,
+      "ground_truth_disparity_difference_px": 4.666667938232422,
+      "reference": {
+        "corners": 43,
+        "retained": 40,
+        "within_2px": 33,
+        "mean_epe_px": 1.241992712020874,
+        "sequential": {
+          "retained": 43,
+          "within_2px": 40,
+          "mean_epe_px": 0.5660389065742493
+        }
+      },
+      "claim": {
+        "corners": 42,
+        "retained": 29,
+        "within_2px": 28,
+        "mean_epe_px": 0.5535559058189392,
+        "sequential": {
+          "retained": 34,
+          "within_2px": 34,
+          "mean_epe_px": 0.4890962541103363
+        }
+      },
+      "ground_truth_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 14,
+          "median_residual_px": 0.08204376777886427,
+          "p90_residual_px": 0.17258171997198174,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 31.166667938232422,
+          "normalized_residual": 0.0026324202491412457
+        },
+        "claim": {
+          "n": 42,
+          "median_residual_px": 3.4871549316820936,
+          "p90_residual_px": 3.685643631692306,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 26.666667938232422,
+          "normalized_residual": 0.13076830370255987
+        },
+        "median_residual_delta_px": 3.4051111639032294,
+        "normalized_delta": 0.12813588345341864
+      },
+      "estimated_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 13,
+          "median_residual_px": 0.1413662431118855,
+          "p90_residual_px": 4.770193105854911,
+          "within_threshold_fraction": 0.8461538461538461,
+          "median_flow_px": 31.159231868971837,
+          "normalized_residual": 0.004536897562377239
+        },
+        "claim": {
+          "n": 29,
+          "median_residual_px": 3.031614621511646,
+          "p90_residual_px": 3.4506511939634303,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 26.678964037114454,
+          "normalized_residual": 0.11363314622315221
+        },
+        "median_residual_delta_px": 2.8902483783997606,
+        "normalized_delta": 0.10909624866077497
+      },
+      "residual_delta_error_px": 0.5148627855034689,
+      "sequential_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 14,
+          "median_residual_px": 0.13640064038384833,
+          "p90_residual_px": 3.4240017686525763,
+          "within_threshold_fraction": 0.8571428571428571,
+          "median_flow_px": 31.173552946908593,
+          "normalized_residual": 0.004375524362466835
+        },
+        "claim": {
+          "n": 34,
+          "median_residual_px": 2.3938853827957964,
+          "p90_residual_px": 2.915038953772715,
+          "within_threshold_fraction": 0.20588235294117646,
+          "median_flow_px": 26.616570438598846,
+          "normalized_residual": 0.08993966327548455
+        },
+        "median_residual_delta_px": 2.257484742411948,
+        "normalized_delta": 0.08556413891301771
+      },
+      "sequential_matched_truth_geometry": {
+        "state": "MEASURED_DESCRIPTION",
+        "reference": {
+          "n": 14,
+          "median_residual_px": 0.08204376777886427,
+          "p90_residual_px": 0.17258171997198174,
+          "within_threshold_fraction": 1.0,
+          "median_flow_px": 31.166667938232422,
+          "normalized_residual": 0.0026324202491412457
+        },
+        "claim": {
+          "n": 34,
+          "median_residual_px": 3.565035139592522,
+          "p90_residual_px": 3.7253333946722154,
+          "within_threshold_fraction": 0.0,
+          "median_flow_px": 26.666667938232422,
+          "normalized_residual": 0.1336888113599403
+        },
+        "median_residual_delta_px": 3.482991371813658,
+        "normalized_delta": 0.13105639111079903
+      },
+      "sequential_residual_delta_error_px": 1.2255066294017096,
+      "status": "EVALUATED"
+    }
+  ],
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.2.6",
+    "opencv": "4.12.0"
+  }
+}

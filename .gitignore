@@ -30,3 +30,35 @@ pnpm-debug.log*
 *~
 
 /ml-handoff
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.coverage
+
+# Gradle and local platform configuration
+.gradle/
+local.properties
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+
+# Private capture data and generated outputs
+/datasets/
+/runs/
+/exports/
+/models/*
+!/models/manifest.json
+!/models/README.md
+!/models/LICENSE-MAGICTOUCH.txt
+*.tflite
+*.task
+*.onnx
+*.pt
+*.pth
+*.safetensors

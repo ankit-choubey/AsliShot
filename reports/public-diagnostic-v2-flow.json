@@ -1,0 +1,89 @@
+{
+  "source_revision": "ac1fb7a5e8afc7f627bc859fdf0dc09954ee9b12",
+  "coco_revision": "9e50abcdc1361852f34841af4939cbcd2d37c92f",
+  "level": "PUBLIC_DIAGNOSTIC_NOT_LIVE",
+  "checks": {
+    "middlebury_flow": [
+      {
+        "scene": "Dimetrodon",
+        "eligible": 390,
+        "retained": 390,
+        "mean_epe_px": 0.1401641070842743,
+        "within_2px": 390
+      },
+      {
+        "scene": "Grove2",
+        "eligible": 400,
+        "retained": 392,
+        "mean_epe_px": 0.4090988039970398,
+        "within_2px": 370
+      },
+      {
+        "scene": "Grove3",
+        "eligible": 400,
+        "retained": 385,
+        "mean_epe_px": 1.174963116645813,
+        "within_2px": 329
+      },
+      {
+        "scene": "Hydrangea",
+        "eligible": 270,
+        "retained": 270,
+        "mean_epe_px": 0.6173664331436157,
+        "within_2px": 260
+      },
+      {
+        "scene": "RubberWhale",
+        "eligible": 393,
+        "retained": 392,
+        "mean_epe_px": 0.16484646499156952,
+        "within_2px": 390
+      },
+      {
+        "scene": "Urban2",
+        "eligible": 400,
+        "retained": 382,
+        "mean_epe_px": 0.6239861845970154,
+        "within_2px": 351
+      },
+      {
+        "scene": "Urban3",
+        "eligible": 400,
+        "retained": 382,
+        "mean_epe_px": 1.0623557567596436,
+        "within_2px": 328
+      },
+      {
+        "scene": "Venus",
+        "eligible": 400,
+        "retained": 390,
+        "mean_epe_px": 0.265430212020874,
+        "within_2px": 386
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "url": "https://codeload.github.com/ankit-choubey/AsliShot/tar.gz/ac1fb7a5e8afc7f627bc859fdf0dc09954ee9b12",
+      "bytes": 243726,
+      "sha256": "3584db57c6a947331bbd58b60af40e2dffa871719bfd627e1909e97f2baf4bec"
+    },
+    {
+      "url": "https://vision.middlebury.edu/flow/data/comp/zip/other-gray-twoframes.zip",
+      "bytes": 3461543,
+      "sha256": "c22dae548b52971bf20775a31016af0a6181b03a5b9f0c8e5e84112908e65d75"
+    },
+    {
+      "url": "https://vision.middlebury.edu/flow/data/comp/zip/other-gt-flow.zip",
+      "bytes": 13509487,
+      "sha256": "e967b729cc47a493b3226515e0172224e503f7b14a54f97660f8d5f745632ab9"
+    }
+  ],
+  "errors": {},
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.1.3",
+    "opencv": "4.14.0"
+  },
+  "elapsed_s": 4.252553315
+}

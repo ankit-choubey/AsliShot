@@ -1,0 +1,19 @@
+{
+  "level": "PUBLIC_STEREO_DIAGNOSTIC_NOT_LIVE",
+  "source_revision": "c36fff45362b54cb34698fb22de3ee876c8b5536",
+  "oracle_region_selection": true,
+  "downloads": [
+    {
+      "url": "https://codeload.github.com/ankit-choubey/AsliShot/tar.gz/c36fff45362b54cb34698fb22de3ee876c8b5536",
+      "bytes": 274155,
+      "sha256": "7eda239a0b86d91a40cf5dfd19e7c3f258d65b619a90996f93856771ad3c73f6"
+    }
+  ],
+  "scenes": [],
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.2.6",
+    "opencv": "4.12.0"
+  },
+  "error": "HTTPError: HTTP Error 403: Forbidden"
+}

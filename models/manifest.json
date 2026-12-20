@@ -1,0 +1,20 @@
+{
+  "schema_version": 4,
+  "assets": [
+    {
+      "asset_id": "magictouch-v2-int8",
+      "source_url": "https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch/resolve/61de3ef0dcf18e1ad21636bb206439dff5cf516d/interactive_segmentation.task",
+      "revision": "61de3ef0dcf18e1ad21636bb206439dff5cf516d",
+      "filename": "interactive_segmentation.task",
+      "bytes": 30525312,
+      "sha256": "38431bc66b883404e8397f74c3579404315b9b52b04a46c6346fe906a7309b03",
+      "license": "Apache-2.0 (upstream model repository declaration)",
+      "license_source": "https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch/blob/61de3ef0dcf18e1ad21636bb206439dff5cf516d/README.md",
+      "runtime": "com.google.mediapipe:tasks-vision:1.4.0, InteractiveSegmenter stateful still-image API; device smoke pending",
+      "preprocessing_version": "magictouch-v2-task-api-v1",
+      "input_contract": "Upright RGB still image and normalized positive tap; official task API performs internal 768x768 preprocessing.",
+      "output_contract": "Task float mask; validate dimensions, finite values, resize to upright analysis image and select connected foreground component containing tap; user confirms.",
+      "fallback": "Visible manual ROI rectangle/polygon; explicit SEGMENTER_UNAVAILABLE reason"
+    }
+  ]
+}

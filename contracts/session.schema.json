@@ -1,0 +1,626 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aslishot.local/contracts/session.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 4
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "claim_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source": {
+      "enum": [
+        "LIVE_CAMERA",
+        "IMPORT",
+        "REPLAY_LAB"
+      ]
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1
+        },
+        "camera_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hardware_level": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timestamp_source": {
+          "enum": [
+            "REALTIME",
+            "UNKNOWN"
+          ]
+        },
+        "capability_profile_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "model",
+        "os",
+        "camera_id",
+        "hardware_level",
+        "timestamp_source"
+      ],
+      "additionalProperties": false
+    },
+    "frame_size": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "main_photo": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*[\\\\:\\x00])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^/]+(?:/[^/]+)*$"
+            },
+            "source": {
+              "enum": [
+                "LIVE_CAMERA",
+                "IMPORT",
+                "REPLAY_LAB"
+              ]
+            },
+            "frame_timestamp_ns": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,18})$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "analysis_frame_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "continuity_status": {
+              "enum": [
+                "LINKED",
+                "UNKNOWN",
+                "LOST"
+              ]
+            }
+          },
+          "required": [
+            "path",
+            "source",
+            "frame_timestamp_ns",
+            "analysis_frame_id",
+            "continuity_status"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "region_set": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "anchor_frame_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "object_mask": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*[\\\\:\\x00])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^/]+(?:/[^/]+)*$"
+            },
+            "claim_mask": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*[\\\\:\\x00])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^/]+(?:/[^/]+)*$"
+            },
+            "reference_mask": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?!/)(?!.*[\\\\:\\x00])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^/]+(?:/[^/]+)*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "background_mask": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?!/)(?!.*[\\\\:\\x00])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^/]+(?:/[^/]+)*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "user_confirmed": {
+              "type": "boolean"
+            },
+            "reference_comparability": {
+              "enum": [
+                "REVIEWED",
+                "UNKNOWN",
+                "UNSUITABLE"
+              ]
+            },
+            "coordinate_space": {
+              "const": "ANALYSIS_UPRIGHT"
+            }
+          },
+          "required": [
+            "anchor_frame_id",
+            "object_mask",
+            "claim_mask",
+            "reference_mask",
+            "background_mask",
+            "user_confirmed",
+            "reference_comparability",
+            "coordinate_space"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pose_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "frame_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*[\\\\:\\x00])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^/]+(?:/[^/]+)*$"
+          },
+          "timestamp_ns": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$"
+          },
+          "arrival_elapsed_ns": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,18})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "phase": {
+            "enum": [
+              "MAIN",
+              "POSE1_OFF",
+              "POSE1_ON",
+              "MOTION",
+              "POSE2_OFF",
+              "POSE2_ON",
+              "OTHER"
+            ]
+          },
+          "pose": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "slot": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actual_torch": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "settled": {
+            "type": "boolean"
+          },
+          "exposure_ns": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,18})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "iso": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ae_locked": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "awb_locked": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "focus_diopters": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "flash_state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metadata_match": {
+            "enum": [
+              "EXACT",
+              "APPROXIMATE",
+              "MISSING"
+            ]
+          },
+          "rotation_deg": {
+            "enum": [
+              0,
+              90,
+              180,
+              270
+            ]
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "frame_id",
+          "path",
+          "timestamp_ns",
+          "arrival_elapsed_ns",
+          "phase",
+          "pose",
+          "slot",
+          "actual_torch",
+          "settled",
+          "exposure_ns",
+          "iso",
+          "ae_locked",
+          "awb_locked",
+          "focus_diopters",
+          "flash_state",
+          "metadata_match",
+          "rotation_deg",
+          "reasons"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 240
+    },
+    "torch_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pose": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "slot": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "requested": {
+            "type": "boolean"
+          },
+          "command_elapsed_ns": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$"
+          },
+          "future_completed_elapsed_ns": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,18})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reported_state": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "first_stable_frame_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clock_basis": {
+            "enum": [
+              "REALTIME",
+              "UNKNOWN"
+            ]
+          },
+          "status": {
+            "enum": [
+              "OBSERVED",
+              "TIMEOUT",
+              "UNAVAILABLE",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "required": [
+          "pose",
+          "slot",
+          "requested",
+          "command_elapsed_ns",
+          "future_completed_elapsed_ns",
+          "reported_state",
+          "first_stable_frame_id",
+          "clock_basis",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 24
+    },
+    "motion_request": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "direction": {
+              "enum": [
+                "LEFT",
+                "RIGHT"
+              ]
+            },
+            "prompt_elapsed_ns": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})$"
+            }
+          },
+          "required": [
+            "direction",
+            "prompt_elapsed_ns"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "gyro_path": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*[\\\\:\\x00])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^/]+(?:/[^/]+)*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "accel_path": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*[\\\\:\\x00])(?!.*(?:^|/)\\.{1,2}(?:/|$))[^/]+(?:/[^/]+)*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "config_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_manifest_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "capability_profile_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "session_errors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+      },
+      "uniqueItems": true
+    },
+    "transforms": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 9,
+        "maxItems": 9
+      }
+    },
+    "intrinsics": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 9,
+          "maxItems": 9
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "session_id",
+    "claim_id",
+    "attempt",
+    "source",
+    "device",
+    "frame_size",
+    "main_photo",
+    "region_set",
+    "pose_count",
+    "frames",
+    "torch_events",
+    "motion_request",
+    "gyro_path",
+    "accel_path",
+    "config_version",
+    "model_manifest_sha256",
+    "capability_profile_id",
+    "session_errors"
+  ],
+  "additionalProperties": false
+}

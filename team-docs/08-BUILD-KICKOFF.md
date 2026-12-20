@@ -7,7 +7,7 @@ Start: 18 Dec 2026. This is the checklist to go from documents to a working, rev
 |---|---|---|
 | K1 | Create the GitHub repository and folder tree from V4 §3; add V4 master, the audit and `team-docs/` | Both developers can clone |
 | K2 | Add `.gitignore`, `.editorconfig`, short `AGENTS.md` pointing to V4 + `team-docs/README.md` (see `06` §1) | Committed on `main` |
-| K3 | Protect `main`: pull request required, CI must pass, no force-push | Settings saved |
+| K3 | Main protection setup deferred by Ankit; use reviewed PRs, no direct main pushes | Current team workflow in 09/10 |
 | K4 | Fill names in `team-docs/README.md` (roles A, B, lead) | No `[name]` left |
 | K5 | Ask the mentor the open questions from V4 §17: props, how much Round 2 code may be carried into the final, model packs, a second phone | Answers written in `reports/status.md` |
 | K6 | Charge the Reno, enable Developer options + USB debugging, check `adb devices` from each developer laptop | Phone listed |
@@ -40,7 +40,7 @@ Merge only when CI is green and the app opens on the Reno.
 `lab/pyproject.toml`, `requirements.in` + locked `requirements.lock` (Python 3.12), `aslishot_lab/` modules from V4 §3 with the V4 reference functions **copied in deliberately** (not executed from Markdown), and pytest tests from V4 §14.2 for quality, light, tracking, geometry, policy and verify. Merge when `pytest` passes in CI.
 
 ## 5. Continuous integration (CI) — the main "error-free" guard
-A GitHub Actions workflow that runs on every pull request:
+Historical full-project CI proposal. Current AI-engine CI is focused on hosted checks needed for portable Kotlin compilation and fixture parity; Devraj owns Android CI. The following are integration targets:
 | Job | Runs | Must pass |
 |---|---|---|
 | Android | `./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug` | Yes |

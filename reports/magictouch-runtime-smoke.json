@@ -1,0 +1,50 @@
+{
+  "status": "INFERENCE_SMOKE_PASSED",
+  "runtime": "3.13.18",
+  "asset_id": "magictouch-v2-int8",
+  "revision": "61de3ef0dcf18e1ad21636bb206439dff5cf516d",
+  "verification": {
+    "asset_id": "magictouch-v2-int8",
+    "bytes": 30525312,
+    "sha256": "38431bc66b883404e8397f74c3579404315b9b52b04a46c6346fe906a7309b03",
+    "status": "VERIFIED"
+  },
+  "bundle": {
+    "interactive_segmentation_decoder.int8.tflite": {
+      "bytes": 2268000,
+      "sha256": "140d36971403c38ba2f26082b8d1920ea24dd347d6ffaedf4d58177db8d8362b"
+    },
+    "interactive_segmentation_encoder.int8.tflite": {
+      "bytes": 28256696,
+      "sha256": "0edbceec02cb15707ea161806a5bc6dbc961cb4153b7504cccdfaae15ea70d7c"
+    },
+    "manifest.pb": {
+      "bytes": 50,
+      "sha256": "c18392128d95dc4d262cf63a55041ee8c9ea5bbdcb8d7af8cf67ace2eaa03666"
+    },
+    "metadata.pb": {
+      "bytes": 12,
+      "sha256": "d4945e22f0e49ea2e8d9b5be2986a6419444f4f7044419be7dec792787809e25"
+    }
+  },
+  "inference": {
+    "mediapipe_version": "1.4.0",
+    "input_shape": [
+      128,
+      128,
+      3
+    ],
+    "mask_shape": [
+      128,
+      128,
+      1
+    ],
+    "mask_min": 0.0,
+    "mask_max": 1.0,
+    "foreground_fraction": 0.28778076171875,
+    "repeat_max_abs_difference": 0.0,
+    "mask_sha256": "7b2251aa5893f650262f5f5ab9b0ea2ed27781c5040f24eb2befbe30028983ee",
+    "fixture": "synthetic color rectangle; no IoU or accuracy claim"
+  },
+  "elapsed_s": 40.605496861000006
+}

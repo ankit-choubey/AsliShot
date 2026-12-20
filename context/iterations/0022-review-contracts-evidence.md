@@ -1,0 +1,5 @@
+# Iteration 0022 — pre-handoff review: typed validation, receipt and parity identity
+
+Baseline f1bf666 pushed, CI 50344156422 success. Fixed cross-runtime edge cases: stricter threshold/time/path/JSON finite validation, native session and sensor checks, empty-mask metric shape and physical units, fatal analysis no partial supported results. Added portable EvidenceDigests (exact input digest, model cache hash, manifest records) and ReceiptBuilder (one/two independent attempts namespace observation/dependency IDs and enforce v1 INCONCLUSIVE); verifier rejects unsupported policy/positive v1 and unbound model manifest even after arbitrary descriptive config freeze. Real parity now requires same exact session input digest, config digest, source provenance and units. Recomputed synthetic expected output from actual reference execution for new units. Local tests 36 passed in 0.90s. Added hosted Kotlin fingerprint/receipt and validity regressions; hosted compile pending.
+
+Commit 7dae5477ab0c8b9fd8c65cba3caa5deaf9da4f60 pushed; hosted CI run 50344905428 SUCCESS.
