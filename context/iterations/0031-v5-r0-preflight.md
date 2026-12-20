@@ -7,3 +7,5 @@ Reviewed V5 release override against Android source. App branch still parses `MA
 Publisher metadata for both pinned model revisions matched Android documentation fingerprints. Added separate identity metadata, a streaming offline verification command, synthetic missing/wrong-size/wrong-digest tests, targeted CI paths and the V5 handoff. No model download or device run. Actual imdet license review remains open due publisher metadata discrepancy. `cd lab && .venv/bin/python -m pytest -q` passed 51 tests. Hosted CI follows the authorized AI branch push.
 
 Implementation commit `e29c7bfe003b9812bc68cc02376ac7d5db633c2b` pushed and verified on feature/ai-engine. [Hosted run 50617784206](https://github.com/ankit-choubey/AsliShot/actions/runs/50617784206) completed successfully, including Kotlin/OpenCV Gradle tests and Python with native fixture parity. Android ref rechecked at the same audited SHA.
+
+Owner follow-up: Devraj’s Android changes and their review move to final candidate integration. This scheduling update changes documentation only.

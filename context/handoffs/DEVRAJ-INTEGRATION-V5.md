@@ -10,7 +10,7 @@ The approved R0 scope is the existing offline Gemma inspection and separate phys
 | feature/android-app | `e5beb9819e04c6184a74a827b07f448b3de0f58b` |
 | feature/ai-engine before R0 | `d3cd973c8cfc05a7b7d966adf223e79d9a8cc1b8` |
 
-The Android ref still has `SEEN` and `MATCH` only, takes the anchor JPEG and has a `NO_ISSUES` display path. It checks the active attempt, complaint and item before applying an asynchronous result. Review the successor commit for all three structured fields, their parser polarity and identity of the inspected view. The new parser, headline and enlarged capture are awaiting that SHA.
+The Android ref still has `SEEN` and `MATCH` only, takes the anchor JPEG and has a `NO_ISSUES` display path. It checks the active attempt, complaint and item before applying an asynchronous result. Review the successor commit for all three structured fields, their parser polarity and identity of the inspected view. Devraj will bring the new parser, headline and enlarged capture into final Android integration. Review those changes at the candidate gate using his pushed SHA. Independent portable work can proceed before that review.
 
 The baseline contains Kotlin 2.2.21 and a distinct V4 config under the same `4.0.0-dev` label. Rotation changed from 5° to 30° and nonplanar residual from 1.5 to 1.0 px. Use exact config digests and the matching receipt fixture for each build. Keep the main APK as a separate control and agree the integration base before syncing.
 
