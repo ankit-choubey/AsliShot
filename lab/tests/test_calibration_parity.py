@@ -61,3 +61,42 @@ def test_failed_exports_retained_and_not_counted_as_measurable():
     assert summarize(rows)["all"]["total"]==41
     assert summarize(rows)["all"]["invalid"]==1
     assert not sufficient(rows[1:])
+
+
+def test_device_parity_cli_checks_outcome_across_live_and_replay(tmp_path, capsys):
+    import hashlib
+    import json
+    from aslishot_lab.cli import main
+
+    config_path = ROOT / "config/thresholds.v4.dev.json"
+    observation = read_json(ROOT / "fixtures/observation.json")
+    native = {
+        "config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
+        "session_sha256": "a" * 64,
+        "result": {
+            "source": "LIVE_CAMERA",
+            "outcome": "INCONCLUSIVE",
+            "reason_codes": ["LIVE_POLICY_REASON"],
+            "observations": [observation],
+        },
+    }
+    reference = copy.deepcopy(native)
+    reference["result"].update(source="REPLAY_LAB", input_source="LIVE_CAMERA", reason_codes=["REPLAY_POLICY_REASON"])
+    native_path = tmp_path / "native-run.json"
+    reference_path = tmp_path / "run.json"
+    reference_path.write_text(json.dumps(reference))
+    args = ["parity", "--android", str(native_path), "--python", str(reference_path), "--config", str(config_path)]
+
+    native_path.write_text(json.dumps(native))
+    assert main(args) == 0
+    assert json.loads(capsys.readouterr().out)["status"] == "PASS"
+
+    native["result"]["outcome"] = "CHECKS_PASSED"
+    native_path.write_text(json.dumps(native))
+    assert main(args) == 1
+    assert json.loads(capsys.readouterr().out)["differences"] == [{
+        "id": "session",
+        "field": "outcome",
+        "android": "CHECKS_PASSED",
+        "python": "INCONCLUSIVE",
+    }]

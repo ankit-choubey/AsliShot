@@ -50,9 +50,12 @@ def compare(android, python, config, *, expected_config_sha256=None):
             if type(x) in (int,float) and type(y) in (int,float):
                 if not math.isfinite(x) or not math.isfinite(y) or abs(x-y)>metric_tolerance(key)+1e-10:mismatch(id,key,x,y)
             elif x!=y:mismatch(id,key,x,y)
-    # Replay and live use identical measurement semantics but distinct source-specific outcome reasons.
-    # Compare outcomes only if both provenance modes are the same.
-    if native.get("source")==reference.get("source"):
-        for key in ("outcome","reason_codes"):
-            if native.get(key)!=reference.get(key):mismatch("session",key,native.get(key),reference.get(key))
+    same_source = native.get("source") == reference.get("source")
+    # A bound replay checks the engine outcome for the same captured session.
+    # Live and replay policy reason codes describe different provenance modes.
+    if same_source or expected_config_sha256 is not None:
+        if native.get("outcome") != reference.get("outcome"):
+            mismatch("session", "outcome", native.get("outcome"), reference.get("outcome"))
+    if same_source and native.get("reason_codes") != reference.get("reason_codes"):
+        mismatch("session", "reason_codes", native.get("reason_codes"), reference.get("reason_codes"))
     return {"status":"PASS" if not differences else "FAIL","observations_compared":len(set(left)&set(right)),"differences":differences}

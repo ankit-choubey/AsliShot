@@ -44,3 +44,15 @@ python -m aslishot_lab.cli verify --zip /private/candidate.zip --trusted-key /pr
 Replace the paths and expected claim identifier with the actual values. Use the public key for the corresponding build, confirmed through a separate trusted channel. Save the verifier output for both APKs and report build SHA, session ID, exact config digest, whether advisory review was present, signed receipt outcome, and the separate UI headline. Include a candidate case where the model reports visible damage and a complaint mismatch. The verifier confirms signed bytes and bindings under the supplied key. Device observation accuracy and the advisory field interpretation require separate checks against the acceptance matrix.
 
 The portable tests use synthetic V4 receipts with no review, legacy review, and illustrative three-field advisory payloads. They check that the signed outcome remains unchanged, a modified advisory payload fails verification, and a changed config with the same version string still requires its exact digest.
+
+## Native and reference replay
+
+For each APK, obtain the raw session folder, its native-run.json and the exact config used by that build. Run these commands from `lab/` for each export, using a fresh output directory.
+
+```sh
+python -m aslishot_lab.cli probe-session /private/export
+python -m aslishot_lab.cli replay --session /private/export --config /private/config_snapshot.json --out /private/replay-output
+python -m aslishot_lab.cli parity --android /private/export/native-run.json --python /private/replay-output/run.json --config /private/config_snapshot.json
+```
+
+Keep the output for each APK. Compare the native engine outcome with the replay outcome and assess the visible Android headline using the candidate acceptance table. Bound parity rejects a native outcome that differs from replay even when source-specific policy reasons differ. The replay assesses engine behavior on exported bytes. Actual on-device accuracy and presentation require the labeled device cases.
