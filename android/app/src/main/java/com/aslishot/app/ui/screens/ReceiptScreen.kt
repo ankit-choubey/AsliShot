@@ -63,7 +63,7 @@ import java.io.File
 import java.text.DateFormat
 import java.util.Date
 
-private class Loaded(val receipt: Receipt, val images: List<Pair<String, ImageBitmap>>, val integrity: IntegrityCheck, val keyId: String?, val log: CaptureLog?, val verdict: Verdict?)
+private class Loaded(val receipt: Receipt, val images: List<Pair<String, ImageBitmap>>, val integrity: IntegrityCheck, val keyId: String?, val log: CaptureLog?, val verdict: Verdict?, val summary: String?)
 
 /** Reviewer view of one saved package: real images, integrity under this phone's key, and every observation. */
 @Composable
@@ -84,7 +84,8 @@ fun ReceiptScreen(container: AppContainer, claimId: String, onBack: () -> Unit) 
                 // Packages saved before the capture log existed simply have none.
                 val log = entries["capture_log.json"]?.let { runCatching { CaptureLog.parse(it).lastOrNull() }.getOrNull() }
                 val verdict = entries["verdict.json"]?.let { runCatching { Verdict.parse(it) }.getOrNull() }
-                Loaded(receipt, images, integrity, signer?.keyId, log, verdict)
+                val summary = entries["case_summary.txt"]?.toString(Charsets.UTF_8)
+                Loaded(receipt, images, integrity, signer?.keyId, log, verdict, summary)
             }.getOrNull()
         }
     }
@@ -124,6 +125,13 @@ fun ReceiptScreen(container: AppContainer, claimId: String, onBack: () -> Unit) 
         }
 
         data.verdict?.let { VerdictCard(it) }
+        data.summary?.let { summary ->
+            InfoCard {
+                Text(summary, style = MaterialTheme.typography.bodyMedium)
+                val context = LocalContext.current
+                SecondaryButton("Share summary", { shareText(context, summary) })
+            }
+        }
 
         val valid = data.integrity.valid
         InfoCard(container = if (valid) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.errorContainer) {

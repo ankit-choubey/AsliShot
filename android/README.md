@@ -1,14 +1,14 @@
 # AsliShot Android app (Round 2)
 
 Native Kotlin + Jetpack Compose app that runs Ankit's AI engine on the phone, fully offline.
-Branch: `feature/android-app` (built on top of `feature/ai-engine`; engine files are not modified).
+Built on top of the engine. Model setup and AI details: [docs/AI_IN_THE_APP.md](../docs/AI_IN_THE_APP.md).
 
 ## Open and run on Windows (Android Studio)
 
 1. Unzip the project and open the **`android`** folder in Android Studio (File → Open → `AsliShot/android`).
 2. Let Gradle sync. It downloads the libraries the first time (internet needed on the laptop, not on the phone).
    - Gradle 8.13 and Android Gradle Plugin 8.11.1 come from the wrapper; Android Studio's bundled JDK (17 or 21) works.
-   - If Android Studio offers to upgrade AGP or Kotlin, **decline**: Kotlin 2.1.21 must match Ankit's engine.
+   - If Android Studio offers to upgrade AGP or Kotlin, **decline**: the app and engine both use Kotlin 2.2.21.
 3. Plug in the phone (Developer options → USB debugging on) and press **Run ▶** on the `app` configuration.
 4. The segmentation model is optional for the build. If `app/src/main/assets/interactive_segmentation.task`
    is missing, the app still works and asks the user to draw a box around the item.
@@ -47,6 +47,13 @@ policy-v1 until physical calibration is finished; the app never shows "fraud", "
 
 Config and model manifest bytes are copied unchanged from `../config` and `../models` into the APK at build time.
 
+## Added on 20 Dec 2026
+
+Capture log (torch, tilt, turn, sensor files), an experimental verdict, an upload check, a return-request card
+with an on-device AI complaint check, and a shareable case summary. 44 app unit tests and 16 engine tests
+passed; the app was tried on an OPPO Reno 12 Pro. The debug APK is now about 400 MB with the detector model;
+the language model is installed separately.
+
 ## Tests that were run (19 Dec 2026, Arch Linux, Android SDK 36)
 
 | Check | Result |
@@ -60,7 +67,7 @@ Config and model manifest bytes are copied unchanged from `../config` and `../mo
 | Ankit's Python `probe-session` / `replay` on an app export | `VALID` / `SUCCESS`; session SHA-256 identical in Kotlin and Python |
 | Ankit's Python test suite | 49 passed |
 
-**Not yet tested:** a real phone (Reno 12 Pro / iQOO 16). The emulator has no real torch, so the light test
+**Not tested then:** a real phone. The emulator has no real torch, so the light test
 and physical measurements need the device. Use `reports/MINIMUM_PHONE_CAPTURE_GUIDE.md` for that.
 
 ## Verify a package on a laptop

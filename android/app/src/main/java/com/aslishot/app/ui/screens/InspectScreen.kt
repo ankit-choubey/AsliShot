@@ -30,6 +30,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -131,9 +134,26 @@ private fun ResultContent(vm: InspectionViewModel, turnLimitDeg: Double, onExit:
     val measured = observations.count(Texts::measured)
     Page(title = "Capture result", onBack = onExit, bottomBar = {
         ui.error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
-        PrimaryButton("Sign & save evidence", vm::save, icon = Icons.Rounded.Verified)
+        if (!ui.aiBusy) PrimaryButton("Sign & save evidence", vm::save, icon = Icons.Rounded.Verified)
         QuietButton("Discard", onExit)
     }) {
+        val verdict = remember(attempt) { VerdictRules.decide(observations) }
+        VerdictCard(verdict)
+
+        ui.recovery?.takeIf { !ui.aiBusy }?.let { action ->
+            InfoCard(container = MaterialTheme.colorScheme.tertiaryContainer) {
+                Text("One more try could help", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
+                Text(Texts.action(action), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
+                SecondaryButton("Capture once more", vm::retry, icon = Icons.Rounded.Refresh)
+            }
+        }
+
+        ReturnRequestCard(ui, verdict, vm)
+
+        var showDetails by rememberSaveable { mutableStateOf(false) }
+        SecondaryButton(if (showDetails) "Hide measurements" else "Show how this was measured", { showDetails = !showDetails })
+        if (!showDetails) return@Page
+
         InfoCard(container = MaterialTheme.colorScheme.secondaryContainer) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconBadge(Icons.Rounded.Shield, container = MaterialTheme.colorScheme.secondary, content = MaterialTheme.colorScheme.onSecondary)
@@ -145,16 +165,6 @@ private fun ResultContent(vm: InspectionViewModel, turnLimitDeg: Double, onExit:
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.15f))
             if (ui.attempts.size > 1) Text("Includes ${ui.attempts.size} captures.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
-        }
-
-        VerdictCard(remember(attempt) { VerdictRules.decide(observations) })
-
-        ui.recovery?.let { action ->
-            InfoCard(container = MaterialTheme.colorScheme.tertiaryContainer) {
-                Text("One more try could help", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
-                Text(Texts.action(action), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
-                SecondaryButton("Capture once more", vm::retry, icon = Icons.Rounded.Refresh)
-            }
         }
 
         Text("How this capture was taken", style = MaterialTheme.typography.titleMedium)
