@@ -10,7 +10,7 @@ The approved R0 scope is the existing offline Gemma inspection and separate phys
 | feature/android-app | `e5beb9819e04c6184a74a827b07f448b3de0f58b` |
 | feature/ai-engine before R0 | `d3cd973c8cfc05a7b7d966adf223e79d9a8cc1b8` |
 
-The Android ref still has `SEEN` and `MATCH` only, takes the anchor JPEG and has a `NO_ISSUES` display path. It checks the active attempt, complaint and item before applying an asynchronous result. Review the successor commit for all three structured fields, their parser polarity and identity of the inspected view. Devraj will bring the new parser, headline and enlarged capture into final Android integration. Review those changes at the candidate gate using his pushed SHA. Independent portable work can proceed before that review.
+The original audited Android ref `e5beb98` had `SEEN` and `MATCH` only, takes the anchor JPEG and has a `NO_ISSUES` display path. It checks the active attempt, complaint and item before applying an asynchronous result. The successor commit `7482ae7` is reviewed in the final section. Devraj owns the remaining Android changes and candidate gate. Independent portable work can proceed before that review.
 
 The baseline contains Kotlin 2.2.21 and a distinct V4 config under the same `4.0.0-dev` label. Rotation changed from 5° to 30° and nonplanar residual from 1.5 to 1.0 px. Use exact config digests and the matching receipt fixture for each build. Keep the main APK as a separate control and agree the integration base before syncing.
 
@@ -142,3 +142,17 @@ The [V5 public benchmark](../../reports/V5_PUBLIC_BENCHMARK.md) records actual p
 Real device comparisons should begin where event permission and available fixtures permit. For wider physical claims keep the G0/G1 commissioning and group-disjoint G2/G3 validation from the physical QA protocol. Model anomalies and regional forensics need relevant product images, material variation, real localized edits and disjoint generator/source groups. Production C2PA trust, SDK, ARCore and deployed tenant infrastructure still require implementation and qualification.
 
 The Python `estimate_relative_pose` diagnostic now proposes camera-from-camera rotation and unit translation from undistorted paired tracks and a supplied calibration matrix. It rejects insufficient, planar/rotational, cheirality and low-parallax solutions. The proposal is relative scale. For on-device qualification, use a third measured view and independently check reprojection and rotation against the recorded device geometry. Kotlin motion/capture and release policy remain on their established path pending this qualification.
+
+## Read-only review of Android commit 7482ae7
+
+The updated Android source arrived at `7482ae7fa2d7a0f65c36ee251ba4a13becce8fbd`. It adds claim-specific prompts, optional serialized `damage` and `same`, a stale check that includes claim kind, and a damage JPEG enlarged to a 1280-pixel long side. The JPEG still comes from the existing anchor and therefore has that anchor's original detail. This audit read the source and test files. There is no Android build or device result for this SHA in the reviewed evidence.
+
+| Case to close before the candidate gate | Observed at 7482ae7 | Expected in Devraj's release test |
+|---|---|---|
+| `damage=YES`, `match=NO` or `UNCLEAR` | `AiReview.headline()` separates the two. The primary `Headlines.passed` title/line ignores `match` and says “Damage found” with generic share guidance. | The primary headline acknowledges visible indicators and the accompanying text states that the specific complaint is unconfirmed. |
+| `damage=NO`, `match=YES` | Two output surfaces do not resolve the contradiction into uncertainty. | Treat conflicting evidence as uncertain and route to review. |
+| Unexpected `same` in a damage response, or missing/duplicate fields | The parser takes the first matching line and does not receive claim kind. Primary display selects any present `same` before `damage`. | Bind parsed fields to the selected claim kind, and make conflicting or malformed output unavailable/uncertain. Keep legacy receipt readability. |
+| Flagged, Suspicious and Retake with advisory damage | Physical headline takes precedence. | Retain the scoped physical finding and show an explicitly advisory, separate vision finding when applicable. |
+| No vision result, legacy result or weak physical checks | Primary display can say “Real item captured”; the physical display path can say “Real object check passed”. | Describe measured physical observations and uncertainty. The signed V4 outcome and original evidence must remain intact. |
+
+Devraj owns the Android parser, display and build fixes. Include exact phone outputs for these cases, actual model asset digest, and APK and source SHA with the candidate export. Use the paired scorecard and verifier commands above afterward. The baseline APK `ed89c7d` remains the comparison control.
