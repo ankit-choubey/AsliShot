@@ -92,3 +92,26 @@ def triangulate(
         return PointMeasurement(tuple(float(x) for x in point), "MEASURED", tuple(errors), parallax)
     except (ValueError, np.linalg.LinAlgError):
         return PointMeasurement(None, "INVALID_CAMERA_GEOMETRY")
+
+
+def measured_spatial_map(
+    tracks: dict[str, tuple[CameraView, ...]], *, min_parallax_deg: float, max_reprojection_px: float,
+) -> list[dict]:
+    """Emit one sample per supplied track with its source pixels and validity reason."""
+    if len(tracks) > 2048:
+        raise ValueError("Too many spatial samples")
+    samples = []
+    for track_id, views in tracks.items():
+        if not isinstance(track_id, str) or not 0 < len(track_id) <= 128 or len(views) > 8:
+            raise ValueError("Invalid spatial track")
+        measurement = triangulate(views, min_parallax_deg=min_parallax_deg, max_reprojection_px=max_reprojection_px)
+        sources = []
+        for view in views:
+            pixel = np.asarray(view.pixel)
+            if pixel.shape == (2,) and np.issubdtype(pixel.dtype, np.number) and np.isfinite(pixel).all():
+                sources.append({"view_id": view.view_id, "pixel": [float(x) for x in pixel]})
+        samples.append({
+            "track_id": track_id, "sources": sources, "xyz": measurement.xyz, "reason": measurement.reason,
+            "scale": measurement.scale, "reprojection_px": dict(measurement.reprojection_px),
+        })
+    return samples

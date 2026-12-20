@@ -54,3 +54,15 @@ def test_behind_camera_abstains():
     views = [view(name, [x, 0, 0], point=-POINT) for name, x in zip("abc", [0, .5, 1])]
     result = solve(*views)
     assert result.xyz is None and result.reason == "NONPOSITIVE_DEPTH"
+
+
+def test_spatial_map_keeps_sources_and_unavailable_sample():
+    from aslishot_lab.v5.reconstruction import measured_spatial_map
+
+    cameras = tuple(view(name, [x, 0, 0]) for name, x in zip("abc", [0, .5, 1]))
+    known, unavailable = measured_spatial_map(
+        {"known": cameras, "unknown": cameras[:1]}, min_parallax_deg=1, max_reprojection_px=.5,
+    )
+    assert known["xyz"] == pytest.approx(POINT)
+    assert [source["view_id"] for source in known["sources"]] == ["a", "b", "c"]
+    assert unavailable["xyz"] is None and unavailable["reason"] == "INDEPENDENT_VIEW_REQUIRED"

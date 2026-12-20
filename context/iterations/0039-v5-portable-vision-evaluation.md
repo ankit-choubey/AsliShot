@@ -1,0 +1,3 @@
+# V5 portable vision, evaluation and spatial evidence
+
+Added Kotlin draft provider API with immutable evidence bytes, verified response binding and typed results; Kotlin tests use synthetic callbacks. Added rights/provenance-aware descriptor manifest, grouped frozen-threshold evaluation with unavailable denominators, and sparse observation map. Dataset extractor and real benchmark were not run. Python suite 132 passed with RuntimeWarning treated as an error before this push. Hosted final cumulative check covers all prior V5 increments. Real Android, upstream API, production backend, physical calibration and remaining advanced roadmap features are still open. V5 handoff records actual API, export and measurement responsibilities by workstream.

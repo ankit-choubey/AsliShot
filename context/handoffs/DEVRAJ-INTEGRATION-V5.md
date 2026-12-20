@@ -82,3 +82,26 @@ The Python sparse prototype `aslishot_lab.v5.reconstruction.triangulate` takes k
 The optional server-side `HttpsVisionExchange` sends the draft JSON to a configured HTTPS endpoint with an explicit credential and finite timeout. It rejects redirects, requires consent even if called directly, and limits the response read. The adapter is exercised with mocked HTTP I/O. No Reskill endpoint or model is configured. Before enabling a real provider, confirm authorization, modality, credentials, payload and response compatibility, and measure latency separately.
 
 The anomaly baseline `nearest_normal_distance(normal_descriptors, inspected_descriptors)` provides a raw per-patch cosine distance for same-model descriptors. It requires separately validated normal reference memory, consistent preprocessing and an independent labeled benchmark before interpreting or displaying the distances as defect evidence.
+
+### Portable Android adapter entry point
+
+`com.aslishot.engine.v5.VisionProvider` accepts `VisionCapabilities`, a pinned model revision, and an exchange callback. Build `VisionRequest` from the frozen current claim and inspected `VisionView` byte arrays. The portable provider verifies response binding and scopes damage, association and component fields. The platform exchange owns the byte limit, strict JSON/schema decoding (including duplicate rejection), runtime timeout and conversion to typed `VisionResult` failures. Verify that item/claim edits and a new capture invalidate any cached response. Keep R0 on its existing approved Android adapter until joint review of this R1 proposal.
+
+### Anomaly and spatial checks
+
+From `lab/` run `python -m scripts.evaluate_v5_anomaly /private/descriptors/manifest.json --threshold <frozen-threshold>`. The manifest carries `extractor`, `revision`, `license` and `examples`. Each example carries `item_id`, object `group`, `split` (reference or heldout), `label` (NORMAL or ANOMALY), relative descriptor `path`, `sha256` and `source`. Descriptor files contain JSON matrices with one row per patch. Use the same frozen extractor, preserve group separation and select the threshold independently before this evaluation. The report retains unavailable cases in attempted counts. Actual descriptor extraction, negative examples, localization masks and device profiling are pending.
+
+`measured_spatial_map` exposes one sample per supplied track with source pixel links, a relative point only when triangulation checks pass, reprojection errors and failure reason. Device overlays must respect the source-view pixel transform and keep unavailable tracks visible as unavailable. The prototype generates measured points and explicit missing samples. Device track selection, pose calibration and validation remain open.
+
+## V5 verification ownership and current gate
+
+| Workstream | Portable delivery | Devraj verification or remaining dependency |
+|---|---|---|
+| R0 APK comparison | Model verifier, V4 signed receipt and live/replay outcome parity | Candidate APK, three-field headline, real signed ZIPs, actual device timings |
+| R1 semantic crop | Original-pixel mapping Kotlin/Python and shared golden cases | Verify actual CameraX crop/orientation and bind source-view identity |
+| R1 guidance | Kotlin/Python typed policy and shared recovery cases | Wire verified gaps, consent and device budgets into Android lifecycle |
+| R1 vision | Draft response schema, Kotlin/Python provider checks and optional Python HTTPS exchange | Joint contract review, strict platform decoding, Gemma and authorized API device smoke |
+| R1 reference | Digest-bound Python SKU and expected part comparison | Merchant reference provenance, readable OCR/barcodes and aligned attachment photos |
+| R2/R3 geometry | Known-pose triangulation and sparse source-linked map prototypes | Actual calibrated pose/IMU/tracks, robust pose estimation, device parity and held-out gates |
+| R2 anomaly | Normal reference cosine scorer, corpus audit and frozen threshold evaluator | Measured descriptors, rights-cleared labeled benchmark, mobile profiling and thresholds |
+| R2/R3 digital and production | Existing V4 integrity and pinned model checks | Regional detector benchmark, passive recapture/localization, ARCore, tenant history, C2PA, SDK and trusted deployed backend remain roadmap work |

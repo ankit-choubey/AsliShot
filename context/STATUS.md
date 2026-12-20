@@ -81,3 +81,7 @@ Fetched and audited the three remote refs. The Android ref still contains the ol
 V5 independent receipt regression adds six synthetic cases covering advisory payload compatibility, tampering and exact config binding. Local suite passed 57 tests. The V5 handoff includes baseline and candidate verification steps. Device results remain pending final integration.
 
 V5 independent parity check now verifies the bound native and replay engine outcomes across capture source modes. Local suite passed 58 tests. The V5 handoff includes per-APK export parity commands. Actual Android results await final integration.
+
+## V5 independent execution
+
+Isolated proposed V5 additions on feature/ai-engine: Kotlin/Python semantic targets and recovery, draft scoped vision provider and validation, mock-tested explicit HTTPS exchange, digest-bound catalog reference comparison, known-pose sparse reconstruction and measured spatial map prototypes, and frozen-threshold anomaly descriptor evaluator. Local Python 132 tests passed with RuntimeWarning as error. See V5 handoff and iterations 0034–0039 for integration gates. Current release wiring and actual phone/Reskill tests are Devraj tasks. Real anomaly/model benchmarks, robust pose estimation, C2PA, SDK and production backend are pending.
