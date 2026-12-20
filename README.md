@@ -1,6 +1,8 @@
 # AsliShot V4 — Physical Witness
 
-Offline Android evidence capture for disputed product condition. Controlled illumination, local geometry and tracking produce scoped measurements and a signed evidence receipt. Round 2 uses no custom neural-network training.
+Offline Android evidence capture for disputed product condition. Controlled illumination, local geometry and tracking produce scoped measurements and a signed evidence receipt. Round 2 uses no custom neural-network training; the Android app uses pretrained models on the phone as advisers only.
+
+**Start here for the AI:** [what the AI does, how to install it, and what was measured](docs/AI_IN_THE_APP.md).
 
 ## Team and ownership
 
@@ -21,10 +23,13 @@ See [AGENTS.md](AGENTS.md), [execution plan](team-docs/09-ML-OWNERSHIP-AND-EXECU
 | Evidence policy and one-step recovery | IMPLEMENTED_AND_TESTED (conservative development outputs) |
 | Independent signed ZIP verifier | IMPLEMENTED_AND_TESTED (synthetic signed/tampered archives) |
 | Physical calibration, heldout evaluation, parity tooling | IMPLEMENTED_AND_TESTED (tool fixtures); real evaluation BLOCKED |
-| Android integration, device QA, offline APK | NOT_RUN; Devraj's app/recorder pending |
-| Passive AI detection, local editing, passive recapture, duplicate retrieval, OCR/barcode, history, ARCore, local LLM, retailer SDK | NOT_STARTED (deferred/optional) |
+| Android app, capture, signing, offline APK | IMPLEMENTED; tried on one phone (OPPO Reno 12 Pro), small number of captures |
+| App verdict (Flagged / Suspicious / No issues / Retake) | EXPERIMENTAL; uncalibrated rules over engine measurements |
+| On-device language model: complaint vs photo (Gemma 4 E2B) | EXPERIMENTAL; 4 test complaints on the phone, no real damage tested |
+| AI-made image detector and file-marker check for uploads | EXPERIMENTAL; the detector missed our test AI image |
+| Local editing detection, passive recapture model, OCR/barcode, ARCore, retailer SDK | NOT_STARTED (deferred/optional) |
 
-Deployment is designed to run offline. Private captures, secrets, model weights and generated runs stay outside public Git. A development configuration permits descriptive measurements and inconclusive outcomes only. No actual device or physical accuracy results exist yet.
+Deployment is designed to run offline. Private captures, secrets, model weights and generated runs stay outside public Git. The engine's signed receipt still records inconclusive outcomes only; the app adds its own experimental verdict beside it. No physical accuracy figures exist.
 
 - [Devraj integration guide](context/handoffs/DEVRAJ-INTEGRATION.md)
 - [Python reference quickstart](lab/README.md)
