@@ -1,5 +1,12 @@
 package com.aslishot.app.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.runtime.LaunchedEffect
+import com.aslishot.app.ui.rememberTick
 import android.graphics.Bitmap
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -17,7 +24,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.Analytics
 import androidx.compose.material.icons.rounded.CropFree
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.CircularProgressIndicator
@@ -50,8 +56,6 @@ import com.aslishot.app.ui.MarkStep
 import com.aslishot.app.ui.Page
 import com.aslishot.app.ui.PrimaryButton
 import com.aslishot.app.ui.SecondaryButton
-import com.aslishot.app.ui.StatusChip
-import com.aslishot.app.ui.Tone
 import com.aslishot.engine.GrayImage
 
 private val DamageColor = Color(0xFFFFB020)
@@ -71,33 +75,32 @@ fun MarkContent(vm: InspectionViewModel, onExit: () -> Unit) {
     val tapMode = mark.step == MarkStep.ITEM && !mark.manualObject
 
     val (title, hint) = when (mark.step) {
-        MarkStep.ITEM -> "Step 1 · The item" to if (tapMode) "Tap the damaged item. It will be outlined automatically." else "Draw a box around the whole item."
-        MarkStep.DAMAGE -> "Step 2 · The damage" to "Draw a box tightly over the damaged part."
-        MarkStep.CLEAN -> "Step 3 · A clean area (optional)" to "Draw a box on an undamaged part of the same surface, close to the damage."
+        MarkStep.ITEM -> (if (tapMode) "Tap your item" else "Draw around your item") to if (tapMode) "We'll outline it for you." else "Drag a box around the whole item."
+        MarkStep.DAMAGE -> "Box the problem" to "Drag a tight box over the part that's wrong."
+        MarkStep.CLEAN -> "Box a good part" to "Optional. It helps us compare."
     }
+    val tick = rememberTick()
+    LaunchedEffect(mark.step) { tick() }
+    val progress by animateFloatAsState((mark.step.ordinal + 1) / 3f, label = "mark")
 
-    Page(title = "Mark the photo", onBack = { if (mark.step == MarkStep.ITEM) onExit() else vm.backMarkStep() }, bottomBar = {
+    Page(title = "Step ${mark.step.ordinal + 1} of 3", onBack = { if (mark.step == MarkStep.ITEM) onExit() else vm.backMarkStep() }, bottomBar = {
         mark.message?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
         when (mark.step) {
             MarkStep.ITEM, MarkStep.DAMAGE -> PrimaryButton(if (mark.detailWarned) "Continue anyway" else "Next", vm::nextMarkStep, icon = Icons.AutoMirrored.Rounded.ArrowForward, enabled = !mark.busy)
-            MarkStep.CLEAN -> PrimaryButton(if (mark.clean == null) "Analyse without clean area" else "Analyse", vm::analyze, icon = Icons.Rounded.Analytics)
+            MarkStep.CLEAN -> PrimaryButton(if (mark.clean == null) "Skip and check" else "Check it", vm::analyze, icon = Icons.Rounded.Check)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Box(Modifier.weight(1f)) {
                 if (mark.step == MarkStep.ITEM && !mark.manualObject) SecondaryButton("Draw box", vm::switchToManualItem, icon = Icons.Rounded.CropFree)
                 else SecondaryButton("Clear", vm::clearCurrent)
             }
-            Box(Modifier.weight(1f)) { SecondaryButton("Capture again", vm::recapture, icon = Icons.Rounded.Refresh) }
+            Box(Modifier.weight(1f)) { SecondaryButton("Retake", vm::recapture, icon = Icons.Rounded.Refresh) }
         }
     }) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StepPill("Item", mark.step == MarkStep.ITEM, mark.objectMask != null)
-            StepPill("Damage", mark.step == MarkStep.DAMAGE, mark.damage != null)
-            StepPill("Clean area", mark.step == MarkStep.CLEAN, mark.clean != null)
-        }
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(hint, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape))
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(title, style = MaterialTheme.typography.headlineSmall)
+            Text(hint, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
         BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -150,17 +153,7 @@ fun MarkContent(vm: InspectionViewModel, onExit: () -> Unit) {
             }
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatusChip("Item", if (mark.objectMask != null) Tone.MEASURED else Tone.NEUTRAL)
-            StatusChip("Damage", if (mark.damage != null) Tone.ATTENTION else Tone.NEUTRAL)
-            StatusChip("Clean area", if (mark.clean != null) Tone.MEASURED else Tone.NEUTRAL)
-        }
     }
-}
-
-@Composable
-private fun StepPill(label: String, current: Boolean, done: Boolean) {
-    StatusChip(label, when { current -> Tone.ATTENTION; done -> Tone.MEASURED; else -> Tone.NEUTRAL })
 }
 
 private fun DrawScope.drawPixelRect(rect: PixelRect, scale: Float, color: Color, filled: Boolean) {

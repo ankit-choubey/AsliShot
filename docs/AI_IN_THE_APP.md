@@ -59,21 +59,39 @@ never decides.
 
 ## Using it
 
-Capture an item, mark it, then on the result screen type the item and the complaint and press
-**Check complaint with AI**. **Share case summary** sends a plain-text report.
+Capture an item, mark it, then on the result screen:
+
+1. type the item that was ordered, with its colour;
+2. choose **Broken or damaged** or **Wrong item or colour**;
+3. type the complaint and press **Check complaint with AI**.
+
+Fill most of the frame with the item and keep any broken-off piece beside it, in the picture.
+**Share case summary** sends a plain-text report.
+
+## Two questions, not one
+
+| Kind | What the model gets | What it is asked |
+|---|---|---|
+| Broken or damaged | The photo enlarged to 1280 px | What counts as damage is listed (part come off, lying apart, snapped, cracked, torn, hole, dent); then damage yes, no or unclear |
+| Wrong item or colour | The photo as captured | Is this the item that was ordered, including colour? |
+
+The first version asked one general question and answered "no damage" for every broken item we had.
+The wording and the enlargement fixed that on our photos. Cropping to the item and a larger image token
+budget did not.
 
 ## What was measured (OPPO Reno 12 Pro, 20 December 2026)
 
-Language model, four complaints against saved captures, 17 to 23 seconds each:
+Run through the app's code on saved captures, 14 to 21 seconds each:
 
-| Photo | Complaint | Answer |
+| Case | Photos | Result |
 |---|---|---|
-| Intact white shoe | Sole torn | No |
-| Intact white shoe, ordered black | White one arrived | Yes |
-| Shoe, ordered a mobile phone | Screen cracked | No |
-| Sealed chocolate packet | Torn open | No |
+| Broken (tripod holder snapped off, live and from a screen; mug handle broken, from a screen) | 3 | Damage seen in 3 |
+| Intact (shoe three times, sandal, tin box) | 5 | No damage in 5 |
+| Wrong item or colour, true and false claims | 4 | 4 correct |
 
-**No photo of real damage was tested**, so we do not yet know how well it confirms damage.
+**These are the same photos the wording was chosen on, so expect worse on new ones.** There are only two
+different broken items. No crack, dent or tear has been tested. Small changes to the photo or the wording
+flipped answers on hard cases.
 
 Screen versus real item, one capture of each:
 

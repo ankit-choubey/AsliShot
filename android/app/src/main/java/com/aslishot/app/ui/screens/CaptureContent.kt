@@ -120,7 +120,7 @@ fun CaptureContent(container: AppContainer, vm: InspectionViewModel, onExit: () 
                 if (!running) {
                     FilterChip(
                         selected = ui.useTorch, onClick = { vm.setTorch(!ui.useTorch) },
-                        label = { Text(if (ui.useTorch) "Light test on" else "Light test off") },
+                        label = { Text(if (ui.useTorch) "Torch on" else "Torch off") },
                         leadingIcon = { Icon(if (ui.useTorch) Icons.Rounded.FlashOn else Icons.Rounded.FlashOff, null, Modifier.size(18.dp)) },
                         colors = FilterChipDefaults.filterChipColors(
                             containerColor = Color.Black.copy(alpha = 0.45f), labelColor = Color.White, iconColor = Color.White,
@@ -144,7 +144,7 @@ fun CaptureContent(container: AppContainer, vm: InspectionViewModel, onExit: () 
                             Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
                         }
                         if (!running) {
-                            PrimaryButton("Start capture", { vm.dismissError(); vm.startCapture() }, icon = Icons.Rounded.CameraAlt)
+                            PrimaryButton("Capture", { vm.dismissError(); vm.startCapture() }, icon = Icons.Rounded.CameraAlt)
                             QuietButton("Cancel", onExit)
                         }
                     }
@@ -160,15 +160,15 @@ private fun StepPanel(step: CaptureStep, turnLimitDeg: Double) {
     val detail: String
     var progress: Float? = null
     when (step) {
-        CaptureStep.Ready -> { title = "Frame the damaged item"; detail = "Move close until the item fills the box, damage in the middle. Use good light and rest your elbows." }
-        CaptureStep.Steady -> { title = "Hold still"; detail = "Waiting for the phone to be still…" }
-        is CaptureStep.Light -> { title = "Hold still — light test"; detail = "The torch is blinking a random pattern (${step.slot} of ${step.total})."; progress = step.slot / step.total.toFloat() }
+        CaptureStep.Ready -> { title = "Fit your item in the frame"; detail = "Move close, with the problem facing you." }
+        CaptureStep.Steady -> { title = "Hold still"; detail = "Starting in a moment…" }
+        is CaptureStep.Light -> { title = "Hold still"; detail = "The torch will blink a few times."; progress = step.slot / step.total.toFloat() }
         is CaptureStep.Move -> {
-            title = if (step.direction == MotionDirection.LEFT) "Slide the phone LEFT" else "Slide the phone RIGHT"
-            detail = "Move the whole phone about 15 cm and stay there. Don't follow the item: let it drift across the screen."
+            title = if (step.direction == MotionDirection.LEFT) "Slide left" else "Slide right"
+            detail = "About a hand's width, without turning. Don't follow the item: let it drift across the screen."
             progress = step.progress
         }
-        CaptureStep.Finishing -> { title = "Done"; detail = "Saving the frames…" }
+        CaptureStep.Finishing -> { title = "Got it"; detail = "One second…" }
     }
     Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
     Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -179,12 +179,7 @@ private fun StepPanel(step: CaptureStep, turnLimitDeg: Double) {
     }
     (step as? CaptureStep.Move)?.turnDeg?.let { turned ->
         val over = turned > turnLimitDeg
-        Text(
-            if (over) "Turned %.0f° — too much. Slide straight, don't turn the phone.".format(turned)
-            else "Turned %.0f° of %.0f° allowed".format(turned, turnLimitDeg),
-            style = MaterialTheme.typography.titleSmall,
-            color = if (over) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-        )
+        if (over) Text("Slide straight, don't turn the phone.", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.error)
     }
 }
 

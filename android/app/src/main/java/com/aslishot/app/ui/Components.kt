@@ -2,6 +2,7 @@ package com.aslishot.app.ui
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -38,6 +39,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -68,8 +70,8 @@ fun Page(
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                 Column(
                     Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth().verticalScroll(rememberScrollState())
-                        .padding(horizontal = 20.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                        .padding(horizontal = 24.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(20.dp),
                     content = { content(); Spacer(Modifier.height(8.dp)) },
                 )
             }
@@ -77,7 +79,7 @@ fun Page(
                 Surface(color = MaterialTheme.colorScheme.background, tonalElevation = 0.dp) {
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         Column(
-                            Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+                            Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth().padding(horizontal = 24.dp, vertical = 14.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                             content = bottomBar,
                         )
@@ -90,7 +92,7 @@ fun Page(
 
 @Composable
 fun TopBar(title: String?, onBack: (() -> Unit)?, actions: @Composable () -> Unit = {}) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         if (onBack != null) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back") }
         } else Spacer(Modifier.width(16.dp))
@@ -101,11 +103,13 @@ fun TopBar(title: String?, onBack: (() -> Unit)?, actions: @Composable () -> Uni
 
 @Composable
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true) {
+    val source = remember { MutableInteractionSource() }
+    val tick = rememberTick()
     Button(
-        onClick = onClick, enabled = enabled,
-        modifier = modifier.fillMaxWidth().heightIn(min = 56.dp),
-        shape = MaterialTheme.shapes.medium,
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
+        onClick = { tick(); onClick() }, enabled = enabled, interactionSource = source,
+        modifier = modifier.fillMaxWidth().pressScale(source).heightIn(min = 60.dp),
+        shape = CircleShape,
+        contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
     ) {
         if (icon != null) { Icon(icon, contentDescription = null, Modifier.size(20.dp)); Spacer(Modifier.width(10.dp)) }
         Text(text, style = MaterialTheme.typography.labelLarge)
@@ -114,10 +118,12 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
 
 @Composable
 fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true) {
+    val source = remember { MutableInteractionSource() }
+    val tick = rememberTick()
     OutlinedButton(
-        onClick = onClick, enabled = enabled,
-        modifier = modifier.fillMaxWidth().heightIn(min = 52.dp),
-        shape = MaterialTheme.shapes.medium,
+        onClick = { tick(); onClick() }, enabled = enabled, interactionSource = source,
+        modifier = modifier.fillMaxWidth().pressScale(source).heightIn(min = 56.dp),
+        shape = CircleShape,
     ) {
         if (icon != null) { Icon(icon, contentDescription = null, Modifier.size(20.dp)); Spacer(Modifier.width(10.dp)) }
         Text(text, style = MaterialTheme.typography.labelLarge)
@@ -136,7 +142,7 @@ fun InfoCard(modifier: Modifier = Modifier, container: Color = MaterialTheme.col
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = container),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    ) { Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content) }
+    ) { Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content) }
 }
 
 enum class Tone { MEASURED, ATTENTION, NEUTRAL }

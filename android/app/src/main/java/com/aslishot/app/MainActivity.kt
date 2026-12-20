@@ -1,5 +1,12 @@
 package com.aslishot.app
 
+import com.aslishot.app.evidence.ClaimSummary
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+
 import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -43,9 +50,15 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun AppNav(container: AppContainer, vm: InspectionViewModel) {
     val nav = rememberNavController()
-    NavHost(navController = nav, startDestination = "home") {
+    NavHost(
+        navController = nav, startDestination = "home",
+        enterTransition = { fadeIn(tween(260)) + slideInHorizontally(tween(260)) { it / 8 } },
+        exitTransition = { fadeOut(tween(160)) },
+        popEnterTransition = { fadeIn(tween(260)) },
+        popExitTransition = { fadeOut(tween(160)) + slideOutHorizontally(tween(260)) { it / 8 } },
+    ) {
         composable("home") {
-            val claims by produceState(emptyList(), it) { value = withContext(Dispatchers.IO) { container.claims.list() } }
+            val claims by produceState<List<ClaimSummary>?>(null, it) { value = withContext(Dispatchers.IO) { container.claims.list() } }
             HomeScreen(
                 container, claims,
                 onStart = { vm.reset(); nav.navigate("inspect") },

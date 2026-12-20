@@ -17,6 +17,7 @@ import com.aslishot.engine.EvidenceDigests
 import com.aslishot.engine.SegmentationRuntime
 import com.aslishot.engine.Thresholds
 import com.aslishot.engine.Wire
+import com.aslishot.app.capture.SteadyLight
 import com.aslishot.engine.opencv.OpenCvBackend
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -53,7 +54,7 @@ class AppContainer(val context: Context) {
 
     /** OpenCV native library; if it fails, the engine reports CV_BACKEND_UNAVAILABLE honestly. */
     val openCvReady: Boolean = runCatching { OpenCVLoader.initLocal() }.getOrDefault(false)
-    val engine: Engine = Engine(if (openCvReady) OpenCvBackend() else null)
+    val engine: Engine = Engine(if (openCvReady) SteadyLight(OpenCvBackend()) else null)
 
     private val _model = MutableStateFlow<ModelStatus>(ModelStatus.Checking)
     val model: StateFlow<ModelStatus> = _model
@@ -69,6 +70,11 @@ class AppContainer(val context: Context) {
     val shareDir: File get() = File(context.cacheDir, "share").apply { mkdirs() }
 
     private val prefs = context.getSharedPreferences("aslishot", Context.MODE_PRIVATE)
+    /** Only used to greet the person on the home screen; never leaves the phone or goes into a report. */
+    var userName: String
+        get() = prefs.getString("user_name", "").orEmpty()
+        set(value) { prefs.edit { putString("user_name", value) } }
+
     var labExportEnabled: Boolean
         get() = prefs.getBoolean("lab_export", false)
         set(value) { prefs.edit { putBoolean("lab_export", value) } }
